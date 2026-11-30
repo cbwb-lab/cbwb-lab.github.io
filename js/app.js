@@ -3,10 +3,8 @@
     window.CBWB;
 
   const BASE = (() => {
+    if (typeof window.__CBWB_BASE__ === "string") return window.__CBWB_BASE__;
     const parts = location.pathname.split("/").filter(Boolean);
-    // local file / root pages → empty; project pages → /repo
-    if (!parts.length || parts[parts.length - 1].endsWith(".html")) return "";
-    // if path looks like a known route, strip it
     const routes = new Set([
       "about",
       "project-mascot",
@@ -16,6 +14,7 @@
       "project-merch",
       "project-smart-pvz",
     ]);
+    if (!parts.length) return "";
     if (routes.has(parts[parts.length - 1])) {
       return parts.length > 1 ? "/" + parts.slice(0, -1).join("/") : "";
     }
