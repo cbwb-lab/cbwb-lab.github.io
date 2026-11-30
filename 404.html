@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>cbwb</title>
+    <script>
+      (function () {
+        var path = location.pathname;
+        var segs = path.split("/").filter(Boolean);
+        var known = {
+          about: 1,
+          "project-mascot": 1,
+          "project-facade": 1,
+          "project-grafica": 1,
+          "project-guide": 1,
+          "project-merch": 1,
+          "project-smart-pvz": 1,
+        };
+        var route = "/";
+        var base = "";
+        if (segs.length && known[segs[segs.length - 1]]) {
+          route = "/" + segs[segs.length - 1];
+          if (segs.length > 1) base = "/" + segs.slice(0, -1).join("/");
+        } else if (segs.length) {
+          base = "/" + segs.join("/");
+        }
+        var target = (base || "") + "/?p=" + encodeURIComponent(route);
+        location.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
