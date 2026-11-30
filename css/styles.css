@@ -1,35 +1,89 @@
-/* WB Sans — brand face with Cyrillic (what Figma shows for RU when Instrument Sans
-   lacks glyphs). Weights: Regular / Medium / Bold. */
+/* Instrument Sans (Figma). No Cyrillic in the font file — Noto Sans covers RU
+   the same way Figma’s published site falls back for missing glyphs. */
 @font-face {
-  font-family: "WB Sans";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("../fonts/WBSans-Regular.woff2") format("woff2");
+  src: url("../fonts/InstrumentSans-Regular.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "WB Sans";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url("../fonts/WBSans-Medium.woff2") format("woff2");
+  src: url("../fonts/InstrumentSans-Medium.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "WB Sans";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url("../fonts/WBSans-Medium.woff2") format("woff2");
+  src: url("../fonts/InstrumentSans-SemiBold.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "WB Sans";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("../fonts/WBSans-Bold.woff2") format("woff2");
+  src: url("../fonts/InstrumentSans-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-400-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-500-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-600-normal.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/noto-sans-cyrillic-ext-600-normal.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
 :root {
@@ -40,7 +94,7 @@
   --line: #dfd2ef;
   --pad: 15px;
   --max: 1920px;
-  --font: "WB Sans", sans-serif;
+  --font: "Instrument Sans", "Noto Sans", sans-serif;
 }
 
 *,
@@ -204,6 +258,7 @@ button {
 
 .projects-heading {
   font-size: 24px;
+  font-weight: 400;
   letter-spacing: -1.2px;
   line-height: 24px;
   color: var(--magenta);
@@ -418,10 +473,10 @@ button {
 
 .project-hero__title {
   margin: 0;
-  font-size: clamp(40px, 4.2vw, 64px);
+  font-size: 64px;
   font-weight: 400;
-  letter-spacing: -3.2px;
-  line-height: 1.1;
+  letter-spacing: 0;
+  line-height: 70.4px;
   color: var(--magenta);
 }
 
@@ -435,7 +490,9 @@ button {
 .project-hero__body {
   margin: 0;
   font-size: 20px;
-  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: normal;
   color: var(--muted);
   max-width: 520px;
 }
@@ -443,8 +500,9 @@ button {
 .project-hero__tags {
   margin: 0;
   font-size: 20px;
-  letter-spacing: -1px;
-  line-height: 1.21;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: normal;
   color: var(--muted);
 }
 
@@ -636,6 +694,11 @@ button {
 
   .project-hero__top {
     flex-direction: column;
+  }
+
+  .project-hero__title {
+    font-size: 40px;
+    line-height: 44px;
   }
 
   .project-hero__meta {
