@@ -65,12 +65,12 @@ window.CBWB = {
   homeProjects: [
     {
       path: "/project-mascot",
-      title: "Ягодка",
-      subtitle: "Талисман пункта выдачи",
-      thumbs: [
-        "bf7154ddf5636502c1baecf9526431584fed51f0",
-        "a67cd557c6f3af0aa9391850b910ce76f1b67e9d",
-        "69dc1c23789ccd0f13bb6eb4f656bacce4e6965f",
+      title: "Виша",
+      subtitle: "Маскот Wildberries",
+      previewImages: [
+        "project-mascot/img/home/visha-loyalty.webp",
+        "project-mascot/img/home/visha-popup.webp",
+        "project-mascot/img/home/visha-wrapping.webp",
       ],
     },
     {

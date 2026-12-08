@@ -21,6 +21,7 @@
     return "/" + parts.join("/");
   })();
 
+  const standaloneRoutes = new Set(["/project-mascot"]);
   const asset = (path) => `${BASE}/${path}`.replace(/\/{2,}/g, "/").replace(":/", "://");
   const img = (hash) => asset(`img/projects/${hash}.png`);
   const href = (path) => {
@@ -112,20 +113,21 @@
 
   function renderHome() {
     const cards = homeProjects
-      .map(
-        (p) => `
+      .map((p) => {
+        const images = p.previewImages ? p.previewImages.map(asset) : p.thumbs.map(img);
+        return `
       <a class="project-block" href="${href(p.path)}">
         <div class="project-block__carousel">
-          ${p.thumbs
-            .map((t) => `<img src="${img(t)}" alt="" loading="lazy" />`)
+          ${images
+            .map((src) => `<img src="${src}" alt="" loading="lazy" />`)
             .join("")}
         </div>
         <div class="project-block__meta">
           <p class="project-block__title">${p.title}</p>
           ${p.subtitle ? `<p class="project-block__subtitle">${p.subtitle}</p>` : ""}
         </div>
-      </a>`
-      )
+      </a>`;
+      })
       .join("");
 
     return `
@@ -255,6 +257,10 @@
   }
 
   function render(path) {
+    if (standaloneRoutes.has(path)) {
+      location.replace(href(path));
+      return;
+    }
     document.title = brand.title;
     const root = document.getElementById("app");
     if (path === "/about") root.innerHTML = renderAbout();
@@ -275,7 +281,7 @@
     const url = new URL(a.href, location.origin);
     if (url.origin !== location.origin) return;
     const path = normalizePath(url.pathname);
-    if (!path.startsWith("/")) return;
+    if (!path.startsWith("/") || standaloneRoutes.has(path)) return;
     e.preventDefault();
     go(path);
   });
