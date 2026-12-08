@@ -1,3 +1,5 @@
+@import url("project-chrome.css?v=1");
+
 /* Instrument Sans (Figma). No Cyrillic in the font file — Noto Sans covers RU
    the same way Figma’s published site falls back for missing glyphs. */
 @font-face {
@@ -151,81 +153,6 @@ button {
   position: relative;
 }
 
-/* —— Nav —— */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: grid;
-  grid-template-columns: 1fr minmax(140px, 32%);
-  align-items: stretch;
-  padding: 0 var(--pad);
-  background: var(--bg);
-  height: 46px;
-}
-
-.nav__left,
-.nav__right {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  min-height: 46px;
-}
-
-.nav__left {
-  padding: 12px 20px 10px 0;
-}
-
-.nav__right {
-  justify-content: flex-end;
-  gap: 50px;
-  padding: 12px 0 10px 20px;
-}
-
-.nav__logo {
-  width: 70px;
-  height: 16px;
-}
-
-.nav__logo img,
-.nav__logo svg {
-  width: 70px;
-  height: 16px;
-}
-
-.nav__link {
-  color: var(--lilac);
-  font-size: 20px;
-  letter-spacing: -1px;
-  line-height: 20px;
-  padding-bottom: 4px;
-}
-
-.nav__link:hover,
-.nav__link.is-active {
-  color: var(--magenta);
-}
-
-/* —— Header brand —— */
-.brand {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  padding: 19px var(--pad) 10px;
-}
-
-.brand__wordmark {
-  width: min(611px, 42vw);
-  height: auto;
-}
-
-.brand__mark {
-  width: 88px;
-  height: 88px;
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-
 /* —— Shared sections —— */
 .hero-triad {
   padding: 15px var(--pad) 120px;
@@ -245,15 +172,6 @@ button {
 .section-pad {
   padding-left: var(--pad);
   padding-right: var(--pad);
-}
-
-.rule {
-  height: 1px;
-  width: 100%;
-  background: var(--magenta);
-  opacity: 0.35;
-  border: 0;
-  margin: 0;
 }
 
 .projects-heading {
@@ -535,44 +453,6 @@ button {
   background: #e4e8ea;
 }
 
-.related {
-  padding: 15px var(--pad) 80px;
-}
-
-.related__title {
-  margin: 29px 0 104px;
-  font-size: clamp(40px, 4.2vw, 64px);
-  letter-spacing: -3.2px;
-  line-height: 1.1;
-  color: var(--magenta);
-}
-
-.related__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-}
-
-.related__card img {
-  width: 100%;
-  aspect-ratio: 620 / 593;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #e4e8ea;
-}
-
-.related__cta {
-  margin-top: 10px;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: -0.48px;
-  color: var(--muted);
-}
-
-.related__card:hover .related__cta {
-  color: var(--magenta);
-}
-
 /* —— Footer —— */
 .footer {
   padding: 0 0 15px;
@@ -644,23 +524,6 @@ button {
 
 /* —— Responsive —— */
 @media (max-width: 900px) {
-  .nav {
-    grid-template-columns: 1fr auto;
-  }
-
-  .nav__right {
-    gap: 24px;
-  }
-
-  .brand__wordmark {
-    width: min(280px, 70vw);
-  }
-
-  .brand__mark {
-    width: 56px;
-    height: 56px;
-  }
-
   .hero-triad {
     padding-bottom: 48px;
   }
@@ -687,7 +550,6 @@ button {
   }
 
   .team__roles,
-  .related__grid,
   .gallery__row {
     grid-template-columns: 1fr;
   }
@@ -705,7 +567,4 @@ button {
     width: 100%;
   }
 
-  .related__title {
-    margin-bottom: 40px;
-  }
 }

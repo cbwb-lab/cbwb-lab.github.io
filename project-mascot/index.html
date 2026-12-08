@@ -6,10 +6,12 @@
 <title>Виша — КБВБ</title>
 <meta name="description" content="Виша — маскот Wildberries. Кейсы КБВБ о персонаже, мерче и оформлении продуктов." />
 <link rel="stylesheet" href="css/lab-tokens.css?v=1" />
+<link rel="stylesheet" href="../css/project-chrome.css?v=1" />
 <style>
 :root {
   --bg:#eff2f3; --mag:#fd20fd; --lil:#b87dff; --mut:#767676; --line:#dfd2ef; --car:#e4e8ea;
   --font:"Instrument Sans","Noto Sans",system-ui,sans-serif;
+  --magenta:var(--mag); --lilac:var(--lil); --muted:var(--mut); --pad:15px;
   --max:1920px; --gallery-inset:12px; --card-gap:8px; --tile-gap:4px;
   --card-radius:8px; --image-zoom:1.02; --globe-crop-position:50% 13.5%;
   --control-fill:rgba(255,255,255,.6);
@@ -22,22 +24,11 @@ body.lb-open{overflow:hidden}
 h1,h2,h3{font-weight:400}
 a{color:inherit;text-decoration:none}
 .site{max-width:var(--max);margin:0 auto;background:var(--bg);min-height:100vh}
-/* CBWB chrome follows the 1920 px reference, scaled as a unit. */
+/* The portfolio layout scales from the 1920 px reference. */
 .site{
   --figma-px:clamp(.65px,calc(100vw / 1920),1px);
   --brand-inset:calc(15 * var(--figma-px));
-  --nav-height:calc(46 * var(--figma-px));
 }
-.cbwb-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav-height);padding-inline:var(--brand-inset);background:var(--bg)}
-.cbwb-nav::after{content:"";position:absolute;inset:auto var(--brand-inset) 0;border-bottom:1px solid var(--line);pointer-events:none}
-.cbwb-nav__brand{display:flex;align-items:center;height:100%}
-.cbwb-nav__brand img{display:block;width:calc(69.391 * var(--figma-px));height:calc(16 * var(--figma-px))}
-.cbwb-nav__links{display:flex;align-items:center;justify-content:flex-end;gap:calc(50 * var(--figma-px))}
-.cbwb-nav__link{color:var(--lil);font-size:calc(20 * var(--figma-px));letter-spacing:-.05em;line-height:1}
-.cbwb-nav__link:hover{color:var(--mag)}
-.cbwb-header{display:flex;align-items:flex-start;gap:calc(35 * var(--figma-px));padding:calc(65 * var(--figma-px) - var(--nav-height)) var(--brand-inset) calc(10 * var(--figma-px));background:var(--bg)}
-.cbwb-header__wordmark{display:block;width:min(calc(611.273 * var(--figma-px)),70vw);height:auto;aspect-ratio:611.273 / 150.055}
-.cbwb-header__mark{display:block;width:calc(88 * var(--figma-px));height:auto;aspect-ratio:1}
 .project{padding:0 var(--gallery-inset) 48px}
 .project#loyalty{margin-top:round(nearest,calc(40 * var(--figma-px)),4px)}
 
@@ -240,16 +231,12 @@ body.audit-drawer-open{overflow:hidden}
 .lb__thumb.is-screen img{width:auto;height:100%;max-width:100%;margin-inline:auto;object-fit:contain}
 @media (max-width:900px){
   .ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:0;padding:40px 0 28px}
-  .cbwb-nav__links{gap:24px}
   .lb__underlay{padding:48px 16px 0;gap:8px}
   .lb__underlay-pin{flex-basis:calc((100% - 16px) / 3);min-width:calc((100% - 16px) / 3);max-width:calc((100% - 16px) / 3)}
   .lb__meta{padding-top:20px}
 }
 @media (max-width:700px){
-  .site{--brand-inset:11px;--nav-height:36px}
-  .cbwb-header{gap:4.5vw;padding-top:18px}
-  .cbwb-header__wordmark{width:66vw}
-  .cbwb-header__mark{width:9.5vw}
+  .site{--brand-inset:11px}
   .project#loyalty{margin-top:8px}
   .ph{grid-template-columns:1fr;gap:12px;padding:28px 0 24px}
   .ph h2{font-size:clamp(28px,8.2vw,40px)}
@@ -306,19 +293,21 @@ body.audit-drawer-open{overflow:hidden}
 </svg>
 <div class="site">
   <main class="page">
-    <nav class="cbwb-nav" aria-label="Основная">
-      <a class="cbwb-nav__brand" href="../" aria-label="КБВБ — на главную">
-        <img src="img/chrome/nav-wordmark.png" alt="КБВБ" width="70" height="16" />
-      </a>
-      <div class="cbwb-nav__links">
-        <a class="cbwb-nav__link" href="../">Работы</a>
-        <a class="cbwb-nav__link" href="../about/">О нас</a>
+    <nav class="nav" aria-label="Главная навигация">
+      <div class="nav__left">
+        <a class="nav__logo" href="../" aria-label="КБВБ — на главную">
+          <img src="../img/brand/logo-nav.svg" alt="КБВБ" width="70" height="16" />
+        </a>
+      </div>
+      <div class="nav__right">
+        <a class="nav__link is-active" href="../">Работы</a>
+        <a class="nav__link" href="../about/">О нас</a>
       </div>
     </nav>
-    <div class="cbwb-header" aria-hidden="false">
-      <img class="cbwb-header__wordmark" src="img/chrome/header-wordmark.png" alt="КБВБ" width="612" height="151" />
-      <img class="cbwb-header__mark" src="img/chrome/header-mark.png" alt="" width="88" height="88" />
-    </div>
+    <header class="brand">
+      <img class="brand__wordmark" src="../img/brand/logo-wordmark.svg" alt="КБВБ" width="611" height="151" />
+      <img class="brand__mark" src="../img/brand/logo-mark.svg" alt="" width="88" height="88" />
+    </header>
 
   <section class="project" id="loyalty">
     <header class="ph">
@@ -529,6 +518,24 @@ body.audit-drawer-open{overflow:hidden}
         </span>
       </button>
       </div></div>
+    </div>
+  </section>
+  <section class="related" aria-labelledby="relatedTitle">
+    <hr class="rule" />
+    <h2 class="related__title" id="relatedTitle">Другие проекты</h2>
+    <div class="related__grid">
+      <a class="related__card" href="../project-facade/" aria-label="Смотреть проект «Брендинг входной группы»">
+        <img src="../img/projects/702894f518580db1dd32512e6637755c262104e3.png" alt="" loading="lazy" decoding="async" />
+        <p class="related__cta">Смотреть проект →</p>
+      </a>
+      <a class="related__card" href="../project-grafica/" aria-label="Смотреть проект «Брендирование интерьера»">
+        <img src="../img/projects/40c31ef225a2fcaa12e9341500132de877600462.png" alt="" loading="lazy" decoding="async" />
+        <p class="related__cta">Смотреть проект →</p>
+      </a>
+      <a class="related__card" href="../project-guide/" aria-label="Смотреть проект «Руководство по ремонту пункта выдачи»">
+        <img src="../img/projects/c6ca60d3458d4a1182952d8c067341451e3d57bf.png" alt="" loading="lazy" decoding="async" />
+        <p class="related__cta">Смотреть проект →</p>
+      </a>
     </div>
   </section>
   </main>
