@@ -1,33 +1,1014 @@
 <!DOCTYPE html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>cbwb</title>
-    <meta name="description" content="КБВБ — исследуем, проектируем, внедряем" />
-    <script>
-      (function () {
-        var parts = location.pathname.split('/').filter(Boolean);
-        var routes = {about:1,'project-mascot':1,'project-facade':1,'project-grafica':1,'project-guide':1,'project-merch':1,'project-smart-pvz':1};
-        var base = '/';
-        if (parts.length) {
-          if (routes[parts[parts.length - 1]]) {
-            base = parts.length > 1 ? '/' + parts.slice(0, -1).join('/') + '/' : '/';
-          } else {
-            base = '/' + parts.join('/') + '/';
-          }
-        }
-        // local python server at / or /about/ → if first segment is a route, base is /
-        if (parts.length === 1 && routes[parts[0]]) base = '/';
-        document.write('<base href="' + base + '">');
-        window.__CBWB_BASE__ = base.replace(/\/$/, '') || '';
-      })();
-    </script>
-    <link rel="stylesheet" href="css/styles.css?v=5" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script src="js/data.js"></script>
-    <script src="js/app.js"></script>
-  </body>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Виша — КБВБ</title>
+<meta name="description" content="Виша — маскот Wildberries. Кейсы КБВБ о персонаже, мерче и оформлении продуктов." />
+<link rel="stylesheet" href="css/lab-tokens.css?v=1" />
+<style>
+:root {
+  --bg:#eff2f3; --mag:#fd20fd; --lil:#b87dff; --mut:#767676; --line:#dfd2ef; --car:#e4e8ea;
+  --font:"Instrument Sans","Noto Sans",system-ui,sans-serif;
+  --max:1920px; --gallery-inset:12px; --card-gap:8px; --tile-gap:4px;
+  --card-radius:8px; --image-zoom:1.02; --globe-crop-position:50% 13.5%;
+  --control-fill:rgba(255,255,255,.6);
+  --screen-edge-mask:inset(0 .55% .65% round 9.5% / 4.4%);
+}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--mag);font-family:var(--font);font-synthesis:none}
+body.lb-open{overflow:hidden}
+h1,h2,h3{font-weight:400}
+a{color:inherit;text-decoration:none}
+.site{max-width:var(--max);margin:0 auto;background:var(--bg);min-height:100vh}
+/* CBWB chrome follows the 1920 px reference, scaled as a unit. */
+.site{
+  --figma-px:clamp(.65px,calc(100vw / 1920),1px);
+  --brand-inset:calc(15 * var(--figma-px));
+  --nav-height:calc(46 * var(--figma-px));
+}
+.cbwb-nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:24px;height:var(--nav-height);padding-inline:var(--brand-inset);background:var(--bg)}
+.cbwb-nav::after{content:"";position:absolute;inset:auto var(--brand-inset) 0;border-bottom:1px solid var(--line);pointer-events:none}
+.cbwb-nav__brand{display:flex;align-items:center;height:100%}
+.cbwb-nav__brand img{display:block;width:calc(69.391 * var(--figma-px));height:calc(16 * var(--figma-px))}
+.cbwb-nav__links{display:flex;align-items:center;justify-content:flex-end;gap:calc(50 * var(--figma-px))}
+.cbwb-nav__link{color:var(--lil);font-size:calc(20 * var(--figma-px));letter-spacing:-.05em;line-height:1}
+.cbwb-nav__link:hover{color:var(--mag)}
+.cbwb-header{display:flex;align-items:flex-start;gap:calc(35 * var(--figma-px));padding:calc(65 * var(--figma-px) - var(--nav-height)) var(--brand-inset) calc(10 * var(--figma-px));background:var(--bg)}
+.cbwb-header__wordmark{display:block;width:min(calc(611.273 * var(--figma-px)),70vw);height:auto;aspect-ratio:611.273 / 150.055}
+.cbwb-header__mark{display:block;width:calc(88 * var(--figma-px));height:auto;aspect-ratio:1}
+.project{padding:0 var(--gallery-inset) 48px}
+.project#loyalty{margin-top:round(nearest,calc(40 * var(--figma-px)),4px)}
+
+.ph{display:grid;grid-template-columns:calc(633 * var(--figma-px)) minmax(0,1fr);align-items:start;min-height:round(nearest,calc(286 * var(--figma-px)),4px);padding:round(nearest,calc(65 * var(--figma-px)),4px) 0 round(nearest,calc(80 * var(--figma-px)),4px)}
+.ph h2{margin:0;font-size:calc(64 * var(--figma-px));font-weight:400;letter-spacing:-.05em;line-height:1.1;color:var(--mag)}
+.ph__meta{display:flex;flex-direction:column;gap:var(--tile-gap);max-width:calc(720 * var(--figma-px))}
+.blurb{margin:0;max-width:calc(520 * var(--figma-px));color:var(--mut);font-size:calc(20 * var(--figma-px));line-height:normal}
+.ph__tags{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--tile-gap)}
+.ph__tags li{margin:0;color:var(--mut);font-size:calc(20 * var(--figma-px));letter-spacing:-.05em;line-height:1.21}
+.footer{padding:0 0 calc(95 * var(--figma-px));overflow:hidden}
+.footer__tagline-wrap{margin:0 var(--brand-inset);padding:calc(34 * var(--figma-px)) 0;border-block:1px solid var(--line)}
+.footer__tagline{margin:0;font-size:calc(37 * var(--figma-px));letter-spacing:-.03em;line-height:1.1;color:var(--mag)}
+.footer__bottom{padding:calc(30 * var(--figma-px)) var(--brand-inset) 0;display:grid;grid-template-columns:calc(625 * var(--figma-px)) 1fr}
+.footer__mark{width:calc(54 * var(--figma-px));height:auto;aspect-ratio:1}
+.footer__wordmarks{display:flex;gap:calc(10 * var(--figma-px));padding:calc(127 * var(--figma-px)) var(--brand-inset) 0}
+.footer__wordmarks img{display:block;width:min(calc(611.273 * var(--figma-px)),calc((100% - 10px) / 2));height:auto}
+.footer__address-label,.footer__address{font-size:calc(20 * var(--figma-px));letter-spacing:-.05em;line-height:1}
+.footer__address-label{margin:0 0 calc(30 * var(--figma-px));color:var(--mag)}
+.footer__address{margin:0;max-width:calc(201 * var(--figma-px));color:var(--lil)}
+/* Figma 3:537: row gap 8, large pins HUG (own size), mosaic fills row height, tile gap = half */
+.masonry{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--card-gap);align-items:start}
+.masonry--4up{grid-template-columns:repeat(12,minmax(0,1fr))}
+.masonry--4up .pin{grid-column:span 3}
+.masonry--4up .pin--wide{grid-column:span 6}
+.masonry--4up .pin--collage{grid-column:span 12;background:transparent}
+.pin--collage img{object-fit:contain;background:transparent}
+.masonry--4up .pin--modest{grid-column:span 4}
+.masonry--4up .pin--full{grid-column:span 12}
+.comfort-gallery .pin--full img{aspect-ratio:2829 / 1743;object-fit:contain}
+.comfort-gallery .pin:not(.pin--full) img{aspect-ratio:1;object-fit:contain}
+.comfort-variants{max-width:960px;margin:var(--card-gap) auto 0}
+.portfolio-reveal .pin--wide img{aspect-ratio:1;object-fit:contain}
+.stack-banners .pin img{aspect-ratio:16 / 9;object-fit:contain}
+.partner-banner-row{
+  --partner-column:calc((100% - var(--card-gap) * 2 + var(--tile-gap) * .7333333333) / 3.2);
+  grid-template-columns:repeat(2,minmax(0,var(--partner-column))) minmax(0,1fr);
+}
+.masonry--4up .partner-banner-row > .pin{grid-column:auto}
+.pin-mosaic.partner-mini-grid,.lb__mosaic.partner-mini-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.partner-mini-grid .mosaic-tile{grid-column:span 2;aspect-ratio:16 / 9}
+.partner-mini-grid .mosaic-tile:nth-child(-n+2){grid-column:span 3}
+.masonry--4up .pin--span8{grid-column:span 8}
+.masonry--4up .pin--span4{grid-column:span 4}
+.masonry--4up .pin--mosaic{grid-column:span 4;background:transparent;align-self:start;height:auto;min-height:0}
+.masonry--4up .pin--mosaic.pin--mosaic-span8{grid-column:span 8}
+.masonry--4up .pin--mosaic.pin--span4{grid-column:span 4}
+.masonry--4up .pin--mosaic.pin--span8{grid-column:span 8}
+.masonry-break{grid-column:1 / -1;display:grid;gap:var(--card-gap);align-items:stretch;min-width:0}
+/* A square card and a 2×2 square mosaic use the same column width. */
+.masonry-break--year{grid-template-columns:repeat(2,minmax(0,1fr))}
+.masonry-break--thirds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.masonry-break--paper{
+  --paper-column:calc((100% - var(--card-gap)*2 + var(--tile-gap)*(2304 / 1856 - 1)) / 3);
+  grid-template-columns:repeat(2,minmax(0,var(--paper-column))) minmax(0,1fr);
+}
+/* Four columns of three-row tiles share a height with the two square cards. */
+.masonry-break--four-by-three{
+  --photo-column:calc((100% - var(--card-gap) * 2 - var(--tile-gap) / 3) * .3);
+  grid-template-columns:repeat(2,var(--photo-column)) minmax(0,1fr);
+}
+/* Match the width ratio of the 954×555 turnaround and the square mosaic. */
+.masonry-break--plush{grid-template-columns:minmax(0,954fr) minmax(0,555fr)}
+.masonry--4up :is(.masonry-break--four-by-three,.masonry-break--year,.masonry-break--plush,.masonry-break--thirds) > .pin{grid-column:auto;align-self:start;min-width:0}
+.masonry-break--four-by-three > .pin:not(.pin--mosaic) img{aspect-ratio:1;object-fit:contain}
+.masonry-break--plush > .pin--span8 img{aspect-ratio:954 / 555;object-fit:contain}
+.pin--year-modest img{aspect-ratio:1;object-fit:cover;object-position:var(--globe-crop-position)}
+.pin{display:block;width:100%;grid-column:span 2;padding:0;border:0;border-radius:var(--card-radius);overflow:hidden;background:var(--car);cursor:zoom-in;font:inherit;color:inherit;align-self:start;height:auto}
+.pin[data-alpha="1"]{background:transparent}
+.pin[data-alpha="1"]:not(.pin--screen,.pin--mosaic){background:var(--control-fill)}
+.pin--wide{grid-column:span 3}
+.pin--screen{background:transparent}
+.masonry--micro{gap:var(--tile-gap);margin-top:var(--tile-gap)}
+.masonry--4up .pin--micro{grid-column:span 2;background:var(--car)}
+.pin--micro img{max-height:56px;width:100%;object-fit:cover;object-position:top center}
+.pin--micro.pin--screen img{max-height:44px;object-fit:contain}
+.loyalty-subhead{margin:var(--card-gap) 0;font-size:13px;line-height:16px;letter-spacing:-.2px;color:var(--mut)}
+.pin img{display:block;width:100%;height:auto}
+/* The phone rows are separate so they retain the frame's gutters. */
+.masonry--4up .phone-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.masonry--4up .phone-row--four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.masonry--4up .phone-row > .pin{grid-column:auto}
+.phone-row .pin{border-radius:0}
+.phone-row .pin img{aspect-ratio:701 / 1526;object-fit:contain}
+.phone-row--four .pin img{aspect-ratio:342.5 / 754}
+#year_results .phone-row .pin{clip-path:url("#year-screen-corners")}
+#year_results .phone-row .pin img{aspect-ratio:780 / 1688}
+/* The source PNGs include a dark fringe just inside their alpha edge. */
+.phone-row .pin[data-trim-edge="1"]{clip-path:var(--screen-edge-mask)}
+.phone-row .pin[data-trim-edge="1"] img{aspect-ratio:780 / 1688}
+#year_results .loyalty-gallery + .loyalty-gallery{margin-top:var(--card-gap)}
+.year-art > .pin--wide img{aspect-ratio:716 / 705;object-fit:cover}
+#kids_mode_mascot .loyalty-gallery > .masonry > .pin img{aspect-ratio:1;object-fit:contain}
+#kids_mode_mascot .loyalty-gallery > .masonry > .pin--wide img{aspect-ratio:716 / 705}
+/* Mosaic: after .pin / data-alpha / .pin img so overflow+height win; grid items can shrink below intrinsic img size */
+.pin--mosaic,.pin.pin--mosaic[data-alpha="1"]{padding:0;cursor:zoom-in;display:flex;flex-direction:column;box-sizing:border-box;min-height:0;overflow:hidden;background:transparent;border-radius:0}
+.pin-mosaic{display:grid;grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));gap:var(--tile-gap);width:100%}
+.mosaic-tile{display:block;min-width:0;aspect-ratio:1;overflow:hidden;border-radius:var(--card-radius)}
+.paper-mini-grid .mosaic-tile{aspect-ratio:2304 / 1856}
+.pin .mosaic-tile img,.lb__mosaic .mosaic-tile img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pin--mosaic[data-alpha="1"] .mosaic-tile,.lb.is-cutout .lb__mosaic .mosaic-tile{background:var(--control-fill)}
+.masonry--4up .loyalty-push__lead{grid-template-columns:repeat(2,minmax(0,1fr))}
+.masonry--4up .loyalty-push__lead > .pin{grid-column:auto}
+.loyalty-push .pin img{aspect-ratio:10 / 7;object-fit:cover}
+.loyalty-push .pin{overflow:hidden}
+.loyalty-banners .pin img{aspect-ratio:2;object-fit:cover}
+
+.audit-block{margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.audit-block h3{margin:0 0 8px;font-size:14px}
+.audit-group{margin:8px 0;font-size:13px}
+.audit-group summary{cursor:pointer}
+.audit-source{color:inherit;font-size:12px}
+.audit-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 0;margin:0;list-style:none}
+.audit-open{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:zoom-in}
+.audit-open .audit-sheet{border:1px solid var(--line)}
+.audit-preview{width:min(1120px,calc(100% - 24px));max-width:none;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:inherit}
+.audit-preview::backdrop{background:rgba(22,12,25,.48)}
+.audit-preview__head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.audit-preview__title{margin:0;min-width:0;font-size:16px;overflow-wrap:anywhere;user-select:text}
+.audit-preview__close,.audit-preview__zoom button{min-width:36px;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--control-fill);color:inherit;font:inherit;cursor:pointer}
+.audit-preview__close:hover,.audit-preview__zoom button:hover{color:var(--mag)}
+.audit-preview__zoom{display:flex;align-items:center;gap:8px;margin-top:8px}
+.audit-preview__stage{overflow:auto;height:min(64dvh,720px);background:var(--control-fill);border-radius:8px}
+.audit-preview__stage img:not([hidden]){display:block;margin:auto;max-width:none}
+.audit-preview__stage p{margin:12px}
+.audit-item{min-width:0;font-size:10px;overflow-wrap:anywhere}
+.audit-item img{display:block;width:100%;aspect-ratio:1.3;object-fit:contain;background:var(--control-fill);border-radius:4px;border:2px solid #46976c}
+.audit-item--out img{border-color:#b95465}
+.audit-group .audit-sheet{margin-top:8px}
+.audit-sheet{display:block;width:100%;height:auto;border-radius:4px}
+.audit-fab{position:fixed;right:18px;bottom:18px;z-index:850;width:52px;height:52px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--lil);cursor:pointer;padding:0;display:grid;place-items:center;box-shadow:0 8px 28px rgba(253,32,253,.18);transition:transform .2s ease, color .2s ease, border-color .2s ease}
+.audit-fab:hover{color:var(--mag);border-color:var(--mag);transform:scale(1.04)}
+.audit-fab svg{display:block;width:22px;height:22px}
+.audit-drawer{position:fixed;inset:0;z-index:900;pointer-events:none}
+.audit-drawer.is-open{pointer-events:auto}
+.audit-drawer__backdrop{position:absolute;inset:0;background:rgba(223,227,230,.5);opacity:0;transition:opacity .28s ease;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.audit-drawer.is-open .audit-drawer__backdrop{opacity:1}
+.audit-drawer__panel{position:absolute;top:0;right:0;width:min(92vw,420px);height:100%;max-width:100%;background:var(--bg);border-left:1px solid var(--line);box-shadow:-16px 0 48px rgba(0,0,0,.08);transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.85,.2,1);overflow:auto;padding:16px 14px 28px}
+.audit-drawer.is-open .audit-drawer__panel{transform:translateX(0)}
+.audit-drawer__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.audit-drawer__head h2{margin:0;font-size:18px;letter-spacing:-.4px;color:var(--lil)}
+.audit-drawer__lead{margin:4px 0 0;color:var(--mut);font-size:12px;line-height:1.4}
+.audit-drawer__close{width:40px;height:40px;border:0;background:transparent;color:var(--lil);cursor:pointer;padding:0;display:grid;place-items:center;border-radius:8px;flex:0 0 auto}
+.audit-drawer__close:hover{color:var(--mag);background:rgba(253,32,253,.06)}
+body.audit-drawer-open{overflow:hidden}
+
+/* lightbox — Figma 48:585 C · Lightbox open (1:1) */
+.lb{position:fixed;inset:0;z-index:1000;background:#eff2f3;opacity:0;pointer-events:none;transition:opacity .32s ease}
+.lb.is-open{opacity:1;pointer-events:auto}
+.lb__underlay{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px;padding:80px 30px 0;overflow:hidden;background:#eff2f3;filter:blur(8px);pointer-events:none}
+.lb__underlay-pin{flex:1 1 calc((100% - 36px) / 4);min-width:calc((100% - 36px) / 4);max-width:calc((100% - 36px) / 4);aspect-ratio:336 / 285.6;border-radius:2px;overflow:hidden}
+.lb__underlay-pin img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.lb__backdrop{position:absolute;inset:0;background:rgba(241,241,241,.78);backdrop-filter:blur(43px);-webkit-backdrop-filter:blur(43px);pointer-events:none}
+.lb__board{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow:hidden}
+.lb__content{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:28px 0 28px;min-height:0;box-sizing:border-box}
+/* main 757×756 @ top 28 */
+.lb__frame{--available-height:calc(100dvh - 144px);--available-width:calc(100vw - 160px);position:relative;width:min(757px,var(--available-width),calc(var(--available-height) * 757 / 756));aspect-ratio:757 / 756;display:flex;align-items:center;justify-content:center;border-radius:var(--card-radius);overflow:hidden;flex:none;min-height:0}
+.lb__img{position:absolute;inset:0;margin:auto;display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--card-radius);pointer-events:none}
+.lb.is-phone .lb__img{border-radius:0}
+.lb.is-square .lb__img{position:relative;inset:auto;width:auto;height:100%;aspect-ratio:1;object-fit:cover;object-position:var(--globe-crop-position)}
+.lb.is-cutout:not(.is-mosaic) .lb__frame{background:var(--control-fill)}
+.lb:is(.is-trimmed-screen,.is-continuous-screen) .lb__img{position:relative;inset:auto;width:auto;height:100%;max-width:100%;aspect-ratio:780 / 1688}
+.lb.is-trimmed-screen .lb__img{clip-path:var(--screen-edge-mask)}
+.lb.is-continuous-screen .lb__img,.lb__thumb.is-continuous-screen img{clip-path:url("#year-screen-corners")}
+.lb__mosaic{position:absolute;inset:0 .5px;display:none;grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));gap:var(--tile-gap);align-content:center;overflow:auto}
+.lb.is-mosaic .lb__img{display:none}
+.lb.is-mosaic .lb__mosaic{display:grid}
+.lb__close{position:absolute;top:14px;right:max(16px,calc((100vw - 1440px) / 2 + 16px));width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--control-fill);display:grid;place-items:center;cursor:pointer;z-index:2}
+.lb__close:hover,.lb__close:focus-visible{background:#fff}
+.lb__close img{display:block;width:22px;height:22px}
+.lb__nav{position:absolute;top:var(--lb-nav-y,378px);translate:0 -50%;width:68px;height:68px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#b87dff;z-index:2}
+.lb__prev{left:max(16px,calc((100vw - 1440px) / 2 + 78px))}
+.lb__next{right:max(16px,calc((100vw - 1440px) / 2 + 70px));left:auto}
+.lb__disk{display:grid;place-items:center;width:52px;height:52px;border-radius:999px;background:var(--control-fill)}
+.lb__nav:hover:not(.is-handoff) .lb__disk,.lb__nav:focus-visible:not(.is-handoff) .lb__disk{background:#fff}
+.lb__disk img{display:block;width:44px;height:44px}
+.lb__prev .lb__disk img{transform:scaleX(-1)}
+.lb__chev{display:none;width:44px;height:44px;flex:0 0 44px}
+.lb__handoff{display:none;min-width:0;flex:0 1 auto;font-family:Inter,"Noto Sans",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.2;color:#b87dff;text-align:left}
+.lb__handoff-title{display:block;overflow-wrap:anywhere;text-wrap:pretty}
+/* Figma 48:622 chip ~221×52 */
+.lb__nav.is-handoff{width:max-content;max-width:min(264px,calc((100vw - 36px) / 2));height:auto;min-height:52px;padding:8px 16px 8px 4px;gap:8px;border-radius:100px;background:var(--control-fill);justify-content:flex-start;align-items:center;translate:0 -50%}
+.lb__nav.is-handoff:hover:not(.is-handoff-armed),.lb__nav.is-handoff:focus-visible:not(.is-handoff-armed){background:#fff}
+.lb__nav.is-handoff .lb__disk{display:none}
+.lb__nav.is-handoff .lb__chev,.lb__nav.is-handoff .lb__handoff{display:block}
+.lb__prev.is-handoff .lb__chev{transform:scaleX(-1)}
+.lb__next.is-handoff{flex-direction:row-reverse;padding-inline:16px 4px}
+.lb__next.is-handoff .lb__chev{transform:none}
+/* thumbs window 557 @ y812 — edge fade like Figma mask */
+.lb__meta{display:flex;flex-direction:column;align-items:center;width:min(557px,calc(100vw - 48px));margin-top:auto;padding-top:28px;flex:0 0 auto}
+.lb__thumbs{position:relative;margin-top:0;display:flex;gap:var(--card-gap);align-items:center;justify-content:flex-start;width:100%;height:60px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12.5%,#000 87.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 12.5%,#000 87.5%,transparent 100%)}
+.lb__thumbs::-webkit-scrollbar{display:none}
+.lb__thumb{flex:0 0 60px;aspect-ratio:1;height:60px;padding:0;border:0;border-radius:var(--card-radius);background:transparent;cursor:pointer;overflow:hidden;display:block}
+.lb__thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.lb__thumb.is-cutout{background:var(--control-fill)}
+.lb__thumb.is-trimmed-screen img{clip-path:var(--screen-edge-mask)}
+.lb__thumb.is-square img{object-fit:cover;object-position:var(--globe-crop-position)}
+.lb__thumb.is-active{background:rgba(255,255,255,.4)}
+.lb__thumb.is-screen{border-radius:0;background:transparent}
+.lb__thumb.is-screen.is-active{outline:1px solid var(--lil);outline-offset:-1px}
+.lb__thumb.is-screen img{width:auto;height:100%;max-width:100%;margin-inline:auto;object-fit:contain}
+@media (max-width:900px){
+  .ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:0;padding:40px 0 28px}
+  .cbwb-nav__links{gap:24px}
+  .lb__underlay{padding:48px 16px 0;gap:8px}
+  .lb__underlay-pin{flex-basis:calc((100% - 16px) / 3);min-width:calc((100% - 16px) / 3);max-width:calc((100% - 16px) / 3)}
+  .lb__meta{padding-top:20px}
+}
+@media (max-width:700px){
+  .site{--brand-inset:11px;--nav-height:36px}
+  .cbwb-header{gap:4.5vw;padding-top:18px}
+  .cbwb-header__wordmark{width:66vw}
+  .cbwb-header__mark{width:9.5vw}
+  .project#loyalty{margin-top:8px}
+  .ph{grid-template-columns:1fr;gap:12px;padding:28px 0 24px}
+  .ph h2{font-size:clamp(28px,8.2vw,40px)}
+  .footer__bottom{grid-template-columns:33% 1fr}
+  .footer{padding-bottom:30px}
+  .footer__wordmarks{padding-top:48px}
+  .footer__address-label{margin-bottom:12px}
+  .masonry--4up .pin--modest,.masonry--4up .pin--mosaic,.masonry--4up .pin--span8,.masonry--4up .pin--span4{grid-column:span 6}
+  .masonry--4up .pin--mosaic,
+  .masonry--4up .pin--mosaic.pin--span4{grid-column:1 / -1}
+  :is(.masonry-break--four-by-three,.masonry-break--thirds){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .masonry--4up :is(.masonry-break--four-by-three,.masonry-break--thirds) > .pin--mosaic{grid-column:1 / -1}
+  .masonry-break--plush{grid-template-columns:1fr}
+  .masonry--4up .phone-row--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .masonry--4up .pin--full{grid-column:span 12}
+  .masonry-break--year{grid-template-columns:1fr}
+  .partner-banner-row{grid-template-columns:minmax(0,1fr)}
+  .masonry--4up .pin--micro{grid-column:span 3}
+  .audit-fab{right:12px;bottom:12px;width:48px;height:48px}
+  .lb__content{display:grid;grid-template-rows:minmax(0,1fr) 60px;justify-items:center;row-gap:74px;padding:70px 0 20px}
+  .lb__frame{--available-width:calc(100vw - 24px);--available-height:calc(100dvh - 226px)}
+  .lb__prev{left:12px}
+  .lb__next{right:12px}
+  .lb__nav{top:auto;bottom:102px;height:52px;translate:none}
+  .lb__nav.is-handoff{height:auto;padding-inline:8px;translate:none}
+  .lb__handoff{font-size:12px}
+  .lb__chev{width:30px;height:30px;flex-basis:30px}
+  .lb__meta{margin-top:0;padding-top:0;width:min(557px,calc(100vw - 24px))}
+  .lb__underlay-pin{flex-basis:calc((100% - 8px) / 2);min-width:calc((100% - 8px) / 2);max-width:calc((100% - 8px) / 2)}
+}
+@media (max-width:700px) and (max-height:480px){
+  .lb__content{display:flex;padding-top:12px}
+  .lb__frame{--available-width:calc(100vw - 144px);--available-height:calc(100dvh - 96px)}
+  .lb__nav,.lb__nav.is-handoff{top:50%;bottom:auto;translate:0 -50%}
+  .lb__nav.is-handoff .lb__handoff{display:none}
+  .lb__meta{margin-top:auto}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  :is(.pin,.lb__mosaic,.lb__thumb):hover img{transform:scale(var(--image-zoom))}
+  :is(.pin,.lb__mosaic,.lb__thumb) img{transition:transform .35s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  .lb{transition:none}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <clipPath id="year-screen-corners" clipPathUnits="objectBoundingBox">
+      <path d="M 0.163 0.0033 H 0.837 C 0.87288 0.0033 0.90564 0.0033 0.94932 0.023488 C 0.993 0.043676 0.993 0.058817 0.993 0.0754 V 0.9246 C 0.993 0.941183 0.993 0.956324 0.94932 0.976512 C 0.90564 0.9967 0.87288 0.9967 0.837 0.9967 H 0.163 C 0.12712 0.9967 0.09436 0.9967 0.05068 0.976512 C 0.007 0.956324 0.007 0.941183 0.007 0.9246 V 0.0754 C 0.007 0.058817 0.007 0.043676 0.05068 0.023488 C 0.09436 0.0033 0.12712 0.0033 0.163 0.0033 Z" />
+    </clipPath>
+  </defs>
+</svg>
+<div class="site">
+  <main class="page">
+    <nav class="cbwb-nav" aria-label="Основная">
+      <a class="cbwb-nav__brand" href="../" aria-label="КБВБ — на главную">
+        <img src="img/chrome/nav-wordmark.png" alt="КБВБ" width="70" height="16" />
+      </a>
+      <div class="cbwb-nav__links">
+        <a class="cbwb-nav__link" href="../">Работы</a>
+        <a class="cbwb-nav__link" href="../about/">О нас</a>
+      </div>
+    </nav>
+    <div class="cbwb-header" aria-hidden="false">
+      <img class="cbwb-header__wordmark" src="img/chrome/header-wordmark.png" alt="КБВБ" width="612" height="151" />
+      <img class="cbwb-header__mark" src="img/chrome/header-mark.png" alt="" width="88" height="88" />
+    </div>
+
+  <section class="project" id="loyalty">
+    <header class="ph">
+      <h2>Программа<br>лояльности</h2>
+      <div class="ph__meta">
+        <p class="blurb">Сезонные и подарочные мотивы с маскотом для программы лояльности.</p>
+        <ul class="ph__tags">
+          <li>Брендинг</li>
+          <li>Интерьер</li>
+          <li>Мебель</li>
+        </ul>
+      </div>
+    </header>
+    <div class="loyalty-gallery"><div class="masonry masonry--4up loyalty-photos"><button type="button" class="pin pin--wide" data-thumb="img/thumbs/01-main_01.webp" data-full="img/loyalty/photos/main_01.png?v=loyalty-mosaic-3" data-alpha="1"><img width="2048" height="2048" src="img/loyalty/photos/main_01.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide" data-thumb="img/thumbs/02-main_02.webp" data-full="img/loyalty/photos/main_02.png?v=loyalty-mosaic-3" data-alpha="1"><img width="2048" height="2048" src="img/loyalty/photos/main_02.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><div class="masonry-break masonry-break--four-by-three"><button type="button" class="pin pin--modest" data-thumb="img/thumbs/03-main_03.webp" data-full="img/loyalty/photos/main_03.png?v=loyalty-mosaic-3" data-alpha="1"><img width="2048" height="2048" src="img/loyalty/photos/main_03.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--modest" data-thumb="img/thumbs/04-main_04.webp" data-full="img/loyalty/photos/main_04.png?v=loyalty-mosaic-3" data-alpha="1"><img width="2048" height="2048" src="img/loyalty/photos/main_04.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--modest pin--mosaic" data-mosaic="1" data-thumb="img/thumbs/05-reskin_01.webp" data-full="img/loyalty/photos/reskin_01.png?v=loyalty-mosaic-3" data-tiles="[{&quot;src&quot;: &quot;img/loyalty/photos/reskin_01.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_02.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_03.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_04.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_05.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_06.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_07.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_08.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_09.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_10.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_11.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/loyalty/photos/reskin_12.png?v=loyalty-mosaic-3&quot;, &quot;title&quot;: &quot;&quot;}]" data-alpha="1"><span class="pin-mosaic" style="--mosaic-cols:4" aria-hidden="true"><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_01.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_02.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_03.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_04.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_05.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_06.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_07.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_08.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_09.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_10.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_11.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/loyalty/photos/reskin_12.png?v=loyalty-mosaic-3" alt="" loading="lazy" decoding="async" draggable="false" /></span></span></button></div></div><p class="loyalty-subhead">НГ пуши</p><div class="masonry masonry--4up loyalty-featured loyalty-push"><div class="masonry-break loyalty-push__lead"><button type="button" class="pin pin--wide" data-thumb="img/thumbs/06-push_01.webp" data-full="img/loyalty/push/push_01.jpg?v=loyalty-mosaic-3" data-push="1"><img width="1000" height="700" src="img/loyalty/push/push_01.jpg?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide" data-thumb="img/thumbs/07-push_02.webp" data-full="img/loyalty/push/push_02.jpg?v=loyalty-mosaic-3" data-push="1"><img width="1000" height="700" src="img/loyalty/push/push_02.jpg?v=loyalty-mosaic-3" alt="" loading="lazy" /></button></div><button type="button" class="pin pin--wide" data-thumb="img/thumbs/08-push_03.webp" data-full="img/loyalty/push/push_03.jpg?v=loyalty-mosaic-3" data-push="1"><img width="1000" height="700" src="img/loyalty/push/push_03.jpg?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide" data-thumb="img/thumbs/09-push_04.webp" data-full="img/loyalty/push/push_04.jpg?v=loyalty-mosaic-3" data-push="1"><img width="1000" height="700" src="img/loyalty/push/push_04.jpg?v=loyalty-mosaic-3" alt="" loading="lazy" /></button></div><p class="loyalty-subhead">Баннеры сайта 1440×720</p><div class="masonry masonry--4up loyalty-featured loyalty-banners"><button type="button" class="pin pin--wide pin--screen" data-thumb="img/thumbs/11-desk_01.webp" data-full="img/loyalty/screens_desk/desk_01.png?v=loyalty-mosaic-3" data-screen="1"><img width="2880" height="1440" src="img/loyalty/screens_desk/desk_01.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide pin--screen" data-thumb="img/thumbs/12-desk_02.webp" data-full="img/loyalty/screens_desk/desk_02.png?v=loyalty-mosaic-3" data-screen="1"><img width="2880" height="1440" src="img/loyalty/screens_desk/desk_02.png?v=loyalty-mosaic-3" alt="" loading="lazy" /></button></div></div>
+  </section>
+  <section class="project" id="year_results">
+    <header class="ph">
+      <h2>Итоги года</h2>
+      <div class="ph__meta">
+        <p class="blurb">Праздничные визуалы и мерч к итогам года.</p>
+        <ul class="ph__tags">
+          <li>Брендинг</li>
+          <li>Мерч</li>
+        </ul>
+      </div>
+    </header>
+    <div class="loyalty-gallery"><div class="masonry masonry--4up year-art"><button type="button" class="pin pin--wide" data-thumb="img/thumbs/13-figma-wide-01.webp" data-full="img/year_results/figma-wide-01.png" data-alpha="1"><img width="840" height="840" src="img/year_results/figma-wide-01.png" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide" data-thumb="img/thumbs/14-08.webp" data-full="img/year_results/08.png?v=year-figma-1" data-alpha="1"><img width="2048" height="2048" src="img/year_results/08.png?v=year-figma-1" alt="" loading="lazy" /></button><div class="masonry-break masonry-break--year"><button type="button" class="pin pin--year-modest" data-thumb="img/thumbs/15-01.webp" data-full="img/year_results/01.png?v=year-figma-1" data-alpha="1"><img width="1199" height="1829" src="img/year_results/01.png?v=year-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--mosaic" data-mosaic="1" data-thumb="img/thumbs/16-22.webp" data-full="img/year_results/22.png?v=year-figma-1" data-tiles="[{&quot;src&quot;: &quot;img/year_results/22.png?v=year-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/year_results/21.png?v=year-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/year_results/15.png?v=year-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/year_results/06.png?v=year-figma-1&quot;, &quot;title&quot;: &quot;&quot;}]" data-alpha="1"><span class="pin-mosaic" style="--mosaic-cols:2" aria-hidden="true"><span class="mosaic-tile"><img src="img/year_results/22.png?v=year-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/year_results/21.png?v=year-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/year_results/15.png?v=year-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/year_results/06.png?v=year-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span></span></button></div></div></div>
+    <div class="loyalty-gallery"><div class="masonry masonry--4up"><div class="masonry-break phone-row phone-row--two"><button type="button" class="pin pin--wide pin--screen" data-thumb="img/thumbs/17-screen_01.webp" data-full="img/year_results/screen_01.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_01.png?v=year-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide pin--screen" data-thumb="img/thumbs/18-screen_02.webp" data-full="img/year_results/screen_02.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_02.png?v=year-figma-1" alt="" loading="lazy" /></button></div><div class="masonry-break phone-row phone-row--four"><button type="button" class="pin pin--screen" data-thumb="img/thumbs/19-screen_03.webp" data-full="img/year_results/screen_03.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_03.png?v=year-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-thumb="img/thumbs/20-screen_04.webp" data-full="img/year_results/screen_04.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_04.png?v=year-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-thumb="img/thumbs/21-screen_05.webp" data-full="img/year_results/screen_05.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_05.png?v=year-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-thumb="img/thumbs/22-screen_06.webp" data-full="img/year_results/screen_06.png?v=year-figma-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/year_results/screen_06.png?v=year-figma-1" alt="" loading="lazy" /></button></div></div></div>
+  </section>
+  <section class="project" id="plush_astronaut">
+    <header class="ph">
+      <h2>Плюшевая игрушка<br>космонавт</h2>
+      <div class="ph__meta">
+        <p class="blurb">Плюш и рендеры космонавта Виши.</p>
+        <ul class="ph__tags">
+          <li>Мерч</li>
+          <li>3D</li>
+        </ul>
+      </div>
+    </header>
+    <div class="loyalty-gallery"><div class="masonry masonry--4up"><button type="button" class="pin pin--full" data-thumb="img/thumbs/23-hero.webp" data-full="img/plush_astronaut/hero.png?v=plush-figma-1" data-alpha="1"><img width="2880" height="1748" src="img/plush_astronaut/hero.png?v=plush-figma-1" alt="" loading="lazy" /></button><div class="masonry-break masonry-break--plush"><button type="button" class="pin pin--span8" data-thumb="img/thumbs/24-turnaround.webp" data-full="img/plush_astronaut/turnaround.png?v=plush-figma-1" data-alpha="1"><img width="954" height="555" src="img/plush_astronaut/turnaround.png?v=plush-figma-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--span4 pin--mosaic" data-mosaic="1" data-thumb="img/thumbs/25-06.webp" data-full="img/plush_astronaut/06.png?v=plush-figma-1" data-tiles="[{&quot;src&quot;: &quot;img/plush_astronaut/06.png?v=plush-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/plush_astronaut/10.png?v=plush-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/plush_astronaut/18b.png?v=plush-figma-1&quot;, &quot;title&quot;: &quot;&quot;}, {&quot;src&quot;: &quot;img/plush_astronaut/back_vector.png?v=plush-figma-1&quot;, &quot;title&quot;: &quot;&quot;}]" data-alpha="1"><span class="pin-mosaic" style="--mosaic-cols:2" aria-hidden="true"><span class="mosaic-tile"><img src="img/plush_astronaut/06.png?v=plush-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/plush_astronaut/10.png?v=plush-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/plush_astronaut/18b.png?v=plush-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span><span class="mosaic-tile"><img src="img/plush_astronaut/back_vector.png?v=plush-figma-1" alt="" loading="lazy" decoding="async" draggable="false" /></span></span></button></div></div></div>
+  </section>
+  <section class="project" id="kids_mode_mascot">
+    <header class="ph">
+      <h2>Маскот для детского<br>режима</h2>
+      <div class="ph__meta">
+        <p class="blurb">Костюм и ассеты маскота для детского режима.</p>
+        <ul class="ph__tags">
+          <li>Брендинг</li>
+          <li>UI</li>
+        </ul>
+      </div>
+    </header>
+    <div class="loyalty-gallery"><div class="masonry masonry--4up"><button type="button" class="pin pin--wide" data-thumb="img/thumbs/26-01.webp" data-full="img/kids_mode_mascot/01.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/01.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide" data-thumb="img/thumbs/27-02.webp" data-full="img/kids_mode_mascot/02.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/02.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin" data-thumb="img/thumbs/28-03.webp" data-full="img/kids_mode_mascot/03.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/03.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin" data-thumb="img/thumbs/29-04.webp" data-full="img/kids_mode_mascot/04.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/04.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin" data-thumb="img/thumbs/30-05.webp" data-full="img/kids_mode_mascot/05.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/05.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin" data-thumb="img/thumbs/31-06.webp" data-full="img/kids_mode_mascot/06.png?v=kids-dense-1" data-alpha="1"><img width="2000" height="2000" src="img/kids_mode_mascot/06.png?v=kids-dense-1" alt="" loading="lazy" /></button><div class="masonry-break phone-row phone-row--two"><button type="button" class="pin pin--wide pin--screen" data-trim-edge="1" data-thumb="img/thumbs/32-screen_01.webp" data-full="img/kids_mode_mascot/screen_01.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_01.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--wide pin--screen" data-trim-edge="1" data-thumb="img/thumbs/33-screen_02.webp" data-full="img/kids_mode_mascot/screen_02.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_02.png?v=kids-dense-1" alt="" loading="lazy" /></button></div><div class="masonry-break phone-row phone-row--four"><button type="button" class="pin pin--screen" data-trim-edge="1" data-thumb="img/thumbs/34-screen_03.webp" data-full="img/kids_mode_mascot/screen_03.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_03.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-trim-edge="1" data-thumb="img/thumbs/35-screen_04.webp" data-full="img/kids_mode_mascot/screen_04.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_04.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-trim-edge="1" data-thumb="img/thumbs/36-screen_05.webp" data-full="img/kids_mode_mascot/screen_05.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_05.png?v=kids-dense-1" alt="" loading="lazy" /></button><button type="button" class="pin pin--screen" data-trim-edge="1" data-thumb="img/thumbs/37-screen_06.webp" data-full="img/kids_mode_mascot/screen_06.png?v=kids-dense-1" data-alpha="1" data-screen="1"><img width="780" height="1688" src="img/kids_mode_mascot/screen_06.png?v=kids-dense-1" alt="" loading="lazy" /></button></div></div></div>
+  </section>
+  <section class="project" id="plastic_comfort_plus">
+    <header class="ph">
+      <h2>Пластиковые фигурки<br>Comfort+</h2>
+      <div class="ph__meta">
+        <p class="blurb">Эскизы и цветовые варианты коллекционных фигурок Виши для Comfort+.</p>
+        <ul class="ph__tags">
+          <li>Мерч</li>
+          <li>Иллюстрация</li>
+          <li>3D</li>
+        </ul>
+      </div>
+    </header>
+    <div class="masonry masonry--4up comfort-gallery">
+      <div class="masonry-break masonry-break--four-by-three">
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/comfort-plus-07.webp" data-full="img/comfort_plus/07.png">
+        <img src="img/comfort_plus/07.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/comfort-plus-16.webp" data-full="img/comfort_plus/16.png">
+        <img src="img/comfort_plus/16.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--mosaic" data-thumb="img/thumbs/comfort-plus-02.webp" data-full="img/comfort_plus/02.png" data-mosaic="1" data-tiles="[{&quot;src&quot;:&quot;img/comfort_plus/02.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/10.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/violet.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/20.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/12.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/15.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/13.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/gradient.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/green.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/18.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/porcelain.png&quot;},{&quot;src&quot;:&quot;img/comfort_plus/19.png&quot;}]" data-alpha="1">
+        <span class="pin-mosaic" style="--mosaic-cols:4" aria-hidden="true">
+          <span class="mosaic-tile"><img src="img/comfort_plus/02.png" width="512" height="512" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/10.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/violet.png" width="1024" height="1024" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/20.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/12.png" width="512" height="512" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/15.png" width="512" height="512" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/13.png" width="512" height="512" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/gradient.png" width="1024" height="1024" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/green.png" width="1024" height="1024" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/18.png" width="512" height="512" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/porcelain.png" width="1024" height="1024" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/comfort_plus/19.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" /></span>
+        </span>
+      </button>
+      </div>
+      <button type="button" class="pin pin--full" data-thumb="img/thumbs/comfort-plus-06.webp" data-full="img/comfort_plus/06.png" data-alpha="1">
+        <img src="img/comfort_plus/06.png" width="2829" height="1743" alt="" loading="lazy" decoding="async" />
+      </button>
+    </div>
+  </section>
+
+  <section class="project" id="ceramic_figurines">
+    <header class="ph">
+      <h2>Керамические<br>фигурки</h2>
+      <div class="ph__meta">
+        <p class="blurb">Варианты керамических фигурок Виши и цветовых сочетаний глазури.</p>
+        <ul class="ph__tags">
+          <li>Мерч</li>
+          <li>3D</li>
+        </ul>
+      </div>
+    </header>
+    <div class="masonry masonry--4up">
+      <button type="button" class="pin pin--wide" data-thumb="img/thumbs/ceramic_figurines-03.webp" data-full="img/ceramic_figurines/03.png">
+        <img src="img/ceramic_figurines/03.png" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+      </button>
+      <button type="button" class="pin pin--wide" data-thumb="img/thumbs/ceramic_figurines-01.webp" data-full="img/ceramic_figurines/01.png">
+        <img src="img/ceramic_figurines/01.png" width="1920" height="1080" alt="" loading="lazy" decoding="async" />
+      </button>
+    </div>
+  </section>
+  <section class="project" id="sculpture_popup">
+    <header class="ph">
+      <h2>Скульптура<br>для поп-апа</h2>
+      <div class="ph__meta">
+        <p class="blurb">Виша в праздничном поп-апе. От визуализации пространства до ракурсов скульптуры.</p>
+        <ul class="ph__tags">
+          <li>Инсталляция</li>
+          <li>3D</li>
+        </ul>
+      </div>
+    </header>
+    <div class="masonry masonry--4up portfolio-reveal">
+      <button type="button" class="pin pin--full" data-thumb="img/thumbs/sculpture_popup-cover.webp" data-full="img/sculpture_popup/cover.png">
+        <img src="img/sculpture_popup/cover.png" width="3840" height="2160" alt="" loading="lazy" decoding="async" />
+      </button>
+      <div class="masonry-break masonry-break--thirds">
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/sculpture_popup-19.webp" data-full="img/sculpture_popup/19.png">
+        <img src="img/sculpture_popup/19.png" width="2048" height="2048" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/sculpture_popup-13.webp" data-full="img/sculpture_popup/13.png" data-alpha="1">
+        <img src="img/sculpture_popup/13.png" width="2420" height="2420" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--mosaic" data-thumb="img/thumbs/sculpture_popup-04.webp" data-full="img/sculpture_popup/04.png" data-mosaic="1" data-tiles="[{&quot;src&quot;:&quot;img/sculpture_popup/04.png&quot;},{&quot;src&quot;:&quot;img/sculpture_popup/08.png&quot;},{&quot;src&quot;:&quot;img/sculpture_popup/16.png&quot;},{&quot;src&quot;:&quot;img/sculpture_popup/17.png&quot;}]" data-alpha="1">
+        <span class="pin-mosaic" style="--mosaic-cols:2" aria-hidden="true">
+          <span class="mosaic-tile"><img src="img/sculpture_popup/04.png" width="2420" height="2420" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/sculpture_popup/08.png" width="800" height="1067" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/sculpture_popup/16.png" width="2420" height="2420" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/sculpture_popup/17.png" width="2420" height="2420" alt="" loading="lazy" decoding="async" /></span>
+        </span>
+      </button>
+      </div>
+    </div>
+  </section>
+  <section class="project" id="partner_banners">
+    <header class="ph">
+      <h2>Баннеры<br>для партнёров</h2>
+      <div class="ph__meta">
+        <p class="blurb">Серия иллюстраций с Вишей для партнёрских кампаний Wildberries.</p>
+        <ul class="ph__tags">
+          <li>Брендинг</li>
+          <li>Иллюстрация</li>
+        </ul>
+      </div>
+    </header>
+    <div class="masonry masonry--4up stack-banners">
+      <button type="button" class="pin pin--full" data-thumb="img/thumbs/partner_banners-yandex.webp" data-full="img/partner_banners/yandex.png">
+        <img src="img/partner_banners/yandex.png" width="1440" height="810" alt="" loading="lazy" decoding="async" />
+      </button>
+      <div class="masonry-break partner-banner-row">
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/partner_banners-vk_music.webp" data-full="img/partner_banners/vk_music.png">
+        <img src="img/partner_banners/vk_music.png" width="1440" height="810" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--wide" data-thumb="img/thumbs/partner_banners-doremi.webp" data-full="img/partner_banners/doremi.png">
+        <img src="img/partner_banners/doremi.png" width="1440" height="810" alt="" loading="lazy" decoding="async" />
+      </button>
+        <button type="button" class="pin pin--mosaic" data-thumb="img/thumbs/partner_banners-kinopoisk.webp" data-full="img/partner_banners/kinopoisk.png" data-mosaic="1" data-mosaic-layout="partner" data-tiles="[{&quot;src&quot;:&quot;img/partner_banners/kinopoisk.png&quot;},{&quot;src&quot;:&quot;img/partner_banners/fit_service.png&quot;},{&quot;src&quot;:&quot;img/partner_banners/xfit.png&quot;},{&quot;src&quot;:&quot;img/partner_banners/magnit.png&quot;},{&quot;src&quot;:&quot;img/partner_banners/coding_school.png&quot;}]">
+          <span class="pin-mosaic partner-mini-grid" aria-hidden="true">
+          <span class="mosaic-tile"><img src="img/partner_banners/kinopoisk.png" width="1440" height="810" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/partner_banners/fit_service.png" width="1440" height="810" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/partner_banners/xfit.png" width="1440" height="810" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/partner_banners/magnit.png" width="1440" height="810" alt="" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/partner_banners/coding_school.png" width="1440" height="810" alt="" loading="lazy" decoding="async" /></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="project" id="wrapping_paper">
+    <header class="ph">
+      <h2>Упаковочная<br>бумага</h2>
+      <div class="ph__meta">
+        <p class="blurb">Серия паттернов с Вишей для подарочной упаковки. От рисунка до примеров на бумаге.</p>
+        <ul class="ph__tags"><li>Упаковка</li><li>Иллюстрация</li></ul>
+      </div>
+    </header>
+    <div class="loyalty-gallery">
+      <div class="masonry masonry--4up"><div class="masonry-break masonry-break--thirds masonry-break--paper">
+      <button type="button" class="pin pin--wide" data-thumb="img/thumbs/wrapping-hero.webp" data-full="img/wrapping_paper/hero.png" data-audit-label="Frame 2147237518 · 17145-14144">
+        <img src="img/wrapping_paper/hero.png" width="2304" height="1856" alt="Яркий паттерн на упаковке в руке" loading="lazy" decoding="async" />
+      </button>
+      <button type="button" class="pin pin--wide" data-thumb="img/thumbs/wrapping-light-mockup.webp" data-full="img/wrapping_paper/light-mockup.png" data-audit-label="Frame 2147237515 · 17145-14116">
+        <img src="img/wrapping_paper/light-mockup.png" width="2304" height="1856" alt="Светлый паттерн на упаковке в руке" loading="lazy" decoding="async" />
+      </button>
+      <button type="button" class="pin pin--mosaic" aria-label="Открыть четыре варианта упаковочной бумаги" data-thumb="img/thumbs/wrapping-variant-01.webp" data-full="img/wrapping_paper/variant-01.png" data-mosaic="1" data-mosaic-layout="paper" data-tiles="[{&quot;src&quot;: &quot;img/wrapping_paper/variant-01.png&quot;, &quot;alt&quot;: &quot;Виша и горох&quot;}, {&quot;src&quot;: &quot;img/wrapping_paper/variant-03.png&quot;, &quot;alt&quot;: &quot;Фиолетовая Виша и знаки WB&quot;}, {&quot;src&quot;: &quot;img/wrapping_paper/variant-05.png&quot;, &quot;alt&quot;: &quot;Знаки WB в капсулах&quot;}, {&quot;src&quot;: &quot;img/wrapping_paper/variant-06.png&quot;, &quot;alt&quot;: &quot;Розовая Виша в динамичных позах&quot;}]">
+        <span class="pin-mosaic paper-mini-grid">
+          <span class="mosaic-tile"><img src="img/wrapping_paper/variant-01.png" width="2304" height="1856" data-audit-label="Frame 2147237523 · 17148-14548" data-audit-thumb="img/thumbs/wrapping-variant-01.webp" alt="Виша и горох" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/wrapping_paper/variant-03.png" width="2304" height="1856" data-audit-label="Frame 2147237525 · 17148-14563" data-audit-thumb="img/thumbs/wrapping-variant-03.webp" alt="Фиолетовая Виша и знаки WB" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/wrapping_paper/variant-05.png" width="2304" height="1856" data-audit-label="Frame 2147237530 · 17148-14726" data-audit-thumb="img/thumbs/wrapping-variant-05.webp" alt="Знаки WB в капсулах" loading="lazy" decoding="async" /></span>
+          <span class="mosaic-tile"><img src="img/wrapping_paper/variant-06.png" width="2304" height="1856" data-audit-label="Frame 2147237531 · 17148-14732" data-audit-thumb="img/thumbs/wrapping-variant-06.webp" alt="Розовая Виша в динамичных позах" loading="lazy" decoding="async" /></span>
+        </span>
+      </button>
+      </div></div>
+    </div>
+  </section>
+  </main>
+  <footer class="footer" id="about">
+    <div class="footer__tagline-wrap">
+      <p class="footer__tagline">Семь раз отрежь, сорок девять отмерь</p>
+    </div>
+    <div class="footer__bottom">
+      <img class="footer__mark" src="img/chrome/footer-mark.svg" width="54" height="54" alt="" />
+      <div>
+        <p class="footer__address-label">Наш адрес</p>
+        <p class="footer__address">Москва, улица Большая Ордынка, 40 ст4</p>
+      </div>
+    </div>
+    <div class="footer__wordmarks" aria-hidden="true">
+      <img src="img/chrome/footer-wordmark.png" width="612" height="151" alt="" />
+      <img src="img/chrome/footer-wordmark.png" width="612" height="151" alt="" />
+    </div>
+  </footer>
+</div>
+
+<button type="button" class="audit-fab" id="auditFab" aria-label="Кадры галереи" aria-expanded="false" aria-controls="auditDrawer">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="3" rx="1.2" fill="currentColor"/><rect x="4" y="10.5" width="10" height="3" rx="1.2" fill="currentColor"/><rect x="4" y="16" width="14" height="3" rx="1.2" fill="currentColor"/></svg>
+</button>
+
+<div class="audit-drawer" id="auditDrawer" aria-hidden="true">
+  <div class="audit-drawer__backdrop" id="auditBackdrop"></div>
+  <aside class="audit-drawer__panel" role="dialog" aria-labelledby="auditDrawerTitle">
+    <div class="audit-drawer__head">
+      <div>
+        <h2 id="auditDrawerTitle">Кадры галереи</h2>
+        <p class="audit-drawer__lead">Нажмите на миниатюру, чтобы увеличить изображение и увидеть его имя.</p>
+      </div>
+      <button type="button" class="audit-drawer__close" id="auditClose" aria-label="Закрыть панель">
+        <svg viewBox="0 0 18 18" aria-hidden="true" width="18" height="18"><path d="M2 2l14 14M16 2L2 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="auditCases"></div>
+  </aside>
+</div>
+
+<dialog class="audit-preview" id="auditPreview" aria-labelledby="auditPreviewTitle">
+  <div class="audit-preview__head">
+    <h2 class="audit-preview__title" id="auditPreviewTitle"></h2>
+    <form method="dialog"><button class="audit-preview__close" aria-label="Закрыть фото" autofocus>×</button></form>
+  </div>
+  <div class="audit-preview__stage" id="auditPreviewStage">
+    <img id="auditPreviewImage" alt="">
+    <p id="auditPreviewError" role="status" hidden>Не удалось загрузить фото.</p>
+  </div>
+  <div class="audit-preview__zoom" aria-label="Масштаб фотографии">
+    <button id="auditZoomOut" type="button" aria-label="Уменьшить">−</button>
+    <button id="auditZoomIn" type="button" aria-label="Увеличить">+</button>
+    <output id="auditZoomLevel" aria-live="polite">100%</output>
+  </div>
+</dialog>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Галерея работ Виши" hidden>
+  <div class="lb__underlay" id="lbUnderlay" aria-hidden="true"></div>
+  <div class="lb__backdrop" aria-hidden="true"></div>
+  <div class="lb__board">
+    <div class="lb__content">
+      <div class="lb__frame"><img class="lb__img" id="lbImg" alt="" /><div class="lb__mosaic" id="lbMosaic" hidden></div></div>
+      <div class="lb__meta">
+        <div class="lb__thumbs" id="lbThumbs" role="group" aria-label="Миниатюры галереи"></div>
+      </div>
+    </div>
+    <button type="button" class="lb__close" id="lbClose" aria-label="закрыть">
+      <img src="img/lb/close.svg" width="22" height="22" alt="">
+    </button>
+    <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="назад">
+      <span class="lb__disk" aria-hidden="true"><img src="img/lb/chevron.svg" width="44" height="44" alt=""></span>
+      <img class="lb__chev" src="img/lb/handoff-chevron.svg" width="44" height="44" alt="">
+      <span class="lb__handoff" id="lbHandoffPrev" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffPrevTitle"></span></span>
+    </button>
+    <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="вперёд">
+      <span class="lb__disk" aria-hidden="true"><img src="img/lb/chevron.svg" width="44" height="44" alt=""></span>
+      <img class="lb__chev" src="img/lb/handoff-chevron.svg" width="44" height="44" alt="">
+      <span class="lb__handoff" id="lbHandoffNext" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffNextTitle"></span></span>
+    </button>
+  </div>
+</div>
+
+<script>
+(function(){
+  const lb=document.getElementById('lb');
+  const img=document.getElementById('lbImg');
+  const mosaicEl=document.getElementById('lbMosaic');
+  const thumbs=document.getElementById('lbThumbs');
+  const underlay=document.getElementById('lbUnderlay');
+  const closeBtn=document.getElementById('lbClose');
+  const prevBtn=document.getElementById('lbPrev');
+  const nextBtn=document.getElementById('lbNext');
+  const handoffPrev=document.getElementById('lbHandoffPrev');
+  const handoffNext=document.getElementById('lbHandoffNext');
+  const handoffPrevTitle=document.getElementById('lbHandoffPrevTitle');
+  const handoffNextTitle=document.getElementById('lbHandoffNextTitle');
+  let allItems=[];
+  let index=0;
+  let opener=null;
+  let closeTimer;
+  function parseTiles(el){
+    if(!el.dataset.tiles) return null;
+    try{ return JSON.parse(el.dataset.tiles); }catch(e){ return null; }
+  }
+  function pinToItem(el, sectionId, sectionTitle){
+    const tiles=el.dataset.mosaic==='1'?parseTiles(el):null;
+    return {
+      pin:el,
+      src:el.dataset.full,
+      thumb:el.dataset.thumb,
+      square:el.classList.contains('pin--year-modest'),
+      mosaicColumns:el.querySelector('.pin-mosaic')?.style.getPropertyValue('--mosaic-cols') || '2',
+      screen:el.dataset.screen==='1' && !el.closest('.loyalty-banners'),
+      trimmedScreen:el.dataset.trimEdge==='1',
+      continuousScreen:sectionId==='year_results' && el.dataset.screen==='1',
+      cutout:el.dataset.alpha==='1' && el.dataset.screen!=='1' && /\.png(?:\?|$)/i.test(el.dataset.full),
+      mosaic:!!tiles,
+      mosaicLayout:el.dataset.mosaicLayout,
+      tiles:tiles,
+      sectionId:sectionId,
+      sectionTitle:sectionTitle
+    };
+  }
+
+  function buildCatalog(){
+    const out=[];
+    document.querySelectorAll('section.project').forEach(function(sec){
+      const sectionId=sec.id||'';
+      const titleEl=sec.querySelector('.ph h2');
+      const sectionTitle=titleEl?titleEl.innerText.replace(/\s+/g,' ').trim():'';
+      Array.from(sec.querySelectorAll('.pin')).forEach(function(el){
+        const item=pinToItem(el, sectionId, sectionTitle);
+        el.setAttribute('aria-label', 'Открыть кадр: '+sectionTitle+', '+(out.length+1));
+        out.push(item);
+      });
+    });
+    return out;
+  }
+
+  function setHandoff(button, label, title, section, direction){
+    const text=section ? 'Раздел – '+section : '';
+    if(title.textContent===text) return;
+    button.classList.toggle('is-handoff',!!text);
+    button.classList.toggle('is-handoff-armed',!!text && button.matches(':hover'));
+    button.setAttribute('aria-label',section ? direction+', раздел '+section : direction);
+    label.setAttribute('aria-hidden',String(!text));
+    title.textContent=text;
+  }
+
+  function updateHandoffPreview(){
+    const current=allItems[index];
+    const previous=allItems[(index-1+allItems.length)%allItems.length];
+    const next=allItems[(index+1)%allItems.length];
+    setHandoff(prevBtn,handoffPrev,handoffPrevTitle,previous.sectionId!==current.sectionId?previous.sectionTitle:'','Назад');
+    setHandoff(nextBtn,handoffNext,handoffNextTitle,next.sectionId!==current.sectionId?next.sectionTitle:'','Вперёд');
+  }
+
+  function makeThumb(item, itemIndex, duplicate){
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='lb__thumb';
+    button.classList.toggle('is-screen',item.screen);
+    button.classList.toggle('is-square',item.square);
+    button.classList.toggle('is-cutout',item.cutout);
+    button.classList.toggle('is-trimmed-screen',item.trimmedScreen);
+    button.classList.toggle('is-continuous-screen',item.continuousScreen);
+    button.dataset.index=String(itemIndex);
+    button.setAttribute('aria-label', item.sectionTitle+', кадр '+(itemIndex+1)+' из '+allItems.length);
+    if(duplicate){
+      button.tabIndex=-1;
+      button.setAttribute('aria-hidden','true');
+    }
+    const preview=new Image();
+    preview.src=item.thumb;
+    preview.alt='';
+    button.append(preview);
+    button.addEventListener('click', function(){ show(itemIndex); });
+    return button;
+  }
+
+  function buildThumbs(){
+    const buffer=Math.min(8,allItems.length);
+    const previous=allItems.slice(-buffer).map(function(item, i){
+      return makeThumb(item,allItems.length-buffer+i,true);
+    });
+    const main=allItems.map(function(item, i){ return makeThumb(item,i,false); });
+    const following=allItems.slice(0,buffer).map(function(item, i){ return makeThumb(item,i,true); });
+    thumbs.replaceChildren(...previous,...main,...following);
+  }
+
+  function renderThumbs(){
+    thumbs.querySelectorAll('button').forEach(function(button){
+      const active=Number(button.dataset.index)===index;
+      button.classList.toggle('is-active',active);
+      if(button.tabIndex!==-1) button.setAttribute('aria-current',String(active));
+    });
+    const active=thumbs.querySelector('.is-active:not([aria-hidden])');
+    if(active) thumbs.scrollLeft=active.offsetLeft+(active.offsetWidth-thumbs.clientWidth)/2;
+  }
+
+  function renderMosaic(tiles){
+    if(!mosaicEl) return;
+    mosaicEl.innerHTML='';
+    (tiles||[]).forEach(function(t){
+      const tile=document.createElement('span');
+      tile.className='mosaic-tile';
+      const im=document.createElement('img');
+      im.src=t.src; im.alt=t.alt||''; im.loading='lazy';
+      tile.append(im);
+      mosaicEl.append(tile);
+    });
+  }
+
+  function renderUnderlay(){
+    const previews=allItems.slice(0,4).map(function(item){ return item.src; });
+    const photoMosaic=allItems.find(function(item){ return item.mosaic; });
+    photoMosaic?.tiles.slice(0,8).forEach(function(tile){ previews.push(tile.src); });
+    const cells=previews.map(function(src){
+      const cell=document.createElement('div');
+      cell.className='lb__underlay-pin';
+      const preview=new Image();
+      preview.src=src;
+      preview.alt='';
+      cell.append(preview);
+      return cell;
+    });
+    underlay.replaceChildren(...cells);
+  }
+
+  function syncNavY(){
+    const frame=lb.querySelector('.lb__frame');
+    if(!frame || !lb.classList.contains('is-open')) return;
+    const r=frame.getBoundingClientRect();
+    // Figma: next center y=378 with image top=28 h=756 → ratio 350/756
+    const mid=r.top + r.height * (350 / 756);
+    lb.style.setProperty('--lb-nav-y', mid + 'px');
+  }
+
+  function show(i){
+    if(!allItems.length) return;
+    index=(i+allItems.length)%allItems.length;
+    const it=allItems[index];
+    lb.classList.toggle('is-phone',it.screen);
+    lb.classList.toggle('is-square',it.square);
+    lb.classList.toggle('is-cutout',it.cutout);
+    lb.classList.toggle('is-trimmed-screen',it.trimmedScreen);
+    lb.classList.toggle('is-continuous-screen',it.continuousScreen);
+    mosaicEl.classList.toggle('partner-mini-grid',it.mosaicLayout==='partner');
+    mosaicEl.classList.toggle('paper-mini-grid',it.mosaicLayout==='paper');
+    if(it.mosaic && it.tiles && it.tiles.length){
+      lb.classList.add('is-mosaic');
+      if(mosaicEl){ mosaicEl.hidden=false; }
+      img.removeAttribute('src');
+      img.alt='';
+      mosaicEl.style.setProperty('--mosaic-cols',it.mosaicColumns);
+      renderMosaic(it.tiles);
+    }else{
+      lb.classList.remove('is-mosaic');
+      if(mosaicEl){ mosaicEl.hidden=true; mosaicEl.innerHTML=''; }
+      img.src=it.src;
+      img.alt=it.sectionTitle+', кадр '+(index+1);
+    }
+    renderThumbs();
+    updateHandoffPreview();
+    requestAnimationFrame(function(){
+      syncNavY();
+      requestAnimationFrame(syncNavY);
+    });
+  }
+
+  function openFromPin(pin){
+    const selected=allItems.findIndex(function(item){ return item.pin===pin; });
+    if(selected<0) return;
+    clearTimeout(closeTimer);
+    opener=pin;
+    lb.hidden=false;
+    lb.inert=false;
+    lb.classList.add('is-open');
+    document.body.classList.add('lb-open');
+    if(!thumbs.childElementCount) buildThumbs();
+    if(!underlay.childElementCount) renderUnderlay();
+    show(selected);
+    closeBtn.focus({preventScroll:true});
+  }
+
+  function close(){
+    lb.classList.remove('is-open');
+    lb.inert=true;
+    document.body.classList.remove('lb-open');
+    opener?.focus({preventScroll:true});
+    closeTimer=setTimeout(function(){
+      lb.hidden=true;
+      lb.classList.remove('is-mosaic');
+      img.removeAttribute('src');
+      mosaicEl.hidden=true;
+      mosaicEl.replaceChildren();
+    },320);
+  }
+
+  function step(d){
+    if(!allItems.length) return;
+    const nextIndex=(index+d+allItems.length)%allItems.length;
+    show(nextIndex);
+  }
+
+  document.addEventListener('click', function(e){
+    const pin=e.target.closest('.pin');
+    if(pin){ e.preventDefault(); openFromPin(pin); }
+  });
+  closeBtn.addEventListener('click', function(e){ e.stopPropagation(); close(); });
+  prevBtn.addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
+  nextBtn.addEventListener('click', function(e){ e.stopPropagation(); step(1); });
+  [prevBtn,nextBtn].forEach(function(button){
+    button.addEventListener('pointerleave',function(){
+      button.classList.remove('is-handoff-armed');
+    });
+  });
+  lb.addEventListener('click', function(e){
+    if(
+      e.target===lb ||
+      e.target.classList.contains('lb__board') ||
+      e.target.classList.contains('lb__backdrop') ||
+      e.target.classList.contains('lb__content') ||
+      e.target.classList.contains('lb__underlay')
+    ) close();
+  });
+  document.addEventListener('keydown', function(e){
+    const drawer=document.getElementById('auditDrawer');
+    const drawerOpen=drawer && drawer.classList.contains('is-open');
+    if(auditPreview.open) return;
+    if(e.key==='Escape'){
+      if(!lb.hidden && lb.classList.contains('is-open')) close();
+      else if(drawerOpen) closeAuditDrawer();
+      return;
+    }
+    if(lb.hidden || !lb.classList.contains('is-open')) return;
+    if(e.key==='Tab'){
+      const controls=Array.from(lb.querySelectorAll('button:not([tabindex="-1"])'));
+      const first=controls[0];
+      const last=controls[controls.length-1];
+      if(e.shiftKey && document.activeElement===first){
+        e.preventDefault();
+        last.focus();
+      }else if(!e.shiftKey && document.activeElement===last){
+        e.preventDefault();
+        first.focus();
+      }
+    }else if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
+      e.preventDefault();
+      step(e.key==='ArrowLeft'?-1:1);
+    }
+  });
+  allItems=buildCatalog();
+  window.addEventListener('resize',function(){
+    if(!lb.classList.contains('is-open')) return;
+    syncNavY();
+    renderThumbs();
+  });
+
+  const auditFab=document.getElementById('auditFab');
+  const auditDrawer=document.getElementById('auditDrawer');
+  const auditBackdrop=document.getElementById('auditBackdrop');
+  const auditClose=document.getElementById('auditClose');
+  function auditGroup(label,count){
+    const group=document.createElement('details');
+    group.className='audit-group';
+    const summary=document.createElement('summary');
+    summary.textContent=count===null?label:label+' · '+count;
+    group.append(summary);
+    return group;
+  }
+  const auditPreview=document.getElementById('auditPreview');
+  const auditPreviewStage=document.getElementById('auditPreviewStage');
+  const auditImage=document.getElementById('auditPreviewImage');
+  const auditPreviewError=document.getElementById('auditPreviewError');
+  const auditZoomOut=document.getElementById('auditZoomOut');
+  const auditZoomIn=document.getElementById('auditZoomIn');
+  const auditZoomLevel=document.getElementById('auditZoomLevel');
+  const auditZoomSteps=[1,1.5,2,3,4];
+  let auditZoomIndex=0;
+  function sizeAuditPreview(){
+    const fit=Math.min(auditPreviewStage.clientWidth/auditImage.naturalWidth,
+      auditPreviewStage.clientHeight/auditImage.naturalHeight,1);
+    const scale=auditZoomSteps[auditZoomIndex];
+    if(auditImage.naturalWidth) auditImage.style.width=fit*auditImage.naturalWidth*scale+'px';
+    auditZoomLevel.value=Math.round(scale*100)+'%';
+    auditZoomOut.disabled=!auditImage.naturalWidth||auditZoomIndex===0;
+    auditZoomIn.disabled=!auditImage.naturalWidth||auditZoomIndex===auditZoomSteps.length-1;
+  }
+  function showAuditPreview(src,name){
+    document.getElementById('auditPreviewTitle').textContent=name;
+    auditZoomIndex=0;
+    auditImage.hidden=true;
+    auditPreviewError.hidden=true;
+    auditImage.alt=name;
+    auditImage.src=src;
+    auditPreview.showModal();
+    auditPreviewStage.scrollTo(0,0);
+    sizeAuditPreview();
+  }
+  auditImage.addEventListener('load',()=>{
+    auditImage.hidden=false;
+    sizeAuditPreview();
+  });
+  auditImage.addEventListener('error',()=>{
+    auditPreviewError.hidden=false;
+    sizeAuditPreview();
+  });
+  auditZoomOut.addEventListener('click',()=>{auditZoomIndex--;sizeAuditPreview();});
+  auditZoomIn.addEventListener('click',()=>{auditZoomIndex++;sizeAuditPreview();});
+  auditPreview.addEventListener('close',()=>auditImage.removeAttribute('src'));
+  window.addEventListener('resize',()=>{if(auditPreview.open) sizeAuditPreview();});
+  function auditItems(entries){
+    const list=document.createElement('ul');
+    list.className='audit-items';
+    entries.forEach(({src,thumb,name})=>{
+      const item=document.createElement('li');
+      item.className='audit-item';
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='audit-open';
+      const preview=document.createElement('img');
+      preview.src=thumb||src;
+      preview.alt='';
+      preview.loading='lazy';
+      const label=document.createElement('span');
+      const filename=new URL(src,document.baseURI).pathname.split('/').pop();
+      label.textContent=name?filename+' · '+name:filename;
+      button.append(preview,label);
+      button.addEventListener('click',()=>showAuditPreview(src,label.textContent));
+      item.append(button);
+      list.append(item);
+    });
+    return list;
+  }
+  function buildAudit(){
+    const container=document.getElementById('auditCases');
+    if(container.childElementCount) return;
+    document.querySelectorAll('section.project').forEach(section=>{
+      const block=document.createElement('section');
+      block.className='audit-block';
+      const heading=document.createElement('h3');
+      heading.textContent=section.querySelector('h2').innerText.replace(/\s+/g,' ');
+      const selected=new Map();
+      section.querySelectorAll('.pin[data-full]').forEach(pin=>{
+        const entries=pin.dataset.mosaic
+          ?Array.from(pin.querySelectorAll('.mosaic-tile img'),img=>({src:img.getAttribute('src'),thumb:img.dataset.auditThumb,name:img.dataset.auditLabel}))
+          :[{src:pin.dataset.full,thumb:pin.dataset.thumb,name:pin.dataset.auditLabel}];
+        entries.forEach(entry=>selected.set(new URL(entry.src,document.baseURI).pathname,entry));
+      });
+      const included=auditGroup('На лендинге',selected.size);
+      included.append(auditItems([...selected.values()]));
+      block.append(heading);
+      block.append(included);
+      container.append(block);
+    });
+  }
+  function openAuditDrawer(){
+    if(!auditDrawer) return;
+    buildAudit();
+    auditDrawer.classList.add('is-open');
+    auditDrawer.setAttribute('aria-hidden','false');
+    auditFab.setAttribute('aria-expanded','true');
+    document.body.classList.add('audit-drawer-open');
+  }
+  function closeAuditDrawer(){
+    if(!auditDrawer) return;
+    auditDrawer.classList.remove('is-open');
+    auditDrawer.setAttribute('aria-hidden','true');
+    auditFab.setAttribute('aria-expanded','false');
+    document.body.classList.remove('audit-drawer-open');
+  }
+  if(auditFab) auditFab.addEventListener('click', function(){
+    if(auditDrawer.classList.contains('is-open')) closeAuditDrawer();
+    else openAuditDrawer();
+  });
+  if(auditClose) auditClose.addEventListener('click', closeAuditDrawer);
+  if(auditBackdrop) auditBackdrop.addEventListener('click', closeAuditDrawer);
+})();
+</script>
+</body>
 </html>
