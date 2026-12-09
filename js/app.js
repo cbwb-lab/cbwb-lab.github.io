@@ -21,7 +21,7 @@
     return "/" + parts.join("/");
   })();
 
-  const vishaStripScript = new URL("visha-strip.js?v=2", document.currentScript.src);
+  const vishaStripScript = new URL("visha-strip.js?v=3", document.currentScript.src);
   const standaloneRoutes = new Set(["/project-mascot"]);
   const asset = (path) => `${BASE}/${path}`.replace(/\/{2,}/g, "/").replace(":/", "://");
   const img = (hash) => asset(`img/projects/${hash}.png`);

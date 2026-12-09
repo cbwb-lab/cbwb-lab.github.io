@@ -47,30 +47,51 @@ class VishaPreviewStrip extends HTMLElement {
     );
     let pointer = null;
     let suppressClick = false;
-    let resumeTimer = 0;
+    let direction = 1;
+    let glideFrame = 0;
 
-    const resume = () => {
-      if (!reducedMotion.matches && !pointer && !resumeTimer && !viewport.matches(":focus-visible")) {
-        animation.play();
-      } else {
-        animation.pause();
-      }
+    const cycle = (time, duration) => ((time % duration) + duration) % duration;
+    const setDirection = (next) => {
+      if (next === direction) return;
+      const { duration } = animation.effect.getTiming();
+      const phase = cycle(Number(animation.currentTime ?? 0), duration);
+      animation.effect.updateTiming({ direction: next === 1 ? "normal" : "reverse" });
+      animation.currentTime = duration - phase;
+      direction = next;
     };
-    const resumeAfterInteraction = () => {
-      clearTimeout(resumeTimer);
-      resumeTimer = setTimeout(() => {
-        resumeTimer = 0;
-        resume();
-      }, 1200);
+    const stopGlide = () => {
+      cancelAnimationFrame(glideFrame);
+      animation.updatePlaybackRate(1);
+    };
+    const resume = () => {
+      if (reducedMotion.matches || pointer) {
+        stopGlide();
+        animation.pause();
+      } else {
+        animation.play();
+      }
     };
     const scrollBy = (distance) => {
       const width = group.getBoundingClientRect().width;
       if (!width) return;
-      animation.pause();
       const { duration } = animation.effect.getTiming();
-      const time = Number(animation.currentTime ?? 0) + (distance / width) * duration;
-      animation.currentTime = ((time % duration) + duration) % duration;
-      resumeAfterInteraction();
+      const time = Number(animation.currentTime ?? 0) + direction * distance / width * duration;
+      animation.currentTime = cycle(time, duration);
+    };
+    const releaseWithMomentum = (velocity) => {
+      if (reducedMotion.matches) return;
+      const base = group.getBoundingClientRect().width / animation.effect.getTiming().duration;
+      const rate = Math.min(8, Math.abs(velocity) / base);
+      if (rate <= 1 || !Number.isFinite(rate)) return;
+
+      animation.updatePlaybackRate(rate);
+      const started = performance.now();
+      const coast = now => {
+        const remaining = Math.max(0, 1 - (now - started) / 800);
+        animation.updatePlaybackRate(1 + (rate - 1) * remaining ** 3);
+        if (remaining > 0) glideFrame = requestAnimationFrame(coast);
+      };
+      glideFrame = requestAnimationFrame(coast);
     };
 
     viewport.addEventListener("wheel", event => {
@@ -80,13 +101,23 @@ class VishaPreviewStrip extends HTMLElement {
       if (!event.cancelable || event.ctrlKey) return;
       event.preventDefault();
       const unit = mode === 1 ? 16 : mode === 2 ? viewport.clientWidth : 1;
-      scrollBy(horizontal * unit);
+      if (pointer) return;
+      stopGlide();
+      const distance = horizontal * unit;
+      if (Math.abs(distance) >= 4) setDirection(Math.sign(distance));
+      scrollBy(distance);
     }, { passive: false, signal });
     viewport.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0) return;
       suppressClick = false;
-      pointer = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX };
-      animation.pause();
+      pointer = {
+        id: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        lastX: event.clientX,
+        samples: [{ x: event.clientX, time: event.timeStamp }],
+      };
+      resume();
     }, { signal });
     viewport.addEventListener("pointermove", event => {
       if (event.pointerId !== pointer?.id) return;
@@ -99,12 +130,23 @@ class VishaPreviewStrip extends HTMLElement {
       }
       scrollBy(pointer.lastX - event.clientX);
       pointer.lastX = event.clientX;
+      pointer.samples.push({ x: event.clientX, time: event.timeStamp });
+      pointer.samples = pointer.samples.filter(sample => event.timeStamp - sample.time <= 120);
     }, { signal });
     const finishDrag = event => {
       if (event.pointerId !== pointer?.id) return;
+      const { startX, lastX, samples } = pointer;
+      const start = samples[0];
+      const last = samples.at(-1);
+      const velocity = event.type === "pointerup" && event.timeStamp - last.time <= 90
+        ? (start.x - last.x) / Math.max(8, event.timeStamp - start.time)
+        : 0;
+      const displacement = startX - lastX;
       pointer = null;
       viewport.classList.remove("is-dragging");
-      resumeAfterInteraction();
+      if (suppressClick && displacement) setDirection(Math.sign(velocity || displacement));
+      resume();
+      releaseWithMomentum(velocity);
     };
     for (const type of ["pointerup", "pointercancel"]) {
       viewport.addEventListener(type, finishDrag, { signal });
@@ -125,10 +167,11 @@ class VishaPreviewStrip extends HTMLElement {
     viewport.addEventListener("keydown", event => {
       if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
       event.preventDefault();
-      scrollBy(group.firstElementChild.clientWidth * (event.key === "ArrowRight" ? 1 : -1));
+      stopGlide();
+      const keyDirection = event.key === "ArrowRight" ? 1 : -1;
+      setDirection(keyDirection);
+      scrollBy(group.firstElementChild.clientWidth * keyDirection);
     }, { signal });
-    viewport.addEventListener("focus", resume, { signal });
-    viewport.addEventListener("blur", resume, { signal });
     reducedMotion.addEventListener("change", resume, { signal });
     compact.addEventListener("change", () => {
       const oldDuration = animation.effect.getTiming().duration;
@@ -138,7 +181,7 @@ class VishaPreviewStrip extends HTMLElement {
       animation.currentTime = time;
     }, { signal });
     this.events.signal.addEventListener("abort", () => {
-      clearTimeout(resumeTimer);
+      cancelAnimationFrame(glideFrame);
       animation.cancel();
     }, { once: true });
     resume();
