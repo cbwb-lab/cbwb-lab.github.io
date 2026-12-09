@@ -1,5 +1,5 @@
 @import url("project-chrome.css?v=1");
-@import url("visha-strip.css?v=1");
+@import url("visha-strip.css?v=2");
 
 /* Instrument Sans (Figma). No Cyrillic in the font file — Noto Sans covers RU
    the same way Figma’s published site falls back for missing glyphs. */

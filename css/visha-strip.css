@@ -1,13 +1,15 @@
 visha-preview-strip {
   --strip-height: clamp(220px, 23.2vw, 446px);
   display: block;
-  position: relative;
 }
 
 .visha-strip__viewport {
   display: block;
   height: var(--strip-height);
   overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
   background: #f2f2f2;
 }
 
@@ -18,8 +20,8 @@ visha-preview-strip {
   height: 100%;
 }
 
-.visha-strip__track {
-  animation: visha-strip-loop 48s linear infinite;
+.visha-strip__viewport.is-dragging {
+  cursor: grabbing;
 }
 
 .visha-strip__image {
@@ -35,35 +37,6 @@ visha-preview-strip {
   width: calc(var(--strip-height) * 853.124 / 840);
 }
 
-.visha-strip__control {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255,255,255,.92);
-  color: #522773;
-  font: 16px system-ui, sans-serif;
-  cursor: pointer;
-}
-
-visha-preview-strip[data-paused] .visha-strip__track {
-  animation-play-state: paused;
-}
-
-visha-preview-strip[data-manual] .visha-strip__viewport {
-  overflow-x: auto;
-}
-
-visha-preview-strip[data-manual] .visha-strip__group[aria-hidden] {
-  display: none;
-}
-
 .project-block--visha .project-block__meta {
   display: block;
 }
@@ -72,16 +45,8 @@ visha-preview-strip[data-manual] .visha-strip__group[aria-hidden] {
   margin-inline: var(--pad);
 }
 
-@keyframes visha-strip-loop {
-  to { transform: translateX(-50%); }
-}
-
 @media (max-width: 700px) {
   visha-preview-strip {
     --strip-height: clamp(160px, 62vw, 300px);
-  }
-
-  .visha-strip__track {
-    animation-duration: 36s;
   }
 }

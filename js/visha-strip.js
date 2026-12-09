@@ -18,6 +18,10 @@ class VishaPreviewStrip extends HTMLElement {
     if (viewport instanceof HTMLAnchorElement) {
       viewport.href = this.getAttribute("href");
       viewport.setAttribute("aria-label", "Открыть проект «Виша»");
+    } else {
+      viewport.tabIndex = 0;
+      viewport.setAttribute("role", "region");
+      viewport.setAttribute("aria-label", "Галерея Виши");
     }
 
     const track = document.createElement("span");
@@ -28,25 +32,121 @@ class VishaPreviewStrip extends HTMLElement {
     track.append(group, duplicate);
     viewport.append(track);
 
-    const motionControl = document.createElement("button");
-    motionControl.type = "button";
-    motionControl.className = "visha-strip__control";
+    this.append(viewport);
+    this.enableScrolling(viewport, track, group);
+  }
+
+  enableScrolling(viewport, track, group) {
+    this.events = new AbortController();
+    const { signal } = this.events;
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const setPaused = (paused) => {
-      this.toggleAttribute("data-paused", paused);
-      motionControl.textContent = paused ? "▶" : "Ⅱ";
-      motionControl.setAttribute("aria-label", paused ? "Запустить ряд" : "Приостановить ряд");
-    };
-    this.toggleAttribute("data-manual", reducedMotion.matches);
-    setPaused(reducedMotion.matches);
-    motionControl.addEventListener("click", () => {
-      if (this.hasAttribute("data-manual")) {
-        this.removeAttribute("data-manual");
-        viewport.scrollLeft = 0;
+    const compact = matchMedia("(max-width: 700px)");
+    const animation = track.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }],
+      { duration: compact.matches ? 36000 : 48000, iterations: Infinity },
+    );
+    let pointer = null;
+    let suppressClick = false;
+    let resumeTimer = 0;
+
+    const resume = () => {
+      if (!reducedMotion.matches && !pointer && !resumeTimer && !viewport.matches(":focus-visible")) {
+        animation.play();
+      } else {
+        animation.pause();
       }
-      setPaused(!this.hasAttribute("data-paused"));
-    });
-    this.append(viewport, motionControl);
+    };
+    const resumeAfterInteraction = () => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        resumeTimer = 0;
+        resume();
+      }, 1200);
+    };
+    const scrollBy = (distance) => {
+      const width = group.getBoundingClientRect().width;
+      if (!width) return;
+      animation.pause();
+      const { duration } = animation.effect.getTiming();
+      const time = Number(animation.currentTime ?? 0) + (distance / width) * duration;
+      animation.currentTime = ((time % duration) + duration) % duration;
+      resumeAfterInteraction();
+    };
+
+    viewport.addEventListener("wheel", event => {
+      const mode = event.deltaMode;
+      const horizontal = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+      if (!horizontal || (!event.shiftKey && Math.abs(horizontal) < Math.abs(event.deltaY))) return;
+      if (!event.cancelable || event.ctrlKey) return;
+      event.preventDefault();
+      const unit = mode === 1 ? 16 : mode === 2 ? viewport.clientWidth : 1;
+      scrollBy(horizontal * unit);
+    }, { passive: false, signal });
+    viewport.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressClick = false;
+      pointer = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX };
+      animation.pause();
+    }, { signal });
+    viewport.addEventListener("pointermove", event => {
+      if (event.pointerId !== pointer?.id) return;
+      if (!suppressClick) {
+        const horizontal = Math.abs(event.clientX - pointer.startX);
+        if (horizontal < 6 || horizontal < Math.abs(event.clientY - pointer.startY)) return;
+        suppressClick = true;
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add("is-dragging");
+      }
+      scrollBy(pointer.lastX - event.clientX);
+      pointer.lastX = event.clientX;
+    }, { signal });
+    const finishDrag = event => {
+      if (event.pointerId !== pointer?.id) return;
+      pointer = null;
+      viewport.classList.remove("is-dragging");
+      resumeAfterInteraction();
+    };
+    for (const type of ["pointerup", "pointercancel"]) {
+      viewport.addEventListener(type, finishDrag, { signal });
+    }
+    viewport.addEventListener("lostpointercapture", event => {
+      if (event.target === viewport) finishDrag(event);
+    }, { signal });
+    viewport.addEventListener("pointerleave", event => {
+      if (!viewport.hasPointerCapture(event.pointerId)) finishDrag(event);
+    }, { signal });
+    viewport.addEventListener("click", event => {
+      if (!suppressClick || !event.detail) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, { capture: true, signal });
+    viewport.addEventListener("dragstart", event => event.preventDefault(), { signal });
+    viewport.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      scrollBy(group.firstElementChild.clientWidth * (event.key === "ArrowRight" ? 1 : -1));
+    }, { signal });
+    viewport.addEventListener("focus", resume, { signal });
+    viewport.addEventListener("blur", resume, { signal });
+    reducedMotion.addEventListener("change", resume, { signal });
+    compact.addEventListener("change", () => {
+      const oldDuration = animation.effect.getTiming().duration;
+      const duration = compact.matches ? 36000 : 48000;
+      const time = Number(animation.currentTime ?? 0) * (duration / oldDuration);
+      animation.effect.updateTiming({ duration });
+      animation.currentTime = time;
+    }, { signal });
+    this.events.signal.addEventListener("abort", () => {
+      clearTimeout(resumeTimer);
+      animation.cancel();
+    }, { once: true });
+    resume();
+  }
+
+  disconnectedCallback() {
+    this.events?.abort();
+    this.replaceChildren();
   }
 
   createGroup() {
