@@ -21,6 +21,7 @@
     return "/" + parts.join("/");
   })();
 
+  const vishaStripScript = new URL("visha-strip.js?v=1", document.currentScript.src);
   const standaloneRoutes = new Set(["/project-mascot"]);
   const asset = (path) => `${BASE}/${path}`.replace(/\/{2,}/g, "/").replace(":/", "://");
   const img = (hash) => asset(`img/projects/${hash}.png`);
@@ -114,7 +115,17 @@
   function renderHome() {
     const cards = homeProjects
       .map((p) => {
-        const images = p.previewImages ? p.previewImages.map(asset) : p.thumbs.map(img);
+        if (p.loopPreview) {
+          return `
+            <div class="project-block project-block--visha">
+              <visha-preview-strip href="${href(p.path)}"></visha-preview-strip>
+              <a class="project-block__meta" href="${href(p.path)}">
+                <p class="project-block__title">${p.title}</p>
+                <p class="project-block__subtitle">${p.subtitle}</p>
+              </a>
+            </div>`;
+        }
+        const images = p.thumbs.map(img);
         return `
       <a class="project-block" href="${href(p.path)}">
         <div class="project-block__carousel">
@@ -265,7 +276,10 @@
     const root = document.getElementById("app");
     if (path === "/about") root.innerHTML = renderAbout();
     else if (projects[path]) root.innerHTML = renderProject(path);
-    else root.innerHTML = renderHome();
+    else {
+      root.innerHTML = renderHome();
+      import(vishaStripScript);
+    }
     window.scrollTo(0, 0);
   }
 

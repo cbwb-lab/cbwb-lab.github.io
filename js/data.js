@@ -67,11 +67,7 @@ window.CBWB = {
       path: "/project-mascot",
       title: "Виша",
       subtitle: "Маскот Wildberries",
-      previewImages: [
-        "project-mascot/img/home/visha-loyalty.webp",
-        "project-mascot/img/home/visha-new-year.webp",
-        "project-mascot/img/home/visha-astronaut.webp",
-      ],
+      loopPreview: true,
     },
     {
       path: "/project-facade",
