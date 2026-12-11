@@ -1,33 +1,316 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>cbwb</title>
-    <meta name="description" content="КБВБ — исследуем, проектируем, внедряем" />
-    <script>
-      (function () {
-        var parts = location.pathname.split('/').filter(Boolean);
-        var routes = {about:1,'project-mascot':1,'project-facade':1,'project-grafica':1,'project-guide':1,'project-merch':1,'project-smart-pvz':1};
-        var base = '/';
-        if (parts.length) {
-          if (routes[parts[parts.length - 1]]) {
-            base = parts.length > 1 ? '/' + parts.slice(0, -1).join('/') + '/' : '/';
-          } else {
-            base = '/' + parts.join('/') + '/';
-          }
-        }
-        // local python server at / or /about/ → if first segment is a route, base is /
-        if (parts.length === 1 && routes[parts[0]]) base = '/';
-        document.write('<base href="' + base + '">');
-        window.__CBWB_BASE__ = base.replace(/\/$/, '') || '';
-      })();
-    </script>
-    <link rel="stylesheet" href="css/styles.css?v=8" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script src="js/data.js?v=4"></script>
-    <script src="js/app.js?v=5"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брендинг входной группы — КБВБ</title>
+  <meta name="description" content="Вывеска, режимник и свет для входной группы пунктов выдачи Wildberries.">
+  <link rel="stylesheet" href="../css/project-chrome.css">
+  <link rel="stylesheet" href="css/case.css">
+  <link rel="stylesheet" href="css/expanded.css">
+  <link rel="stylesheet" href="css/selected.css">
+  <link rel="stylesheet" href="../portfolio-shared/lightbox.css">
+  <script defer src="../portfolio-shared/lightbox.js"></script>
+</head>
+<body class="case-expanded case-selected">
+  <div class="site">
+    <nav class="nav" aria-label="Главная навигация">
+      <div class="nav__left">
+        <a class="nav__logo" href="../" aria-label="КБВБ — на главную">
+          <img src="../img/brand/logo-nav.svg" alt="КБВБ" width="70" height="16">
+        </a>
+      </div>
+      <div class="nav__right">
+        <a class="nav__link is-active" href="../">Работы</a>
+        <a class="nav__link" href="../about/">О нас</a>
+      </div>
+    </nav>
+    <header class="brand">
+      <img class="brand__wordmark" src="../img/brand/logo-wordmark.svg" alt="КБВБ" width="611" height="151">
+      <img class="brand__mark" src="../img/brand/logo-mark.svg" alt="" width="88" height="88">
+    </header>
+    <main>
+      <article class="project" aria-labelledby="case-title">
+        <header class="project-heading">
+          <h1 id="case-title">Брендинг<br>входной группы</h1>
+          <div class="project-heading__copy">
+            <p>Мы разработали оформление входов в пункты выдачи Wildberries. С тротуара должно быть видно, где вход, а у двери — часы работы.</p>
+          </div>
+        </header>
+        <section class="gallery" aria-label="Галерея проекта" data-lightbox-gallery>
+          <button class="pin" type="button" aria-label="Увеличить. Вход с улицы" data-lightbox-section="Входные группы" data-title="Вход с улицы" data-full="selected-assets/2928-28-full.webp" data-thumb="selected-assets/2928-28-240.webp" style="--frame-ratio:1920/1080">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2928-28-240.webp 240w, selected-assets/2928-28-384.webp 384w, selected-assets/2928-28-576.webp 576w, selected-assets/2928-28-768.webp 768w" sizes="(max-width: 1920px) calc(100vw - 24px), 1896px">
+              <img src="selected-assets/2928-28-768.webp" srcset="selected-assets/2928-28-240.webp 240w, selected-assets/2928-28-384.webp 384w, selected-assets/2928-28-576.webp 576w, selected-assets/2928-28-768.webp 768w, selected-assets/2928-28-960.webp 960w, selected-assets/2928-28-1200.webp 1200w, selected-assets/2928-28-1440.webp 1440w, selected-assets/2928-28-1920.webp 1920w" sizes="(max-width: 1920px) calc(100vw - 24px), 1896px" width="1920" height="1080" alt="Вход с улицы" fetchpriority="high">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход с улицы</span>
+          </button>
+          <div class="selected-row selected-row--lead" data-lightbox-section="Входные группы" role="group" aria-label="Основные 3D-визуализации">
+          <button class="pin" type="button" aria-label="Увеличить. Вход на тёмном фасаде" data-title="Вход на тёмном фасаде" data-full="selected-assets/2611-9620-full.webp" data-thumb="selected-assets/2611-9620-240.webp" style="--frame-ratio:960/539">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9620-240.webp 240w, selected-assets/2611-9620-384.webp 384w, selected-assets/2611-9620-576.webp 576w, selected-assets/2611-9620-768.webp 768w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 32px) / 2), 944px">
+              <img src="selected-assets/2611-9620-576.webp" srcset="selected-assets/2611-9620-240.webp 240w, selected-assets/2611-9620-384.webp 384w, selected-assets/2611-9620-576.webp 576w, selected-assets/2611-9620-768.webp 768w, selected-assets/2611-9620-960.webp 960w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 32px) / 2), 944px" width="960" height="539" alt="Вход на тёмном фасаде" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход на тёмном фасаде</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Стеклянный фасад" data-title="Стеклянный фасад" data-full="selected-assets/5335-6-full.webp" data-thumb="selected-assets/5335-6-240.webp" style="--frame-ratio:1920/1266">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/5335-6-240.webp 240w, selected-assets/5335-6-384.webp 384w, selected-assets/5335-6-576.webp 576w, selected-assets/5335-6-768.webp 768w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 32px) / 2), 944px">
+              <img src="selected-assets/5335-6-576.webp" srcset="selected-assets/5335-6-240.webp 240w, selected-assets/5335-6-384.webp 384w, selected-assets/5335-6-576.webp 576w, selected-assets/5335-6-768.webp 768w, selected-assets/5335-6-960.webp 960w, selected-assets/5335-6-1200.webp 1200w, selected-assets/5335-6-1440.webp 1440w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 32px) / 2), 944px" width="1920" height="1266" alt="Стеклянный фасад" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Стеклянный фасад</span>
+          </button>
+          </div>
+          <div class="selected-row selected-row--compact" data-lightbox-section="Входные группы" role="group" aria-label="Варианты в 3D-визуализациях">
+          <button class="pin" type="button" aria-label="Увеличить. Вход на светлом фасаде" data-title="Вход на светлом фасаде" data-full="selected-assets/2611-9617-full.webp" data-thumb="selected-assets/2611-9617-240.webp" style="--frame-ratio:744/416">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9617-240.webp 240w, selected-assets/2611-9617-384.webp 384w, selected-assets/2611-9617-576.webp 576w, selected-assets/2611-9617-744.webp 744w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/2611-9617-576.webp" srcset="selected-assets/2611-9617-240.webp 240w, selected-assets/2611-9617-384.webp 384w, selected-assets/2611-9617-576.webp 576w, selected-assets/2611-9617-744.webp 744w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="744" height="416" alt="Вход на светлом фасаде" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход на светлом фасаде</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Фасад вечером" data-title="Фасад вечером" data-full="selected-assets/2928-30-full.webp" data-thumb="selected-assets/2928-30-240.webp" style="--frame-ratio:1920/1080">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2928-30-240.webp 240w, selected-assets/2928-30-384.webp 384w, selected-assets/2928-30-576.webp 576w, selected-assets/2928-30-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/2928-30-576.webp" srcset="selected-assets/2928-30-240.webp 240w, selected-assets/2928-30-384.webp 384w, selected-assets/2928-30-576.webp 576w, selected-assets/2928-30-768.webp 768w, selected-assets/2928-30-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="1920" height="1080" alt="Фасад вечером" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Фасад вечером</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Вход ниже тротуара" data-title="Вход ниже тротуара" data-full="selected-assets/3538-38-full.webp" data-thumb="selected-assets/3538-38-240.webp" style="--frame-ratio:1738/1409">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/3538-38-240.webp 240w, selected-assets/3538-38-384.webp 384w, selected-assets/3538-38-576.webp 576w, selected-assets/3538-38-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/3538-38-576.webp" srcset="selected-assets/3538-38-240.webp 240w, selected-assets/3538-38-384.webp 384w, selected-assets/3538-38-576.webp 576w, selected-assets/3538-38-768.webp 768w, selected-assets/3538-38-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="1738" height="1409" alt="Вход ниже тротуара" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход ниже тротуара</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Фасад с широким тротуаром" data-title="Фасад с широким тротуаром" data-full="selected-assets/2611-9622-full.webp" data-thumb="selected-assets/2611-9622-240.webp" style="--frame-ratio:768/416">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9622-240.webp 240w, selected-assets/2611-9622-384.webp 384w, selected-assets/2611-9622-576.webp 576w, selected-assets/2611-9622-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/2611-9622-576.webp" srcset="selected-assets/2611-9622-240.webp 240w, selected-assets/2611-9622-384.webp 384w, selected-assets/2611-9622-576.webp 576w, selected-assets/2611-9622-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="768" height="416" alt="Фасад с широким тротуаром" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Фасад с широким тротуаром</span>
+          </button>
+          </div>
+          <div class="gallery-heading">
+            <h2>С чего начали</h2>
+            <p>Мы собрали фотографии существующих входов. Где-то вывеска висела под козырьком, где-то дверь была ниже тротуара. От этого зависело, где человек впервые заметит пункт выдачи.</p>
+          </div>
+          <div class="selected-row selected-row--archive-lead" data-lightbox-section="С чего начали" role="group" aria-label="Три крупных кадра существующих входов">
+          <button class="pin" type="button" aria-label="Увеличить. Дверь в кирпичном доме" data-title="Дверь в кирпичном доме" data-full="selected-assets/90-13-full.webp" data-thumb="selected-assets/90-13-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/90-13-240.webp 240w, selected-assets/90-13-384.webp 384w, selected-assets/90-13-576.webp 576w, selected-assets/90-13-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/90-13-576.webp" srcset="selected-assets/90-13-240.webp 240w, selected-assets/90-13-384.webp 384w, selected-assets/90-13-576.webp 576w, selected-assets/90-13-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="594" height="445" alt="Дверь в кирпичном доме" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Дверь в кирпичном доме</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Крыльцо с пандусом" data-title="Крыльцо с пандусом" data-full="selected-assets/162-414-full.webp" data-thumb="selected-assets/162-414-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/162-414-240.webp 240w, selected-assets/162-414-384.webp 384w, selected-assets/162-414-576.webp 576w, selected-assets/162-414-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/162-414-576.webp" srcset="selected-assets/162-414-240.webp 240w, selected-assets/162-414-384.webp 384w, selected-assets/162-414-576.webp 576w, selected-assets/162-414-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="594" height="445" alt="Крыльцо с пандусом" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Крыльцо с пандусом</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Подходы с двух сторон" data-title="Подходы с двух сторон" data-full="selected-assets/6-11-full.webp" data-thumb="selected-assets/6-11-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/6-11-240.webp 240w, selected-assets/6-11-384.webp 384w, selected-assets/6-11-576.webp 576w, selected-assets/6-11-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/6-11-576.webp" srcset="selected-assets/6-11-240.webp 240w, selected-assets/6-11-384.webp 384w, selected-assets/6-11-576.webp 576w, selected-assets/6-11-594.webp 594w" sizes="(max-width: 699px) calc(100vw - 24px), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="594" height="445" alt="Подходы с двух сторон" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Подходы с двух сторон</span>
+          </button>
+          </div>
+          <div class="selected-row selected-row--archive" data-lightbox-section="С чего начали" role="group" aria-label="Фотографии существующих входов">
+          <button class="pin" type="button" aria-label="Увеличить. Узкий вход" data-title="Узкий вход" data-full="selected-assets/103-84-full.webp" data-thumb="selected-assets/103-84-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/103-84-240.webp 240w, selected-assets/103-84-384.webp 384w, selected-assets/103-84-576.webp 576w, selected-assets/103-84-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/103-84-576.webp" srcset="selected-assets/103-84-240.webp 240w, selected-assets/103-84-384.webp 384w, selected-assets/103-84-576.webp 576w, selected-assets/103-84-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="594" height="445" alt="Узкий вход" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Узкий вход</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Буквы под козырьком" data-title="Буквы под козырьком" data-full="selected-assets/53-63-full.webp" data-thumb="selected-assets/53-63-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/53-63-240.webp 240w, selected-assets/53-63-384.webp 384w, selected-assets/53-63-576.webp 576w, selected-assets/53-63-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/53-63-576.webp" srcset="selected-assets/53-63-240.webp 240w, selected-assets/53-63-384.webp 384w, selected-assets/53-63-576.webp 576w, selected-assets/53-63-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="594" height="445" alt="Буквы под козырьком" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Буквы под козырьком</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Вход у лестницы" data-title="Вход у лестницы" data-full="selected-assets/580-6606-full.webp" data-thumb="selected-assets/580-6606-240.webp" style="--frame-ratio:594/445">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/580-6606-240.webp 240w, selected-assets/580-6606-384.webp 384w, selected-assets/580-6606-576.webp 576w, selected-assets/580-6606-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px">
+              <img src="selected-assets/580-6606-576.webp" srcset="selected-assets/580-6606-240.webp 240w, selected-assets/580-6606-384.webp 384w, selected-assets/580-6606-576.webp 576w, selected-assets/580-6606-594.webp 594w" sizes="(max-width: 699px) calc((100vw - 40px) / 3), (max-width: 1920px) calc((100vw - 48px) / 4), 468px" width="594" height="445" alt="Вход у лестницы" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход у лестницы</span>
+          </button>
+          <button type="button" class="pin pin-mosaic selected-archive-mosaic" aria-label="Открыть мозаику из четырёх фотографий входов" data-title="Мозаика. С чего начали" data-mosaic="1" data-mosaic-ratio="594 / 445" data-full="selected-assets/56-13-full.webp" data-thumb="selected-assets/56-13-240.webp" data-tiles="[{&quot;src&quot;:&quot;selected-assets/56-13-full.webp&quot;,&quot;thumb&quot;:&quot;selected-assets/56-13-240.webp&quot;,&quot;alt&quot;:&quot;Розовый козырёк&quot;},{&quot;src&quot;:&quot;selected-assets/90-26-full.webp&quot;,&quot;thumb&quot;:&quot;selected-assets/90-26-240.webp&quot;,&quot;alt&quot;:&quot;Вывеска над остеклением&quot;},{&quot;src&quot;:&quot;selected-assets/136-460-full.webp&quot;,&quot;thumb&quot;:&quot;selected-assets/136-460-240.webp&quot;,&quot;alt&quot;:&quot;Вход с синей лестницей&quot;},{&quot;src&quot;:&quot;selected-assets/189-322-full.webp&quot;,&quot;thumb&quot;:&quot;selected-assets/189-322-240.webp&quot;,&quot;alt&quot;:&quot;Вход в жилом комплексе&quot;}]">
+            <span class="selected-archive-tile" data-title="Розовый козырёк" data-full="selected-assets/56-13-full.webp" data-thumb="selected-assets/56-13-240.webp">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/56-13-240.webp 240w, selected-assets/56-13-384.webp 384w, selected-assets/56-13-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px">
+              <img src="selected-assets/56-13-576.webp" srcset="selected-assets/56-13-240.webp 240w, selected-assets/56-13-384.webp 384w, selected-assets/56-13-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px" width="594" height="445" alt="Розовый козырёк" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Розовый козырёк</span>
+            </span>
+            <span class="selected-archive-tile" data-title="Вывеска над остеклением" data-full="selected-assets/90-26-full.webp" data-thumb="selected-assets/90-26-240.webp">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/90-26-240.webp 240w, selected-assets/90-26-384.webp 384w, selected-assets/90-26-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px">
+              <img src="selected-assets/90-26-576.webp" srcset="selected-assets/90-26-240.webp 240w, selected-assets/90-26-384.webp 384w, selected-assets/90-26-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px" width="594" height="445" alt="Вывеска над остеклением" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вывеска над остеклением</span>
+            </span>
+            <span class="selected-archive-tile" data-title="Вход с синей лестницей" data-full="selected-assets/136-460-full.webp" data-thumb="selected-assets/136-460-240.webp">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/136-460-240.webp 240w, selected-assets/136-460-384.webp 384w, selected-assets/136-460-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px">
+              <img src="selected-assets/136-460-576.webp" srcset="selected-assets/136-460-240.webp 240w, selected-assets/136-460-384.webp 384w, selected-assets/136-460-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px" width="594" height="445" alt="Вход с синей лестницей" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход с синей лестницей</span>
+            </span>
+            <span class="selected-archive-tile" data-title="Вход в жилом комплексе" data-full="selected-assets/189-322-full.webp" data-thumb="selected-assets/189-322-240.webp">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/189-322-240.webp 240w, selected-assets/189-322-384.webp 384w, selected-assets/189-322-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px">
+              <img src="selected-assets/189-322-576.webp" srcset="selected-assets/189-322-240.webp 240w, selected-assets/189-322-384.webp 384w, selected-assets/189-322-576.webp 576w" sizes="(max-width: 699px) calc((100vw - 28px) / 2), (max-width: 1920px) calc((100vw - 64px) / 8), 232px" width="594" height="445" alt="Вход в жилом комплексе" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход в жилом комплексе</span>
+            </span>
+          </button>
+          </div>
+          <div class="gallery-heading">
+            <h2>На разных фасадах</h2>
+            <p>Мы примерили вывеску и кронштейн к разным зданиям. На углу кронштейн помогает заметить вход сбоку, а на фасаде с лепниной важно найти место между архитектурными деталями.</p>
+          </div>
+          <div class="selected-row selected-row--typologies" data-lightbox-section="На разных фасадах" role="group" aria-label="Визуализации для разных зданий">
+          <button class="pin" type="button" aria-label="Увеличить. Кирпичный дом" data-title="Кирпичный дом" data-full="selected-assets/5134-29-full.webp" data-thumb="selected-assets/5134-29-240.webp" style="--frame-ratio:1920/1440">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/5134-29-240.webp 240w, selected-assets/5134-29-384.webp 384w, selected-assets/5134-29-576.webp 576w, selected-assets/5134-29-768.webp 768w" sizes="(max-width: 1920px) calc(100vw - 24px), 1896px">
+              <img src="selected-assets/5134-29-768.webp" srcset="selected-assets/5134-29-240.webp 240w, selected-assets/5134-29-384.webp 384w, selected-assets/5134-29-576.webp 576w, selected-assets/5134-29-768.webp 768w, selected-assets/5134-29-960.webp 960w, selected-assets/5134-29-1200.webp 1200w, selected-assets/5134-29-1440.webp 1440w, selected-assets/5134-29-1920.webp 1920w" sizes="(max-width: 1920px) calc(100vw - 24px), 1896px" width="1920" height="1440" alt="Кирпичный дом" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Кирпичный дом</span>
+          </button>
+          <div class="selected-row selected-row--typology-variants" role="group" aria-label="Три варианта оформления входа">
+          <button class="pin" type="button" aria-label="Увеличить. Фасад с лепниной" data-title="Фасад с лепниной" data-full="selected-assets/5137-42-full.webp" data-thumb="selected-assets/5137-42-240.webp" style="--frame-ratio:1920/1449">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/5137-42-240.webp 240w, selected-assets/5137-42-384.webp 384w, selected-assets/5137-42-576.webp 576w, selected-assets/5137-42-768.webp 768w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/5137-42-576.webp" srcset="selected-assets/5137-42-240.webp 240w, selected-assets/5137-42-384.webp 384w, selected-assets/5137-42-576.webp 576w, selected-assets/5137-42-768.webp 768w, selected-assets/5137-42-960.webp 960w, selected-assets/5137-42-1200.webp 1200w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="1920" height="1449" alt="Фасад с лепниной" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Фасад с лепниной</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Вход с витриной" data-title="Вход с витриной" data-full="selected-assets/3960-7-full.webp" data-thumb="selected-assets/3960-7-240.webp" style="--frame-ratio:1920/1698">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/3960-7-240.webp 240w, selected-assets/3960-7-384.webp 384w, selected-assets/3960-7-576.webp 576w, selected-assets/3960-7-768.webp 768w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/3960-7-576.webp" srcset="selected-assets/3960-7-240.webp 240w, selected-assets/3960-7-384.webp 384w, selected-assets/3960-7-576.webp 576w, selected-assets/3960-7-768.webp 768w, selected-assets/3960-7-960.webp 960w, selected-assets/3960-7-1200.webp 1200w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="1920" height="1698" alt="Вход с витриной" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход с витриной</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Вход в жилом доме" data-title="Вход в жилом доме" data-full="selected-assets/5071-5-full.webp" data-thumb="selected-assets/5071-5-240.webp" style="--frame-ratio:1920/1152">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/5071-5-240.webp 240w, selected-assets/5071-5-384.webp 384w, selected-assets/5071-5-576.webp 576w, selected-assets/5071-5-768.webp 768w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/5071-5-576.webp" srcset="selected-assets/5071-5-240.webp 240w, selected-assets/5071-5-384.webp 384w, selected-assets/5071-5-576.webp 576w, selected-assets/5071-5-768.webp 768w, selected-assets/5071-5-960.webp 960w, selected-assets/5071-5-1200.webp 1200w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="1920" height="1152" alt="Вход в жилом доме" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вход в жилом доме</span>
+          </button>
+          </div>
+          </div>
+          <div class="gallery-heading">
+            <h2>У двери</h2>
+            <p>Часы работы мы вынесли на отдельную табличку или прямо на стекло. Рядом с ручкой — короткая подсказка, в какую сторону открывается дверь.</p>
+          </div>
+          <div class="selected-row selected-row--details" data-lightbox-section="У двери" role="group" aria-label="Вывеска, режимник и наклейки">
+          <button class="pin" type="button" aria-label="Увеличить. Вывеска на подложке" data-title="Вывеска на подложке" data-full="selected-assets/2611-9592-full.webp" data-thumb="selected-assets/2611-9592-240.webp" style="--frame-ratio:960/540">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9592-240.webp 240w, selected-assets/2611-9592-384.webp 384w, selected-assets/2611-9592-576.webp 576w, selected-assets/2611-9592-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/2611-9592-576.webp" srcset="selected-assets/2611-9592-240.webp 240w, selected-assets/2611-9592-384.webp 384w, selected-assets/2611-9592-576.webp 576w, selected-assets/2611-9592-768.webp 768w, selected-assets/2611-9592-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="960" height="540" alt="Вывеска на подложке" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Вывеска на подложке</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Часы на стекле" data-title="Часы на стекле" data-full="selected-assets/2611-9613-full.webp" data-thumb="selected-assets/2611-9613-240.webp" style="--frame-ratio:960/540">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9613-240.webp 240w, selected-assets/2611-9613-384.webp 384w, selected-assets/2611-9613-576.webp 576w, selected-assets/2611-9613-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/2611-9613-576.webp" srcset="selected-assets/2611-9613-240.webp 240w, selected-assets/2611-9613-384.webp 384w, selected-assets/2611-9613-576.webp 576w, selected-assets/2611-9613-768.webp 768w, selected-assets/2611-9613-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="960" height="540" alt="Часы на стекле" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Часы на стекле</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Как открыть дверь" data-title="Как открыть дверь" data-full="selected-assets/2611-9615-full.webp" data-thumb="selected-assets/2611-9615-240.webp" style="--frame-ratio:960/540">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2611-9615-240.webp 240w, selected-assets/2611-9615-384.webp 384w, selected-assets/2611-9615-576.webp 576w, selected-assets/2611-9615-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/2611-9615-576.webp" srcset="selected-assets/2611-9615-240.webp 240w, selected-assets/2611-9615-384.webp 384w, selected-assets/2611-9615-576.webp 576w, selected-assets/2611-9615-768.webp 768w, selected-assets/2611-9615-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="960" height="540" alt="Как открыть дверь" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Как открыть дверь</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Круглый режимник" data-title="Круглый режимник" data-full="selected-assets/6405-7358-full.webp" data-thumb="selected-assets/6405-7358-240.webp" style="--frame-ratio:960/540">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/6405-7358-240.webp 240w, selected-assets/6405-7358-384.webp 384w, selected-assets/6405-7358-576.webp 576w, selected-assets/6405-7358-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/6405-7358-576.webp" srcset="selected-assets/6405-7358-240.webp 240w, selected-assets/6405-7358-384.webp 384w, selected-assets/6405-7358-576.webp 576w, selected-assets/6405-7358-768.webp 768w, selected-assets/6405-7358-960.webp 960w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="960" height="540" alt="Круглый режимник" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Круглый режимник</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Буквы на тёмном фасаде" data-title="Буквы на тёмном фасаде" data-full="selected-assets/2928-10-full.webp" data-thumb="selected-assets/2928-10-240.webp" style="--frame-ratio:1920/1080">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/2928-10-240.webp 240w, selected-assets/2928-10-384.webp 384w, selected-assets/2928-10-576.webp 576w, selected-assets/2928-10-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/2928-10-576.webp" srcset="selected-assets/2928-10-240.webp 240w, selected-assets/2928-10-384.webp 384w, selected-assets/2928-10-576.webp 576w, selected-assets/2928-10-768.webp 768w, selected-assets/2928-10-960.webp 960w, selected-assets/2928-10-1200.webp 1200w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="1920" height="1080" alt="Буквы на тёмном фасаде" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Буквы на тёмном фасаде</span>
+          </button>
+          <button class="pin" type="button" aria-label="Увеличить. Лайтбокс вечером" data-title="Лайтбокс вечером" data-full="selected-assets/3102-7-full.webp" data-thumb="selected-assets/3102-7-240.webp" style="--frame-ratio:1920/1080">
+            <picture>
+              <source media="(max-width: 699px)" srcset="selected-assets/3102-7-240.webp 240w, selected-assets/3102-7-384.webp 384w, selected-assets/3102-7-576.webp 576w, selected-assets/3102-7-768.webp 768w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px">
+              <img src="selected-assets/3102-7-576.webp" srcset="selected-assets/3102-7-240.webp 240w, selected-assets/3102-7-384.webp 384w, selected-assets/3102-7-576.webp 576w, selected-assets/3102-7-768.webp 768w, selected-assets/3102-7-960.webp 960w, selected-assets/3102-7-1200.webp 1200w" sizes="(max-width: 699px) calc((100vw - 32px) / 2), (max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="1920" height="1080" alt="Лайтбокс вечером" loading="lazy" decoding="async">
+            </picture>
+            <span class="pin__tag" aria-hidden="true">Лайтбокс вечером</span>
+          </button>
+          </div>
+        </section>
+      </article>
+      <section class="related" aria-labelledby="related-title">
+        <hr class="rule">
+        <h2 class="related__title" id="related-title">Другие проекты</h2>
+        <div class="related__grid">
+          <a class="related__card" href="../project-mascot/" aria-label="Смотреть проект «Виша»">
+      <picture>
+      <source media="(max-width: 600px)" srcset="assets/mascot-360.webp 360w, assets/mascot-576.webp 576w, assets/mascot-768.webp 768w" sizes="calc(100vw - 30px)">
+      <img src="assets/mascot-768.webp" srcset="assets/mascot-360.webp 360w, assets/mascot-576.webp 576w, assets/mascot-768.webp 768w, assets/mascot-960.webp 960w, assets/mascot-1280.webp 1280w" sizes="(max-width: 900px) calc(100vw - 30px), (max-width: 1920px) calc((100vw - 58px) / 3), 621px" width="1867" height="1867" alt="" loading="lazy" decoding="async">
+    </picture>
+      <p class="related__cta">Смотреть проект →</p>
+    </a>
+    <a class="related__card" href="../project-grafica/" aria-label="Смотреть проект «Брендирование интерьера»">
+      <picture>
+      <source media="(max-width: 600px)" srcset="assets/grafica-360.webp 360w, assets/grafica-576.webp 576w, assets/grafica-768.webp 768w" sizes="calc(100vw - 30px)">
+      <img src="assets/grafica-768.webp" srcset="assets/grafica-360.webp 360w, assets/grafica-576.webp 576w, assets/grafica-768.webp 768w, assets/grafica-960.webp 960w, assets/grafica-1235.webp 1235w" sizes="(max-width: 900px) calc(100vw - 30px), (max-width: 1920px) calc((100vw - 58px) / 3), 621px" width="1235" height="1180" alt="" loading="lazy" decoding="async">
+    </picture>
+      <p class="related__cta">Смотреть проект →</p>
+    </a>
+    <a class="related__card" href="../project-merch/" aria-label="Смотреть проект «Мерч»">
+      <picture>
+      <source media="(max-width: 600px)" srcset="assets/merch-360.webp 360w, assets/merch-576.webp 576w, assets/merch-768.webp 768w" sizes="calc(100vw - 30px)">
+      <img src="assets/merch-768.webp" srcset="assets/merch-360.webp 360w, assets/merch-576.webp 576w, assets/merch-768.webp 768w, assets/merch-960.webp 960w, assets/merch-1235.webp 1235w" sizes="(max-width: 900px) calc(100vw - 30px), (max-width: 1920px) calc((100vw - 58px) / 3), 621px" width="1235" height="1180" alt="" loading="lazy" decoding="async">
+    </picture>
+      <p class="related__cta">Смотреть проект →</p>
+    </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Галерея проекта «Брендинг входной группы»" hidden>
+    <div class="lb__underlay" id="lbUnderlay" aria-hidden="true"></div>
+    <div class="lb__backdrop" aria-hidden="true"></div>
+    <div class="lb__board">
+      <div class="lb__content">
+        <div class="lb__frame"><img class="lb__img" id="lbImg" alt="" /><div class="lb__mosaic" id="lbMosaic" hidden></div></div>
+        <div class="lb__meta">
+          <div class="lb__thumbs" id="lbThumbs" role="group" aria-label="Миниатюры галереи"></div>
+        </div>
+      </div>
+      <button type="button" class="lb__close" id="lbClose" aria-label="закрыть">
+        <img src="../portfolio-shared/icons/close.svg" width="22" height="22" alt="">
+      </button>
+      <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="назад">
+        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
+        <span class="lb__handoff" id="lbHandoffPrev" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffPrevTitle"></span></span>
+      </button>
+      <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="вперёд">
+        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
+        <span class="lb__handoff" id="lbHandoffNext" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffNextTitle"></span></span>
+      </button>
+    </div>
+  </div>
+</body>
 </html>

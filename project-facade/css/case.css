@@ -1,0 +1,138 @@
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/InstrumentSans-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../fonts/InstrumentSans-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/noto-sans-cyrillic-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Noto Sans";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../fonts/noto-sans-cyrillic-500-normal.woff2") format("woff2");
+}
+
+:root {
+  --bg: #eff2f3;
+  --magenta: #fd20fd;
+  --lilac: #b87dff;
+  --line: #dfd2ef;
+  --muted: #605967;
+  --ink: #271d2a;
+  --pad: 15px;
+  --inset: 12px;
+  --gap: 8px;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Instrument Sans", "Noto Sans", system-ui, sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+[hidden] { display: none !important; }
+.site { max-width: 1920px; margin-inline: auto; }
+.project { padding: 0 var(--inset) 36px; }
+.project-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 18px 24px;
+  align-items: start;
+  padding: clamp(32px, 4vw, 72px) 3px clamp(28px, 4vw, 66px);
+}
+.project-heading h1,
+.gallery-heading h2 {
+  margin: 0;
+  color: var(--magenta);
+  font-weight: 400;
+  letter-spacing: -.055em;
+  line-height: 1.03;
+}
+.project-heading h1 { font-size: clamp(36px, 5vw, 78px); }
+.project-heading__copy {
+  max-width: 44ch;
+  font-size: clamp(15px, 1.3vw, 21px);
+  color: var(--muted);
+  line-height: 1.4;
+}
+.project-heading__copy p { margin: 0; }
+.project-heading__copy .project-heading__discipline { margin-top: 12px; }
+
+.gallery { display: grid; gap: var(--gap); }
+.gallery-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 10px 24px;
+  align-items: baseline;
+  padding: clamp(28px, 4vw, 65px) 3px clamp(12px, 2vw, 26px);
+}
+.gallery-heading h2 { font-size: clamp(25px, 3.2vw, 50px); }
+.gallery-heading p { max-width: 51ch; margin: 0; color: var(--muted); line-height: 1.4; }
+.pair { display: grid; gap: var(--gap); align-items: start; }
+.mounted { grid-template-columns: minmax(0, var(--letters)) minmax(0, var(--hours)); }
+.workshop {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+.pin {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius);
+  background: #e4e8ea;
+  cursor: zoom-in;
+  text-align: left;
+}
+.pin img { display: block; width: 100%; height: auto; }
+.pin__tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: rgba(26, 19, 28, .9);
+  color: white;
+  font-size: 12px;
+  line-height: 1.3;
+}
+@media (hover: hover) {
+  .pin__tag { visibility: hidden; }
+  .pin:is(:hover, :focus-visible) .pin__tag { visibility: visible; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .pin img { transition: transform .3s ease; }
+  .pin:hover img { transform: scale(1.02); }
+}
+
+@media (max-width: 700px) {
+  .project-heading, .gallery-heading { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px) {
+  .mounted { grid-template-columns: minmax(0, 1fr); }
+}

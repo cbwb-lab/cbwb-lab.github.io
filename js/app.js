@@ -22,7 +22,7 @@
   })();
 
   const vishaStripScript = new URL("visha-strip.js?v=3", document.currentScript.src);
-  const standaloneRoutes = new Set(["/project-mascot"]);
+  const standaloneRoutes = new Set(["/project-mascot", "/project-facade"]);
   const asset = (path) => `${BASE}/${path}`.replace(/\/{2,}/g, "/").replace(":/", "://");
   const img = (hash) => asset(`img/projects/${hash}.png`);
   const href = (path) => {

@@ -1,0 +1,30 @@
+.case-expanded .pin__tag {
+  left: auto;
+  right: 8px;
+  background: #fff;
+  color: #271d2a;
+  box-shadow: 0 1px 5px #271d2a24;
+}
+
+@media (hover: hover) {
+  .case-expanded .pin__tag {
+    visibility: visible;
+    opacity: 0;
+    transform: translateX(16px);
+    clip-path: inset(0 0 0 calc(100% - 24px) round 20px);
+    pointer-events: none;
+  }
+  .case-expanded .pin:is(:hover, :focus-visible) .pin__tag {
+    opacity: 1;
+    transform: translateX(0);
+    clip-path: inset(0 round 20px);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-expanded .pin__tag {
+    transition: opacity .2s ease-out, transform .27s cubic-bezier(.2,.8,.2,1), clip-path .27s cubic-bezier(.2,.8,.2,1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-expanded .pin__tag { transform: none; clip-path: none; }
+}

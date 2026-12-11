@@ -1,0 +1,88 @@
+.case-selected .project-heading__copy,
+.case-selected .gallery-heading p {
+  max-width: 44ch;
+}
+
+.selected-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--gap);
+}
+
+.selected-row--archive-lead,
+.selected-row--details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.selected-row--compact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.selected-row--compact { gap: 4px; }
+
+.selected-row--archive {
+  --tile-gap: 4px;
+  --mosaic-width: calc((100% - 3 * var(--gap) - var(--tile-gap)) / 4);
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, var(--mosaic-width));
+}
+
+.selected-archive-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+
+@media (max-width: 699px) {
+  .selected-row--lead,
+  .selected-row--archive-lead,
+  .selected-row--typologies {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .selected-row--archive {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .selected-archive-mosaic { grid-column: 1 / -1; }
+
+  .selected-row--compact,
+  .selected-row--details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.selected-archive-mosaic.pin {
+  background: transparent;
+  border-radius: 0;
+}
+
+.selected-archive-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #e4e8ea;
+}
+
+@media (hover: hover) {
+  .case-selected .selected-archive-mosaic:hover:not(:focus-visible) .selected-archive-tile:not(:hover) .pin__tag {
+    opacity: 0;
+    transform: translateX(16px);
+    clip-path: inset(0 0 0 calc(100% - 24px) round 20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-selected .selected-archive-mosaic:hover:not(:focus-visible) .selected-archive-tile:not(:hover) .pin__tag {
+    transform: none;
+    clip-path: none;
+  }
+}
+
+.selected-row--typologies {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.selected-row--typology-variants {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}

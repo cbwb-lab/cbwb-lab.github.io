@@ -22,7 +22,6 @@
 *{box-sizing:border-box}
 html{-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--mag);font-family:var(--font);font-synthesis:none}
-body.lb-open{overflow:hidden}
 h1,h2,h3{font-weight:400}
 a{color:inherit;text-decoration:none}
 .site{max-width:var(--max);margin:0 auto;background:var(--bg);min-height:100vh}
@@ -176,66 +175,8 @@ a{color:inherit;text-decoration:none}
 .audit-drawer__close:hover{color:var(--mag);background:rgba(253,32,253,.06)}
 body.audit-drawer-open{overflow:hidden}
 
-/* lightbox — Figma 48:585 C · Lightbox open (1:1) */
-.lb{position:fixed;inset:0;z-index:1000;background:#eff2f3;opacity:0;pointer-events:none;transition:opacity .32s ease}
-.lb.is-open{opacity:1;pointer-events:auto}
-.lb__underlay{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px;padding:80px 30px 0;overflow:hidden;background:#eff2f3;filter:blur(8px);pointer-events:none}
-.lb__underlay-pin{flex:1 1 calc((100% - 36px) / 4);min-width:calc((100% - 36px) / 4);max-width:calc((100% - 36px) / 4);aspect-ratio:336 / 285.6;border-radius:2px;overflow:hidden}
-.lb__underlay-pin img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.lb__backdrop{position:absolute;inset:0;background:rgba(241,241,241,.78);backdrop-filter:blur(43px);-webkit-backdrop-filter:blur(43px);pointer-events:none}
-.lb__board{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.lb__content{display:flex;flex-direction:column;align-items:center;width:100%;height:100%;padding:28px 0 28px;min-height:0;box-sizing:border-box}
-/* main 757×756 @ top 28 */
-.lb__frame{--available-height:calc(100dvh - 144px);--available-width:calc(100vw - 160px);position:relative;width:min(757px,var(--available-width),calc(var(--available-height) * 757 / 756));aspect-ratio:757 / 756;display:flex;align-items:center;justify-content:center;border-radius:var(--card-radius);overflow:hidden;flex:none;min-height:0}
-.lb__img{position:absolute;inset:0;margin:auto;display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--card-radius);pointer-events:none}
-.lb.is-phone .lb__img{border-radius:0}
-.lb.is-square .lb__img{position:relative;inset:auto;width:auto;height:100%;aspect-ratio:1;object-fit:cover;object-position:var(--globe-crop-position)}
-.lb.is-cutout:not(.is-mosaic) .lb__frame{background:var(--control-fill)}
-.lb:is(.is-trimmed-screen,.is-continuous-screen) .lb__img{position:relative;inset:auto;width:auto;height:100%;max-width:100%;aspect-ratio:780 / 1688}
-.lb.is-trimmed-screen .lb__img{clip-path:var(--screen-edge-mask)}
-.lb.is-continuous-screen .lb__img,.lb__thumb.is-continuous-screen img{clip-path:url("#year-screen-corners")}
-.lb__mosaic{position:absolute;inset:0 .5px;display:none;grid-template-columns:repeat(var(--mosaic-cols,2),minmax(0,1fr));gap:var(--tile-gap);align-content:center;overflow:auto}
-.lb.is-mosaic .lb__img{display:none}
-.lb.is-mosaic .lb__mosaic{display:grid}
-.lb__close{position:absolute;top:14px;right:max(16px,calc((100vw - 1440px) / 2 + 16px));width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--control-fill);display:grid;place-items:center;cursor:pointer;z-index:2}
-.lb__close:hover,.lb__close:focus-visible{background:#fff}
-.lb__close img{display:block;width:22px;height:22px}
-.lb__nav{position:absolute;top:var(--lb-nav-y,378px);translate:0 -50%;width:68px;height:68px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#b87dff;z-index:2}
-.lb__prev{left:max(16px,calc((100vw - 1440px) / 2 + 78px))}
-.lb__next{right:max(16px,calc((100vw - 1440px) / 2 + 70px));left:auto}
-.lb__disk{display:grid;place-items:center;width:52px;height:52px;border-radius:999px;background:var(--control-fill)}
-.lb__nav:hover:not(.is-handoff) .lb__disk,.lb__nav:focus-visible:not(.is-handoff) .lb__disk{background:#fff}
-.lb__disk img{display:block;width:44px;height:44px}
-.lb__prev .lb__disk img{transform:scaleX(-1)}
-.lb__chev{display:none;width:44px;height:44px;flex:0 0 44px}
-.lb__handoff{display:none;min-width:0;flex:0 1 auto;font-family:Inter,"Noto Sans",system-ui,sans-serif;font-size:14px;font-weight:400;line-height:1.2;color:#b87dff;text-align:left}
-.lb__handoff-title{display:block;overflow-wrap:anywhere;text-wrap:pretty}
-/* Figma 48:622 chip ~221×52 */
-.lb__nav.is-handoff{width:max-content;max-width:min(264px,calc((100vw - 36px) / 2));height:auto;min-height:52px;padding:8px 16px 8px 4px;gap:8px;border-radius:100px;background:var(--control-fill);justify-content:flex-start;align-items:center;translate:0 -50%}
-.lb__nav.is-handoff:hover:not(.is-handoff-armed),.lb__nav.is-handoff:focus-visible:not(.is-handoff-armed){background:#fff}
-.lb__nav.is-handoff .lb__disk{display:none}
-.lb__nav.is-handoff .lb__chev,.lb__nav.is-handoff .lb__handoff{display:block}
-.lb__prev.is-handoff .lb__chev{transform:scaleX(-1)}
-.lb__next.is-handoff{flex-direction:row-reverse;padding-inline:16px 4px}
-.lb__next.is-handoff .lb__chev{transform:none}
-/* thumbs window 557 @ y812 — edge fade like Figma mask */
-.lb__meta{display:flex;flex-direction:column;align-items:center;width:min(557px,calc(100vw - 48px));margin-top:auto;padding-top:28px;flex:0 0 auto}
-.lb__thumbs{position:relative;margin-top:0;display:flex;gap:var(--card-gap);align-items:center;justify-content:flex-start;width:100%;height:60px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 12.5%,#000 87.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 12.5%,#000 87.5%,transparent 100%)}
-.lb__thumbs::-webkit-scrollbar{display:none}
-.lb__thumb{flex:0 0 60px;aspect-ratio:1;height:60px;padding:0;border:0;border-radius:var(--card-radius);background:transparent;cursor:pointer;overflow:hidden;display:block}
-.lb__thumb img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-.lb__thumb.is-cutout{background:var(--control-fill)}
-.lb__thumb.is-trimmed-screen img{clip-path:var(--screen-edge-mask)}
-.lb__thumb.is-square img{object-fit:cover;object-position:var(--globe-crop-position)}
-.lb__thumb.is-active{background:rgba(255,255,255,.4)}
-.lb__thumb.is-screen{border-radius:0;background:transparent}
-.lb__thumb.is-screen.is-active{outline:1px solid var(--lil);outline-offset:-1px}
-.lb__thumb.is-screen img{width:auto;height:100%;max-width:100%;margin-inline:auto;object-fit:contain}
 @media (max-width:900px){
   .ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;min-height:0;padding:40px 0 28px}
-  .lb__underlay{padding:48px 16px 0;gap:8px}
-  .lb__underlay-pin{flex-basis:calc((100% - 16px) / 3);min-width:calc((100% - 16px) / 3);max-width:calc((100% - 16px) / 3)}
-  .lb__meta{padding-top:20px}
 }
 @media (max-width:700px){
   .site{--brand-inset:11px}
@@ -258,32 +199,14 @@ body.audit-drawer-open{overflow:hidden}
   .partner-banner-row{grid-template-columns:minmax(0,1fr)}
   .masonry--4up .pin--micro{grid-column:span 3}
   .audit-fab{right:12px;bottom:12px;width:48px;height:48px}
-  .lb__content{display:grid;grid-template-rows:minmax(0,1fr) 60px;justify-items:center;row-gap:74px;padding:70px 0 20px}
-  .lb__frame{--available-width:calc(100vw - 24px);--available-height:calc(100dvh - 226px)}
-  .lb__prev{left:12px}
-  .lb__next{right:12px}
-  .lb__nav{top:auto;bottom:102px;height:52px;translate:none}
-  .lb__nav.is-handoff{height:auto;padding-inline:8px;translate:none}
-  .lb__handoff{font-size:12px}
-  .lb__chev{width:30px;height:30px;flex-basis:30px}
-  .lb__meta{margin-top:0;padding-top:0;width:min(557px,calc(100vw - 24px))}
-  .lb__underlay-pin{flex-basis:calc((100% - 8px) / 2);min-width:calc((100% - 8px) / 2);max-width:calc((100% - 8px) / 2)}
-}
-@media (max-width:700px) and (max-height:480px){
-  .lb__content{display:flex;padding-top:12px}
-  .lb__frame{--available-width:calc(100vw - 144px);--available-height:calc(100dvh - 96px)}
-  .lb__nav,.lb__nav.is-handoff{top:50%;bottom:auto;translate:0 -50%}
-  .lb__nav.is-handoff .lb__handoff{display:none}
-  .lb__meta{margin-top:auto}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  :is(.pin,.lb__mosaic,.lb__thumb):hover img{transform:scale(var(--image-zoom))}
-  :is(.pin,.lb__mosaic,.lb__thumb) img{transition:transform .35s ease}
-}
-@media (prefers-reduced-motion:reduce){
-  .lb{transition:none}
+  .pin:hover img{transform:scale(var(--image-zoom))}
+  .pin img{transition:transform .35s ease}
 }
 </style>
+  <link rel="stylesheet" href="../portfolio-shared/lightbox.css">
+  <script defer src="../portfolio-shared/lightbox.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -608,16 +531,16 @@ body.audit-drawer-open{overflow:hidden}
       </div>
     </div>
     <button type="button" class="lb__close" id="lbClose" aria-label="закрыть">
-      <img src="img/lb/close.svg" width="22" height="22" alt="">
+      <img src="../portfolio-shared/icons/close.svg" width="22" height="22" alt="">
     </button>
     <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="назад">
-      <span class="lb__disk" aria-hidden="true"><img src="img/lb/chevron.svg" width="44" height="44" alt=""></span>
-      <img class="lb__chev" src="img/lb/handoff-chevron.svg" width="44" height="44" alt="">
+      <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+      <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
       <span class="lb__handoff" id="lbHandoffPrev" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffPrevTitle"></span></span>
     </button>
     <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="вперёд">
-      <span class="lb__disk" aria-hidden="true"><img src="img/lb/chevron.svg" width="44" height="44" alt=""></span>
-      <img class="lb__chev" src="img/lb/handoff-chevron.svg" width="44" height="44" alt="">
+      <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+      <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
       <span class="lb__handoff" id="lbHandoffNext" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffNextTitle"></span></span>
     </button>
   </div>
@@ -626,294 +549,6 @@ body.audit-drawer-open{overflow:hidden}
 <script>
 (function(){
   const lb=document.getElementById('lb');
-  const img=document.getElementById('lbImg');
-  const mosaicEl=document.getElementById('lbMosaic');
-  const thumbs=document.getElementById('lbThumbs');
-  const underlay=document.getElementById('lbUnderlay');
-  const closeBtn=document.getElementById('lbClose');
-  const prevBtn=document.getElementById('lbPrev');
-  const nextBtn=document.getElementById('lbNext');
-  const handoffPrev=document.getElementById('lbHandoffPrev');
-  const handoffNext=document.getElementById('lbHandoffNext');
-  const handoffPrevTitle=document.getElementById('lbHandoffPrevTitle');
-  const handoffNextTitle=document.getElementById('lbHandoffNextTitle');
-  let allItems=[];
-  let index=0;
-  let opener=null;
-  let closeTimer;
-  const imageDelivery=new Map(Array.from(document.querySelectorAll('img[data-source]'), image=>[
-    image.dataset.source, {thumb:image.src, view:image.dataset.view, srcset:image.srcset}
-  ]));
-  function delivery(src){
-    return imageDelivery.get(src.split('?')[0]);
-  }
-
-  function parseTiles(el){
-    if(!el.dataset.tiles) return null;
-    try{ return JSON.parse(el.dataset.tiles); }catch(e){ return null; }
-  }
-  function pinToItem(el, sectionId, sectionTitle){
-    const tiles=el.dataset.mosaic==='1'?parseTiles(el):null;
-    return {
-      pin:el,
-      src:el.dataset.full,
-      thumb:el.dataset.thumb,
-      square:el.classList.contains('pin--year-modest'),
-      mosaicColumns:el.querySelector('.pin-mosaic')?.style.getPropertyValue('--mosaic-cols') || '2',
-      screen:el.dataset.screen==='1' && !el.closest('.loyalty-banners'),
-      trimmedScreen:el.dataset.trimEdge==='1',
-      continuousScreen:sectionId==='year_results' && el.dataset.screen==='1',
-      cutout:el.dataset.alpha==='1' && el.dataset.screen!=='1' && /\.png(?:\?|$)/i.test(el.dataset.full),
-      mosaic:!!tiles,
-      mosaicLayout:el.dataset.mosaicLayout,
-      tiles:tiles,
-      sectionId:sectionId,
-      sectionTitle:sectionTitle
-    };
-  }
-
-  function buildCatalog(){
-    const out=[];
-    document.querySelectorAll('section.project').forEach(function(sec){
-      const sectionId=sec.id||'';
-      const titleEl=sec.querySelector('.ph h2');
-      const sectionTitle=titleEl?titleEl.innerText.replace(/\s+/g,' ').trim():'';
-      Array.from(sec.querySelectorAll('.pin')).forEach(function(el){
-        const item=pinToItem(el, sectionId, sectionTitle);
-        el.setAttribute('aria-label', 'Открыть кадр: '+sectionTitle+', '+(out.length+1));
-        out.push(item);
-      });
-    });
-    return out;
-  }
-
-  function setHandoff(button, label, title, section, direction){
-    const text=section ? 'Раздел – '+section : '';
-    if(title.textContent===text) return;
-    button.classList.toggle('is-handoff',!!text);
-    button.classList.toggle('is-handoff-armed',!!text && button.matches(':hover'));
-    button.setAttribute('aria-label',section ? direction+', раздел '+section : direction);
-    label.setAttribute('aria-hidden',String(!text));
-    title.textContent=text;
-  }
-
-  function updateHandoffPreview(){
-    const current=allItems[index];
-    const previous=allItems[(index-1+allItems.length)%allItems.length];
-    const next=allItems[(index+1)%allItems.length];
-    setHandoff(prevBtn,handoffPrev,handoffPrevTitle,previous.sectionId!==current.sectionId?previous.sectionTitle:'','Назад');
-    setHandoff(nextBtn,handoffNext,handoffNextTitle,next.sectionId!==current.sectionId?next.sectionTitle:'','Вперёд');
-  }
-
-  function makeThumb(item, itemIndex, duplicate){
-    const button=document.createElement('button');
-    button.type='button';
-    button.className='lb__thumb';
-    button.classList.toggle('is-screen',item.screen);
-    button.classList.toggle('is-square',item.square);
-    button.classList.toggle('is-cutout',item.cutout);
-    button.classList.toggle('is-trimmed-screen',item.trimmedScreen);
-    button.classList.toggle('is-continuous-screen',item.continuousScreen);
-    button.dataset.index=String(itemIndex);
-    button.setAttribute('aria-label', item.sectionTitle+', кадр '+(itemIndex+1)+' из '+allItems.length);
-    if(duplicate){
-      button.tabIndex=-1;
-      button.setAttribute('aria-hidden','true');
-    }
-    const preview=new Image();
-    preview.loading='lazy';
-    preview.src=item.thumb;
-    preview.alt='';
-    button.append(preview);
-    button.addEventListener('click', function(){ show(itemIndex); });
-    return button;
-  }
-
-  function buildThumbs(){
-    const buffer=Math.min(8,allItems.length);
-    const previous=allItems.slice(-buffer).map(function(item, i){
-      return makeThumb(item,allItems.length-buffer+i,true);
-    });
-    const main=allItems.map(function(item, i){ return makeThumb(item,i,false); });
-    const following=allItems.slice(0,buffer).map(function(item, i){ return makeThumb(item,i,true); });
-    thumbs.replaceChildren(...previous,...main,...following);
-  }
-
-  function renderThumbs(){
-    thumbs.querySelectorAll('button').forEach(function(button){
-      const active=Number(button.dataset.index)===index;
-      button.classList.toggle('is-active',active);
-      if(button.tabIndex!==-1) button.setAttribute('aria-current',String(active));
-    });
-    const active=thumbs.querySelector('.is-active:not([aria-hidden])');
-    if(active) thumbs.scrollLeft=active.offsetLeft+(active.offsetWidth-thumbs.clientWidth)/2;
-  }
-
-  function renderMosaic(tiles){
-    if(!mosaicEl) return;
-    mosaicEl.innerHTML='';
-    (tiles||[]).forEach(function(t){
-      const tile=document.createElement('span');
-      tile.className='mosaic-tile';
-      const im=document.createElement('img');
-      const asset=delivery(t.src);
-      im.alt=t.alt||'';
-      im.loading='lazy';
-      if(asset){
-        im.sizes='auto, min(50vw, 380px)';
-        im.srcset=asset.srcset;
-      }
-      im.src=asset?.thumb||t.src;
-      tile.append(im);
-      mosaicEl.append(tile);
-    });
-  }
-
-  function renderUnderlay(){
-    const previews=allItems.slice(0,4).map(function(item){ return item.thumb; });
-    const photoMosaic=allItems.find(function(item){ return item.mosaic; });
-    photoMosaic?.tiles.slice(0,8).forEach(function(tile){ previews.push(delivery(tile.src)?.thumb||tile.src); });
-    const cells=previews.map(function(src){
-      const cell=document.createElement('div');
-      cell.className='lb__underlay-pin';
-      const preview=new Image();
-      preview.src=src;
-      preview.alt='';
-      cell.append(preview);
-      return cell;
-    });
-    underlay.replaceChildren(...cells);
-  }
-
-  function syncNavY(){
-    const frame=lb.querySelector('.lb__frame');
-    if(!frame || !lb.classList.contains('is-open')) return;
-    const r=frame.getBoundingClientRect();
-    // Figma: next center y=378 with image top=28 h=756 → ratio 350/756
-    const mid=r.top + r.height * (350 / 756);
-    lb.style.setProperty('--lb-nav-y', mid + 'px');
-  }
-
-  function show(i){
-    if(!allItems.length) return;
-    index=(i+allItems.length)%allItems.length;
-    const it=allItems[index];
-    lb.classList.toggle('is-phone',it.screen);
-    lb.classList.toggle('is-square',it.square);
-    lb.classList.toggle('is-cutout',it.cutout);
-    lb.classList.toggle('is-trimmed-screen',it.trimmedScreen);
-    lb.classList.toggle('is-continuous-screen',it.continuousScreen);
-    mosaicEl.classList.toggle('partner-mini-grid',it.mosaicLayout==='partner');
-    mosaicEl.classList.toggle('paper-mini-grid',it.mosaicLayout==='paper');
-    if(it.mosaic && it.tiles && it.tiles.length){
-      lb.classList.add('is-mosaic');
-      if(mosaicEl){ mosaicEl.hidden=false; }
-      img.removeAttribute('src');
-      img.alt='';
-      mosaicEl.style.setProperty('--mosaic-cols',it.mosaicColumns);
-      renderMosaic(it.tiles);
-    }else{
-      lb.classList.remove('is-mosaic');
-      if(mosaicEl){ mosaicEl.hidden=true; mosaicEl.innerHTML=''; }
-      img.src=delivery(it.src)?.view||it.src;
-      img.alt=it.sectionTitle+', кадр '+(index+1);
-    }
-    renderThumbs();
-    updateHandoffPreview();
-    requestAnimationFrame(function(){
-      syncNavY();
-      requestAnimationFrame(syncNavY);
-    });
-  }
-
-  function openFromPin(pin){
-    const selected=allItems.findIndex(function(item){ return item.pin===pin; });
-    if(selected<0) return;
-    clearTimeout(closeTimer);
-    opener=pin;
-    lb.hidden=false;
-    lb.inert=false;
-    lb.classList.add('is-open');
-    document.body.classList.add('lb-open');
-    if(!thumbs.childElementCount) buildThumbs();
-    if(!underlay.childElementCount) renderUnderlay();
-    show(selected);
-    closeBtn.focus({preventScroll:true});
-  }
-
-  function close(){
-    lb.classList.remove('is-open');
-    lb.inert=true;
-    document.body.classList.remove('lb-open');
-    opener?.focus({preventScroll:true});
-    closeTimer=setTimeout(function(){
-      lb.hidden=true;
-      lb.classList.remove('is-mosaic');
-      img.removeAttribute('src');
-      mosaicEl.hidden=true;
-      mosaicEl.replaceChildren();
-    },320);
-  }
-
-  function step(d){
-    if(!allItems.length) return;
-    const nextIndex=(index+d+allItems.length)%allItems.length;
-    show(nextIndex);
-  }
-
-  document.addEventListener('click', function(e){
-    const pin=e.target.closest('.pin');
-    if(pin){ e.preventDefault(); openFromPin(pin); }
-  });
-  closeBtn.addEventListener('click', function(e){ e.stopPropagation(); close(); });
-  prevBtn.addEventListener('click', function(e){ e.stopPropagation(); step(-1); });
-  nextBtn.addEventListener('click', function(e){ e.stopPropagation(); step(1); });
-  [prevBtn,nextBtn].forEach(function(button){
-    button.addEventListener('pointerleave',function(){
-      button.classList.remove('is-handoff-armed');
-    });
-  });
-  lb.addEventListener('click', function(e){
-    if(
-      e.target===lb ||
-      e.target.classList.contains('lb__board') ||
-      e.target.classList.contains('lb__backdrop') ||
-      e.target.classList.contains('lb__content') ||
-      e.target.classList.contains('lb__underlay')
-    ) close();
-  });
-  document.addEventListener('keydown', function(e){
-    const drawer=document.getElementById('auditDrawer');
-    const drawerOpen=drawer && drawer.classList.contains('is-open');
-    if(auditPreview.open) return;
-    if(e.key==='Escape'){
-      if(!lb.hidden && lb.classList.contains('is-open')) close();
-      else if(drawerOpen) closeAuditDrawer();
-      return;
-    }
-    if(lb.hidden || !lb.classList.contains('is-open')) return;
-    if(e.key==='Tab'){
-      const controls=Array.from(lb.querySelectorAll('button:not([tabindex="-1"])'));
-      const first=controls[0];
-      const last=controls[controls.length-1];
-      if(e.shiftKey && document.activeElement===first){
-        e.preventDefault();
-        last.focus();
-      }else if(!e.shiftKey && document.activeElement===last){
-        e.preventDefault();
-        first.focus();
-      }
-    }else if(e.key==='ArrowLeft' || e.key==='ArrowRight'){
-      e.preventDefault();
-      step(e.key==='ArrowLeft'?-1:1);
-    }
-  });
-  allItems=buildCatalog();
-  window.addEventListener('resize',function(){
-    if(!lb.classList.contains('is-open')) return;
-    syncNavY();
-    renderThumbs();
-  });
 
   const auditFab=document.getElementById('auditFab');
   const auditDrawer=document.getElementById('auditDrawer');
@@ -1034,6 +669,9 @@ body.audit-drawer-open{overflow:hidden}
   });
   if(auditClose) auditClose.addEventListener('click', closeAuditDrawer);
   if(auditBackdrop) auditBackdrop.addEventListener('click', closeAuditDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape' && !auditPreview.open && !lb.classList.contains('is-open') && auditDrawer.classList.contains('is-open')) closeAuditDrawer();
+  });
 })();
 </script>
 </body>
