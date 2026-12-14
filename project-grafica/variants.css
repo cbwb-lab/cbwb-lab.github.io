@@ -1,0 +1,54 @@
+:root {
+  --tile-gap: calc(var(--gap) / 2);
+}
+
+.layout-row {
+  grid-template-columns: var(--tracks);
+  gap: var(--gap);
+}
+
+.layout-mosaic {
+  background: transparent;
+}
+
+.pin-mosaic {
+  display: grid;
+  grid-template-columns: repeat(var(--mosaic-cols), minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+
+.layout-tile {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: var(--tile-ratio);
+  border-radius: calc(var(--radius) / 2);
+  background: #e4e8ea;
+}
+
+.layout-tile img {
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 699px) {
+  .layout-row--context {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layout-row--mixed,
+  .layout-row--five {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .layout-row--mixed > .pin {
+    grid-column: 1 / -1;
+  }
+
+  .layout-row--five > .pin {
+    grid-column: span 2;
+  }
+
+  .layout-row--five > .pin:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}

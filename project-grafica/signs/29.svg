@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="573" viewBox="2 0 220 70" fill="none">
+<g id="Frame 2147203378">
+<g id="88">
+<g id="Frame 2147203289">
+<g id=" ">
+<g id=" _2">
+<g id="ÐÐ°Ð²Ð¸Ð³Ð°ÑÐ¸Ñ ââï¸ââï¸ââï¸ââï¸" filter="url(#filter0_dd_3116_52750)">
+<rect x="2" width="220" height="70" rx="10" fill="#FF00FF" />
+<g id="pill">
+<path id=" _3" d="M12 35C12 21.1929 23.1929 10 37 10H71.75C85.5571 10 96.75 21.1929 96.75 35C96.75 48.8071 85.5571 60 71.75 60H37C23.1929 60 12 48.8071 12 35Z" fill="white" />
+<g id="wb">
+<g id="wb_2">
+<path d="M66.1877 27.4072C68.4154 25.2705 71.3541 24.1785 74.2927 24.1785C80.1226 24.1785 86 28.357 86 36.7141C86 44.0741 80.5967 49.25 73.1553 49.25C65.7138 49.25 60.5 44.0741 60.5 35.5745V14.5H66.1877V27.4072ZM73.1553 29.8291C69.0317 29.8291 66.1878 32.678 66.1877 36.7141C66.1877 40.7503 69.0317 43.5994 73.1553 43.5994C77.2788 43.5993 80.1226 40.7502 80.1226 36.7141C80.1225 32.678 77.2788 29.8291 73.1553 29.8291Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FF00FF" />
+<path d="M33.3694 38.583L38.6531 25H42.2856L47.6636 38.677L52.9946 25H58.75L49.7395 48.5H45.9182L40.3987 34.3999L34.8318 48.5H31.0105L22 25H28.0386L33.3694 38.583Z" fill="#FF00FF" />
+</g>
+</g>
+</g>
+<g id="ÐÐ°Ð²Ð¸Ð³Ð°ÑÐ¸Ñ ââï¸ââï¸ââï¸ââï¸_2">
+<g id="24/Stroke/arrowDown">
+<path id="Union" d="M195.749 19.7715C196.739 19.7715 197.541 20.574 197.541 21.5635V45.0088L205.232 37.3174C205.932 36.6177 207.067 36.6177 207.767 37.3174C208.466 38.017 208.466 39.151 207.767 39.8506L197.017 50.6006C196.681 50.9366 196.224 51.126 195.749 51.126C195.274 51.1259 194.818 50.9365 194.482 50.6006L183.732 39.8506C183.033 39.1509 183.033 38.017 183.732 37.3174C184.432 36.6177 185.567 36.6177 186.267 37.3174L193.958 45.0088V21.5635C193.958 20.574 194.76 19.7716 195.749 19.7715Z" fill="white" />
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_3116_52750" x="0" y="0" width="223.999" height="74" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="2" />
+<feGaussianBlur stdDeviation="1" />
+<feComposite in2="hardAlpha" operator="out" />
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0" />
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_3116_52750" />
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha" />
+<feOffset dy="1" />
+<feColorMatrix type="matrix" values="0 0 0 0 0.860577 0 0 0 0 0 0 0 0 0 0.860577 0 0 0 1 0" />
+<feBlend mode="normal" in2="effect1_dropShadow_3116_52750" result="effect2_dropShadow_3116_52750" />
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_3116_52750" result="shape" />
+</filter>
+</defs>
+</svg>

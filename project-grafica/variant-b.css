@@ -1,0 +1,115 @@
+@import url("signs/shapes.css");
+
+.review-layout .case-pin[data-sign] {
+  border-radius: 0;
+  background: transparent;
+}
+
+.review-layout .case-pin[data-sign] > img,
+.review-layout .lb__img[data-sign],
+.review-layout .lb__thumb[data-sign] img {
+  clip-path: var(--sign-clip, none);
+  border-radius: 0;
+}
+
+.review-layout .variants-grid .case-pin[data-sign] {
+  display: grid;
+  place-items: center;
+}
+
+.review-layout .variants-grid .case-pin[data-sign] > img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.review-layout .lb__thumb[data-sign] {
+  display: grid;
+  place-items: center;
+}
+
+.review-layout .lb__thumb[data-sign] img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.review-layout .lb.is-mosaic .lb__frame {
+  container-type: size;
+}
+
+.review-layout .lb.is-mosaic .lb__mosaic {
+  --tile-fit: min(calc((100cqw - var(--tile-gap)) / 2),
+                  calc((100cqh - var(--tile-gap)) * var(--mosaic-ratio) / 2));
+  inset: 0;
+  grid-template-columns: repeat(var(--mosaic-cols), var(--tile-fit));
+  grid-auto-rows: max-content;
+  place-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.review-layout .lb.is-mosaic .lb__mosaic.is-mosaic-zoomed {
+  grid-template-columns: repeat(var(--mosaic-cols), calc(var(--tile-fit) * 2));
+  place-content: start;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y;
+  cursor: zoom-out;
+}
+
+.review-layout .lb__mosaic .mosaic-tile,
+.review-layout .layout-tile {
+  position: relative;
+  min-height: 0;
+}
+
+.review-layout .lb__mosaic:hover img {
+  transform: none;
+}
+
+.review-label {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto 7px 7px;
+  max-width: calc(100% - 14px);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(26, 19, 28, .9);
+  color: white;
+  font: 12px/1.35 "Instrument Sans", "Noto Sans", system-ui, sans-serif;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.review-label__id {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.case-pin:not(.layout-mosaic):is(:hover, :focus-visible) > .review-label,
+.layout-mosaic:focus-visible .layout-tile .review-label,
+.layout-tile:hover .review-label,
+.lb__frame:hover > .review-label,
+.lb__frame:focus-within > .review-label,
+.mosaic-tile:hover .review-label {
+  visibility: visible;
+}
+
+@media (hover: none) {
+  .lb__frame > .review-label,
+  .mosaic-tile .review-label {
+    visibility: visible;
+    font-size: 11px;
+  }
+}
+
+.review-layout .layout-row--round-finale .case-pin:hover > img,
+.review-layout .lb__thumb[data-sign="22"]:hover img {
+  transform: none;
+}

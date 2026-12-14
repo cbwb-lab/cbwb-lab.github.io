@@ -1,0 +1,115 @@
+.case-gallery, .case-chapter {
+  display: grid;
+  gap: var(--gap);
+}
+.case-chapter {
+  padding-top: clamp(32px, 5vw, 88px);
+}
+.case-chapter:first-child {
+  padding-top: 0;
+}
+.case-chapter .gallery-heading {
+  padding-top: 0;
+}
+.case-chapter h2 {
+  scroll-margin-top: 60px;
+}
+.case-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 0 3px 22px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.case-contents a:hover, .case-audit button:hover {
+  text-decoration: underline;
+}
+.layout-row {
+  display: grid;
+  grid-template-columns: var(--tracks);
+  align-items: start;
+  gap: var(--gap);
+}
+.layout-row--detail {
+  width: min(100%, var(--row-width, 860px));
+  margin-inline: auto;
+}
+.layout-row--detail + .layout-row--detail {
+  margin-top: 4px;
+}
+.case-pin:focus-visible {
+  outline: 2px solid #801177;
+  outline-offset: 3px;
+  z-index: 1;
+}
+.case-variants {
+  margin-top: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.case-variants summary {
+  cursor: pointer;
+  padding: 11px 3px 13px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.variant-count {
+  margin-left: .5em;
+}
+.variants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
+  gap: 4px;
+  padding-bottom: 8px;
+}
+.variants-grid .case-pin {
+  aspect-ratio: 4 / 3;
+}
+.variants-grid .case-pin img {
+  height: 100%;
+  object-fit: contain;
+}
+.case-audit summary {
+  padding-block: 5px;
+}
+.case-audit ol {
+  padding-left: 25px;
+}
+.related__grid.case-related {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 699px) {
+  .layout-row--feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .layout-row--detail {
+    width: min(100%, var(--mobile-row-width, 560px));
+  }
+  .variants-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .related__grid.case-related {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.case-compare {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 3px 14px;
+}
+
+.case-compare a {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 14px;
+}
+
+.case-compare a[aria-current="page"] {
+  color: #54134f;
+  border-color: #b985b5;
+  background: #f1e4f1;
+}

@@ -1,33 +1,599 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>cbwb</title>
-    <meta name="description" content="КБВБ — исследуем, проектируем, внедряем" />
-    <script>
-      (function () {
-        var parts = location.pathname.split('/').filter(Boolean);
-        var routes = {about:1,'project-mascot':1,'project-facade':1,'project-grafica':1,'project-guide':1,'project-merch':1,'project-smart-pvz':1};
-        var base = '/';
-        if (parts.length) {
-          if (routes[parts[parts.length - 1]]) {
-            base = parts.length > 1 ? '/' + parts.slice(0, -1).join('/') + '/' : '/';
-          } else {
-            base = '/' + parts.join('/') + '/';
-          }
-        }
-        // local python server at / or /about/ → if first segment is a route, base is /
-        if (parts.length === 1 && routes[parts[0]]) base = '/';
-        document.write('<base href="' + base + '">');
-        window.__CBWB_BASE__ = base.replace(/\/$/, '') || '';
-      })();
-    </script>
-    <link rel="stylesheet" href="css/styles.css?v=8" />
-  </head>
-  <body>
-    <div id="app"></div>
-    <script src="js/data.js?v=4"></script>
-    <script src="js/app.js?v=6"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Брендирование интерьера — КБВБ</title>
+  <meta name="description" content="Вывески, навигация, таблички и рекламные носители для пунктов выдачи Wildberries.">
+  <link rel="stylesheet" href="../css/project-chrome.css?v=2">
+  <link rel="stylesheet" href="../project-facade/css/case.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="variants.css">
+  <link rel="stylesheet" href="variant-b.css">
+  <script defer src="variant-b.js"></script>
+  <link rel="stylesheet" href="../portfolio-shared/lightbox.css">
+  <script defer src="../portfolio-shared/lightbox.js"></script>
+  <script defer src="variant-audit.js"></script>
+</head>
+<body class="grafica-layout review-layout">
+  <div class="site">
+    <nav class="nav" aria-label="Главная навигация">
+      <div class="nav__left">
+        <a class="nav__logo" href="https://cbwb-lab.github.io/" aria-label="КБВБ — на главную">
+          <img src="../img/brand/logo-nav.svg" alt="КБВБ" width="70" height="16">
+        </a>
+      </div>
+      <div class="nav__right">
+        <a class="nav__link is-active" href="https://cbwb-lab.github.io/">Работы</a>
+        <a class="nav__link" href="https://cbwb-lab.github.io/about/">О нас</a>
+      </div>
+    </nav>
+    <header class="brand">
+      <img class="brand__wordmark" src="../img/brand/logo-wordmark.svg" alt="КБВБ" width="611" height="151">
+      <img class="brand__mark" src="../img/brand/logo-mark.svg" alt="" width="88" height="88">
+    </header>
+    <main>
+      <article class="project" aria-labelledby="case-title">
+        <header class="project-heading">
+          <h1 id="case-title">Брендирование<br>интерьера</h1>
+          <div class="project-heading__copy">
+            <p>Оформление пунктов выдачи Wildberries. Вывески обозначают вход, указатели помогают сориентироваться, а таблички подсказывают, где проверить заказ и оставить отзыв.</p>
+          </div>
+        </header>
+
+        <nav class="case-contents" aria-label="Главы кейса"><a href="#chapter-1">Вход</a>
+<a href="#chapter-2">Интерьер</a>
+<a href="#chapter-3">Навигация</a>
+<a href="#chapter-4">Проверка заказа</a>
+<a href="#chapter-5">Реклама</a></nav>
+        <div class="case-gallery" aria-label="Галерея проекта" data-lightbox-gallery>
+      <section class="case-chapter" data-lightbox-section="От входа к стойке" aria-labelledby="chapter-1">
+        <header class="gallery-heading"><h2 id="chapter-1">От входа к стойке</h2><p>С улицы видно вывеску и часы работы. Внутри указатели ведут к стойке и примерочным.</p></header>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.48309642 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.32334049 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.19356309 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Входная группа с витриной и вывеской"
+            data-frame="3505:192941" data-title="Входная группа с витриной и вывеской" data-context="Sandbox (какой-то эксплорейшн) → 72" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-192941"
+            data-full="assets/14-full.webp" data-thumb="assets/14-thumb.webp" data-important="true">
+            <img src="assets/14-thumb.webp" srcset="assets/14-thumb.webp 460w, assets/14-full.webp 1251w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(41.250vw - 13.0px), 779px" width="1251" height="853" alt="Входная группа с витриной и вывеской" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="9" aria-label="Открыть в лайтбоксе. Розовый кронштейн Wildberries"
+            data-frame="2892:201" data-title="Розовый кронштейн Wildberries" data-context="#1 → 1455311" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-201"
+            data-full="assets/9-full.webp" data-thumb="assets/9-thumb.webp" data-important="true">
+            <img src="assets/9-thumb.webp" srcset="assets/9-thumb.webp 452w, assets/9-full.webp 1227w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(31.875vw - 12.0px), 600px" width="1227" height="1250" alt="Розовый кронштейн Wildberries" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="10" aria-label="Открыть в лайтбоксе. Световой режимник Wilbi"
+            data-frame="2892:252" data-title="Световой режимник Wilbi" data-context="#1 → 1455313" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-252"
+            data-full="assets/10-full.webp" data-thumb="assets/10-thumb.webp" data-important="true">
+            <img src="assets/10-thumb.webp" srcset="assets/10-thumb.webp 270w, assets/10-full.webp 731w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(19.062vw - 7.0px), 359px" width="731" height="1244" alt="Световой режимник Wilbi" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--context" style="--tracks:minmax(0,calc((100% - var(--gap) * 0 - var(--tile-gap) * 0.000000) * 1.00000000 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Стойка выдачи с брендингом Wildberries"
+            data-frame="3505:193045" data-title="Стойка выдачи с брендингом Wildberries" data-context="Sandbox (какой-то эксплорейшн) → 78" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193045"
+            data-full="assets/118-full-v2.webp" data-thumb="assets/118-thumb-v2.webp" data-important="true">
+            <img src="assets/118-full-v2.webp" srcset="assets/118-thumb-v2.webp 540w, assets/118-full-v2.webp 2100w" sizes="(max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(100.000vw - 24.0px), 1896px" width="2100" height="1432" alt="Стойка выдачи с брендингом Wildberries" fetchpriority="high">
+          </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.58037456 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.41962544 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Общий вид пункта выдачи"
+            data-frame="2673:142930" data-title="Общий вид пункта выдачи" data-context="Exploration → 04" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-142930"
+            data-full="assets/107-full.webp" data-thumb="assets/107-thumb.webp">
+            <img src="assets/107-thumb.webp" srcset="assets/107-thumb.webp 460w, assets/107-full.webp 1500w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(58.750vw - 18.0px), 1110px" width="1500" height="717" alt="Общий вид пункта выдачи" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="60" aria-label="Открыть в лайтбоксе. Вывеска-кронштейн с овалом wb"
+            data-frame="2673:142956" data-title="Вывеска-кронштейн с овалом wb" data-context="Exploration → Фасадный брендинг" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-142956"
+            data-full="signs/60.svg" data-thumb="signs/60.svg">
+            <img src="signs/60.svg" width="1800" height="1190" alt="Вывеска-кронштейн с овалом wb" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--photo-pair" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.29196338 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.41607325 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.29196338 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Входная группа с оконной оклейкой в горох"
+              data-frame="3505:192926" data-title="Входная группа с оконной оклейкой в горох" data-context="Sandbox (какой-то эксплорейшн) → 71" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-192926"
+              data-full="assets/12-full.webp" data-thumb="assets/12-thumb.webp">
+              <img src="assets/12-thumb.webp" srcset="assets/12-thumb.webp 460w, assets/12-full.webp 1201w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1201" height="818" alt="Входная группа с оконной оклейкой в горох" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Входная группа с перфорированной плёнкой"
+              data-frame="2673:142922" data-title="Входная группа с перфорированной плёнкой" data-context="Exploration → 03" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-142922"
+              data-full="assets/106-full.webp" data-thumb="assets/106-thumb.webp">
+              <img src="assets/106-thumb.webp" srcset="assets/106-thumb.webp 460w, assets/106-full.webp 1201w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1201" height="574" alt="Входная группа с перфорированной плёнкой" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Вариант оформления витрины"
+              data-frame="3505:192971" data-title="Вариант оформления витрины" data-context="Sandbox (какой-то эксплорейшн) → 74" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-192971"
+              data-full="assets/113-full.webp" data-thumb="assets/113-thumb.webp">
+              <img src="assets/113-thumb.webp" srcset="assets/113-thumb.webp 460w, assets/113-full.webp 1201w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1201" height="818" alt="Вариант оформления витрины" loading="lazy" decoding="async">
+            </button>
+</div>
+<details class="case-variants"><summary>Варианты кронштейна <span class="variant-count">· 2</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Круглый кронштейн Wildberries"
+              data-frame="2892:320" data-title="Круглый кронштейн Wildberries" data-context="#1 → 1455307" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-320"
+              data-full="assets/11-full.webp" data-thumb="assets/11-thumb.webp">
+              <img src="assets/11-thumb.webp" srcset="assets/11-thumb.webp 460w, assets/11-full.webp 1061w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="1061" height="676" alt="Круглый кронштейн Wildberries" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Панель-кронштейн · вариант"
+              data-frame="2892:212" data-title="Панель-кронштейн · вариант" data-context="#1 → Group 2136140977" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-212"
+              data-full="assets/109-full.webp" data-thumb="assets/109-thumb.webp">
+              <img src="assets/109-thumb.webp" srcset="assets/109-thumb.webp 460w, assets/109-full.webp 1201w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="1201" height="883" alt="Панель-кронштейн · вариант" loading="lazy" decoding="async">
+            </button>
+</div></details>
+</section>
+      <section class="case-chapter" data-lightbox-section="Стойка и примерочные" aria-labelledby="chapter-2">
+        <header class="gallery-heading"><h2 id="chapter-2">Стойка и примерочные</h2><p>Паттерн повторяется на стойках и шторах. В примерочной отдельная наклейка подсказывает, как пользоваться пространством.</p></header>
+<div class="layout-row layout-row--context" style="--tracks:minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.68938893 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.31061107 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Примерочные с розовым паттерном"
+            data-frame="3757:78757" data-title="Примерочные с розовым паттерном" data-context="Новый брендинг → Polka Dot (01)" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3757-78757"
+            data-full="assets/150-full.webp" data-thumb="assets/150-thumb.webp">
+            <img src="assets/150-thumb.webp" srcset="assets/150-thumb.webp 460w, assets/150-full.webp 1250w" sizes="auto, (max-width: 699px) calc(67.486vw - 16.2px), (max-width: 1919px) calc(20.938vw + 593.0px), 995px" width="1250" height="704" alt="Примерочные с розовым паттерном" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Вид примерочных сверху"
+              data-frame="3756:70876" data-title="Вид примерочных сверху" data-context="Новый брендинг → Polka Dot (01)" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3756-70876"
+              data-full="assets/148-full.webp" data-thumb="assets/148-thumb.webp">
+              <img src="assets/148-thumb.webp" srcset="assets/148-thumb.webp 368w, assets/148-full.webp 960w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(20.000vw - 8.0px), 376px" width="960" height="1200" alt="Вид примерочных сверху" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--mixed" style="--tracks:minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.200000) * 0.31034483 + var(--tile-gap) * 0.200000)) minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.200000) * 0.68965517 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin layout-mosaic" aria-label="Открыть мозаику. Четыре варианта стойки Wildberries" data-title="Четыре варианта стойки Wildberries" data-full="assets/145-full.webp" data-thumb="assets/145-thumb.webp" data-mosaic="1" data-mosaic-ratio="0.800000" data-tiles="[{&quot;title&quot;: &quot;Стойка выдачи в изометрии&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3415-129941&quot;, &quot;frame&quot;: &quot;3415:129941&quot;, &quot;context&quot;: &quot;Новый брендинг → 03 Розовый горох&quot;, &quot;src&quot;: &quot;assets/145-full.webp&quot;, &quot;alt&quot;: &quot;Стойка выдачи в изометрии&quot;}, {&quot;title&quot;: &quot;Вариант стойки выдачи с крупным горохом&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3728-53973&quot;, &quot;frame&quot;: &quot;3728:53973&quot;, &quot;context&quot;: &quot;Новый брендинг → Polka Dot (01)&quot;, &quot;src&quot;: &quot;assets/147-full.webp&quot;, &quot;alt&quot;: &quot;Вариант стойки выдачи с крупным горохом&quot;}, {&quot;title&quot;: &quot;Вариант стойки выдачи с мелким горохом&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3756-71014&quot;, &quot;frame&quot;: &quot;3756:71014&quot;, &quot;context&quot;: &quot;Новый брендинг → Polka Dot (01)&quot;, &quot;src&quot;: &quot;assets/149-full.webp&quot;, &quot;alt&quot;: &quot;Вариант стойки выдачи с мелким горохом&quot;}, {&quot;title&quot;: &quot;Вариант стойки выдачи с фиолетовым паттерном&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3757-78957&quot;, &quot;frame&quot;: &quot;3757:78957&quot;, &quot;context&quot;: &quot;Новый брендинг → Polka Dot (01)&quot;, &quot;src&quot;: &quot;assets/151-full.webp&quot;, &quot;alt&quot;: &quot;Вариант стойки выдачи с фиолетовым паттерном&quot;}]">
+<span class="pin-mosaic" style="--mosaic-cols:2;--tile-ratio:0.800000" aria-hidden="true"><span class="layout-tile"><img src="assets/145-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/147-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/149-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/151-thumb.webp" alt="" loading="lazy" decoding="async"></span></span></button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Примерочные с фиолетовым паттерном"
+              data-frame="3735:291236" data-title="Примерочные с фиолетовым паттерном" data-context="Новый брендинг → Polka Dot (02)" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3735-291236"
+              data-full="assets/152-full.webp" data-thumb="assets/152-thumb.webp">
+              <img src="assets/152-thumb.webp" srcset="assets/152-thumb.webp 460w, assets/152-full.webp 1200w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1200" height="675" alt="Примерочные с фиолетовым паттерном" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.44300627 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.11398745 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.44300627 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Штора для склада с паттерном"
+            data-frame="2673:143051" data-title="Штора для склада с паттерном" data-context="Exploration → Текстиль" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143051"
+            data-full="assets/73-full-v2.webp" data-thumb="assets/73-thumb-v2.webp">
+            <img src="assets/73-thumb-v2.webp" srcset="assets/73-thumb-v2.webp 450w, assets/73-full-v2.webp 1481w" sizes="auto, (max-width: 699px) calc(77.869vw - 18.7px), (max-width: 1919px) 468px, 468px" width="1481" height="1777" alt="Штора для склада с паттерном" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="70" aria-label="Открыть в лайтбоксе. Инструкция в примерочной"
+            data-frame="2673:143025" data-title="Инструкция в примерочной" data-context="Exploration → Другие элементы брендинга" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143025"
+            data-full="signs/70.svg" data-thumb="signs/70.svg">
+            <img src="signs/70.svg" width="386" height="1800" alt="Инструкция в примерочной" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Комплект штор для примерочных"
+              data-frame="2673:143056" data-title="Комплект штор для примерочных" data-context="Exploration → Текстиль" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143056"
+              data-full="assets/74-full-v2.webp" data-thumb="assets/74-thumb-v2.webp">
+              <img src="assets/74-thumb-v2.webp" srcset="assets/74-thumb-v2.webp 450w, assets/74-full-v2.webp 1481w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(20.000vw - 8.0px), 376px" width="1481" height="1777" alt="Комплект штор для примерочных" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--photo-pair" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.31227333 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.34386333 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.34386333 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Стойка WB Travel"
+              data-frame="1339:1621" data-title="Стойка WB Travel" data-context="Апдейт стены → 18" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1339-1621"
+              data-full="assets/3-full.webp" data-thumb="assets/3-thumb.webp">
+              <img src="assets/3-thumb.webp" srcset="assets/3-thumb.webp 460w, assets/3-full.webp 1200w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="1200" height="900" alt="Стойка WB Travel" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Визуализация · 79 · 2"
+              data-frame="3505:193060" data-title="Визуализация · 79 · 2" data-context="Sandbox (какой-то эксплорейшн) → 79" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193060"
+              data-full="assets/119-full.webp" data-thumb="assets/119-thumb.webp">
+              <img src="assets/119-thumb.webp" srcset="assets/119-thumb.webp 460w, assets/119-full.webp 1201w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="1201" height="818" alt="Визуализация · 79 · 2" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Визуализация · 83 · 2"
+              data-frame="3505:193132" data-title="Визуализация · 83 · 2" data-context="Sandbox (какой-то эксплорейшн) → 83" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193132"
+              data-full="assets/123-full.webp" data-thumb="assets/123-thumb.webp">
+              <img src="assets/123-thumb.webp" srcset="assets/123-thumb.webp 460w, assets/123-full.webp 1201w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="1201" height="818" alt="Визуализация · 83 · 2" loading="lazy" decoding="async">
+            </button>
+</div>
+<details class="case-variants"><summary>Варианты интерьера <span class="variant-count">· 3</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Визуализация · 81 · 2"
+              data-frame="3505:193090" data-title="Визуализация · 81 · 2" data-context="Sandbox (какой-то эксплорейшн) → 81" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193090"
+              data-full="assets/121-full.webp" data-thumb="assets/121-thumb.webp">
+              <img src="assets/121-thumb.webp" srcset="assets/121-thumb.webp 460w, assets/121-full.webp 1201w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="1201" height="818" alt="Визуализация · 81 · 2" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Фронтальный вид с чёрными акцентами"
+              data-frame="3415:203191" data-title="Фронтальный вид с чёрными акцентами" data-context="Новый брендинг → 03 Розовый горох" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3415-203191"
+              data-full="assets/144-full.webp" data-thumb="assets/144-thumb.webp">
+              <img src="assets/144-thumb.webp" srcset="assets/144-thumb.webp 460w, assets/144-full.webp 1200w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1200" height="675" alt="Фронтальный вид с чёрными акцентами" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Фронтальный вид"
+              data-frame="3728:52511" data-title="Фронтальный вид" data-context="Новый брендинг → Polka Dot (01)" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3728-52511"
+              data-full="assets/146-full.webp" data-thumb="assets/146-thumb.webp">
+              <img src="assets/146-thumb.webp" srcset="assets/146-thumb.webp 460w, assets/146-full.webp 1200w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1200" height="675" alt="Фронтальный вид" loading="lazy" decoding="async">
+            </button>
+</div></details>
+</section>
+      <section class="case-chapter" data-lightbox-section="Навигация и таблички" aria-labelledby="chapter-3">
+        <header class="gallery-heading"><h2 id="chapter-3">Навигация и таблички</h2><p>Стрелки показывают, куда идти, а таблички у стойки и двери сообщают, где забрать заказ и когда открыт пункт.</p></header>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.26355864 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.23479611 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24007903 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.26156622 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="26" aria-label="Открыть в лайтбоксе. Вертикальный указатель Wildberries"
+            data-frame="3505:193221" data-title="Вертикальный указатель Wildberries" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193221"
+            data-full="signs/26.svg" data-thumb="signs/26.svg">
+            <img src="signs/26.svg" width="1347" height="1800" alt="Вертикальный указатель Wildberries" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="27" aria-label="Открыть в лайтбоксе. Табличка «Здесь можно забрать заказ»"
+            data-frame="3505:193222" data-title="Табличка «Здесь можно забрать заказ»" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193222"
+            data-full="signs/27.svg" data-thumb="signs/27.svg">
+            <img src="signs/27.svg" width="1200" height="1800" alt="Табличка «Здесь можно забрать заказ»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="28" aria-label="Открыть в лайтбоксе. Режим работы 10:00–22:00"
+            data-frame="3505:193223" data-title="Режим работы 10:00–22:00" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193223"
+            data-full="signs/28.svg" data-thumb="signs/28.svg">
+            <img src="signs/28.svg" width="1227" height="1800" alt="Режим работы 10:00–22:00" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="110" aria-label="Открыть в лайтбоксе. Режимник Wilbi"
+            data-frame="2892:265" data-title="Режимник Wilbi" data-context="#1 → 13" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-265"
+            data-full="assets/110-full.webp" data-thumb="assets/110-thumb.webp">
+            <img src="assets/110-thumb.webp" srcset="assets/110-thumb.webp 342w, assets/110-full.webp 938w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(18.281vw - 6.0px), 345px" width="938" height="1263" alt="Режимник Wilbi" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.56106405 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.43893595 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="25" aria-label="Открыть в лайтбоксе. Горизонтальный указатель Wildberries"
+            data-frame="3505:193220" data-title="Горизонтальный указатель Wildberries" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193220"
+            data-full="signs/25.svg" data-thumb="signs/25.svg">
+            <img src="signs/25.svg" width="1800" height="424" alt="Горизонтальный указатель Wildberries" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="111" aria-label="Открыть в лайтбоксе. Вывеска Wilbi"
+            data-frame="2892:272" data-title="Вывеска Wilbi" data-context="#1 → 1455310" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-272"
+            data-full="assets/111-full-v2.webp" data-thumb="assets/111-thumb-v2.webp">
+            <img src="assets/111-thumb-v2.webp" srcset="assets/111-thumb-v2.webp 540w, assets/111-full-v2.webp 2099w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) calc(81.719vw - 25.0px), 1544px" width="2099" height="632" alt="Вывеска Wilbi" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.48517520 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 1 - var(--tile-gap) * 0.000000) * 0.51482480 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="29" aria-label="Открыть в лайтбоксе. Указатель с логотипом wb"
+              data-frame="3505:193224" data-title="Указатель с логотипом wb" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193224"
+              data-full="signs/29.svg" data-thumb="signs/29.svg">
+              <img src="signs/29.svg" width="1800" height="573" alt="Указатель с логотипом wb" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="112" aria-label="Открыть в лайтбоксе. Навигационная табличка Wilbi"
+              data-frame="2892:282" data-title="Навигационная табличка Wilbi" data-context="#1 → 1455310" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2892-282"
+              data-full="assets/112-full.webp" data-thumb="assets/112-thumb.webp">
+              <img src="assets/112-thumb.webp" srcset="assets/112-thumb.webp 460w, assets/112-full.webp 1200w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1200" height="360" alt="Навигационная табличка Wilbi" loading="lazy" decoding="async">
+            </button>
+</div>
+<details class="case-variants"><summary>Другие указатели и режимники <span class="variant-count">· 1</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Инструкция для посетителей"
+              data-frame="3505:193219" data-title="Инструкция для посетителей" data-context="Sandbox (какой-то эксплорейшн) → Таблички и навигация" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193219"
+              data-full="assets/24-full-v2.webp" data-thumb="assets/24-thumb-v2.webp">
+              <img src="assets/24-thumb-v2.webp" srcset="assets/24-thumb-v2.webp 121w, assets/24-full-v2.webp 362w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="362" height="1619" alt="Инструкция для посетителей" loading="lazy" decoding="async">
+            </button>
+</div></details>
+</section>
+      <section class="case-chapter" data-lightbox-section="Проверка заказа и обратная связь" aria-labelledby="chapter-4">
+        <header class="gallery-heading"><h2 id="chapter-4">Проверка заказа и обратная связь</h2><p>У стола проверки посетитель видит, где распаковать товар, как оставить отзыв и зачем в пункте работают камеры.</p></header>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33394066 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33394066 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33211869 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="19" aria-label="Открыть в лайтбоксе. Табличка «Проверьте товар здесь»"
+            data-frame="3505:193211" data-title="Табличка «Проверьте товар здесь»" data-context="Sandbox (какой-то эксплорейшн) → Информационные материалы" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193211"
+            data-full="signs/19.webp" data-thumb="signs/19-thumb.webp">
+            <img src="signs/19-thumb.webp" srcset="signs/19-thumb.webp 513w, signs/19.webp 1283w" sizes="(max-width: 700px) 100vw, 75vw" width="1283" height="1800" alt="Табличка «Проверьте товар здесь»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="20" aria-label="Открыть в лайтбоксе. Табличка «Оставьте отзыв»"
+            data-frame="3505:193212" data-title="Табличка «Оставьте отзыв»" data-context="Sandbox (какой-то эксплорейшн) → Информационные материалы" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193212"
+            data-full="signs/20.webp" data-thumb="signs/20-thumb.webp">
+            <img src="signs/20-thumb.webp" srcset="signs/20-thumb.webp 513w, signs/20.webp 1283w" sizes="(max-width: 700px) 100vw, 75vw" width="1283" height="1800" alt="Табличка «Оставьте отзыв»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="18" aria-label="Открыть в лайтбоксе. Постер о видеонаблюдении"
+            data-frame="3505:193210" data-title="Постер о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Информационные материалы" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193210"
+            data-full="signs/18.webp" data-thumb="signs/18-thumb.webp">
+            <img src="signs/18-thumb.webp" srcset="signs/18-thumb.webp 510w, signs/18.webp 1276w" sizes="(max-width: 700px) 100vw, 75vw" width="1276" height="1800" alt="Постер о видеонаблюдении" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.24278392 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.48556784 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.27164823 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="30" aria-label="Открыть в лайтбоксе. Жёлтый знак о видеонаблюдении"
+            data-frame="3505:193228" data-title="Жёлтый знак о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Уведомительные знаки" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193228"
+            data-full="signs/30.svg" data-thumb="signs/30.svg">
+            <img src="signs/30.svg" width="900" height="1800" alt="Жёлтый знак о видеонаблюдении" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="23" aria-label="Открыть в лайтбоксе. Круглый знак для стола проверки"
+            data-frame="3505:193215" data-title="Круглый знак для стола проверки" data-context="Sandbox (какой-то эксплорейшн) → Информационные материалы" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193215"
+            data-full="signs/23.webp" data-thumb="signs/23-thumb.webp">
+            <img src="signs/23-thumb.webp" srcset="signs/23-thumb.webp 720w, signs/23.webp 2100w" sizes="(max-width: 700px) 100vw, 75vw" width="2100" height="2100" alt="Круглый знак для стола проверки" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="31" aria-label="Открыть в лайтбоксе. Фигурный знак о видеонаблюдении"
+              data-frame="3505:193229" data-title="Фигурный знак о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Уведомительные знаки" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193229"
+              data-full="signs/31.svg" data-thumb="signs/31.svg">
+              <img src="signs/31.svg" width="1007" height="1800" alt="Фигурный знак о видеонаблюдении" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--five" style="--tracks:minmax(0,calc((100% - var(--gap) * 4 - var(--tile-gap) * 0.000000) * 0.17184767 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 4 - var(--tile-gap) * 0.000000) * 0.17184767 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 4 - var(--tile-gap) * 0.000000) * 0.17184767 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 4 - var(--tile-gap) * 0.000000) * 0.24222850 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 4 - var(--tile-gap) * 0.000000) * 0.24222850 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="38" aria-label="Открыть в лайтбоксе. В пункте выдачи работают камеры наблюдения · розовые"
+              data-frame="3505:193248" data-title="В пункте выдачи работают камеры наблюдения · розовые" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193248"
+              data-full="signs/38.webp" data-thumb="signs/38-thumb.webp">
+              <img src="signs/38-thumb.webp" srcset="signs/38-thumb.webp 511w, signs/38.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="В пункте выдачи работают камеры наблюдения · розовые" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="39" aria-label="Открыть в лайтбоксе. Розовая табличка для стола проверки"
+            data-frame="3505:193249" data-title="Розовая табличка для стола проверки" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193249"
+            data-full="signs/39.webp" data-thumb="signs/39-thumb.webp">
+            <img src="signs/39-thumb.webp" srcset="signs/39-thumb.webp 511w, signs/39.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="Розовая табличка для стола проверки" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="40" aria-label="Открыть в лайтбоксе. Оставьте отзыв · розовые"
+              data-frame="3505:193250" data-title="Оставьте отзыв · розовые" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193250"
+              data-full="signs/40.webp" data-thumb="signs/40-thumb.webp">
+              <img src="signs/40-thumb.webp" srcset="signs/40-thumb.webp 511w, signs/40.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="Оставьте отзыв · розовые" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="42" aria-label="Открыть в лайтбоксе. Круглый розовый знак о видеонаблюдении"
+              data-frame="3505:193252" data-title="Круглый розовый знак о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193252"
+              data-full="signs/42.webp" data-thumb="signs/42-thumb.webp">
+              <img src="signs/42-thumb.webp" srcset="signs/42-thumb.webp 720w, signs/42.webp 2100w" sizes="(max-width: 700px) 100vw, 75vw" width="2100" height="2100" alt="Круглый розовый знак о видеонаблюдении" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="43" aria-label="Открыть в лайтбоксе. Круглый розовый знак для стола проверки"
+              data-frame="3505:193253" data-title="Круглый розовый знак для стола проверки" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193253"
+              data-full="signs/43.webp" data-thumb="signs/43-thumb.webp">
+              <img src="signs/43-thumb.webp" srcset="signs/43-thumb.webp 720w, signs/43.webp 2100w" sizes="(max-width: 700px) 100vw, 75vw" width="2100" height="2100" alt="Круглый розовый знак для стола проверки" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:repeat(2,minmax(0,1fr))">
+<button type="button" class="pin case-pin" data-sign="83" aria-label="Открыть в лайтбоксе. Вкладыш для тейблтента (А5) · оставьте отзыв в приложении Wildberries, чтобы мы могли стать лучше"
+              data-frame="2673:143113" data-title="Вкладыш для тейблтента (А5) · оставьте отзыв в приложении Wildberries, чтобы мы могли стать лучше" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143113"
+              data-full="signs/83.webp" data-thumb="signs/83-thumb.webp">
+              <img src="signs/83-thumb.webp" srcset="signs/83-thumb.webp 513w, signs/83.webp 1282w" sizes="(max-width: 1920px) calc(50vw - 16px), 944px" width="1282" height="1800" alt="Вкладыш для тейблтента (А5) · оставьте отзыв в приложении Wildberries, чтобы мы могли стать лучше" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="84" aria-label="Открыть в лайтбоксе. Вкладыш для тейблтента (А5) · Проверяйте товары под камерой"
+              data-frame="2673:143118" data-title="Вкладыш для тейблтента (А5) · Проверяйте товары под камерой" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143118"
+              data-full="signs/84.webp" data-thumb="signs/84-thumb.webp">
+              <img src="signs/84-thumb.webp" srcset="signs/84-thumb.webp 513w, signs/84.webp 1282w" sizes="(max-width: 1920px) calc(50vw - 16px), 944px" width="1282" height="1800" alt="Вкладыш для тейблтента (А5) · Проверяйте товары под камерой" loading="lazy" decoding="async">
+            </button>
+</div>
+<details class="case-variants"><summary>Варианты табличек и знаков <span class="variant-count">· 5</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. В пункте выдачи работают камеры наблюдения · черные"
+              data-frame="3505:193239" data-title="В пункте выдачи работают камеры наблюдения · черные" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193239"
+              data-full="assets/32-full-v2.webp" data-thumb="assets/32-thumb-v2.webp">
+              <img src="assets/32-thumb-v2.webp" srcset="assets/32-thumb-v2.webp 383w, assets/32-full-v2.webp 1490w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1490" height="2100" alt="В пункте выдачи работают камеры наблюдения · черные" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Проверьте товар здесь · черные"
+              data-frame="3505:193240" data-title="Проверьте товар здесь · черные" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193240"
+              data-full="assets/33-full-v2.webp" data-thumb="assets/33-thumb-v2.webp">
+              <img src="assets/33-thumb-v2.webp" srcset="assets/33-thumb-v2.webp 383w, assets/33-full-v2.webp 1490w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1490" height="2100" alt="Проверьте товар здесь · черные" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Оставьте отзыв · черные"
+              data-frame="3505:193241" data-title="Оставьте отзыв · черные" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193241"
+              data-full="assets/34-full-v2.webp" data-thumb="assets/34-thumb-v2.webp">
+              <img src="assets/34-thumb-v2.webp" srcset="assets/34-thumb-v2.webp 383w, assets/34-full-v2.webp 1490w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1490" height="2100" alt="Оставьте отзыв · черные" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Круглый чёрный знак о видеонаблюдении"
+              data-frame="3505:193243" data-title="Круглый чёрный знак о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193243"
+              data-full="assets/36-full-v2.webp" data-thumb="assets/36-thumb-v2.webp">
+              <img src="assets/36-thumb-v2.webp" srcset="assets/36-thumb-v2.webp 540w, assets/36-full-v2.webp 2100w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="2100" height="2100" alt="Круглый чёрный знак о видеонаблюдении" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Круглый чёрный знак для стола проверки"
+              data-frame="3505:193244" data-title="Круглый чёрный знак для стола проверки" data-context="Sandbox (какой-то эксплорейшн) → Варианты информационных материалов" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193244"
+              data-full="assets/37-full-v2.webp" data-thumb="assets/37-thumb-v2.webp">
+              <img src="assets/37-thumb-v2.webp" srcset="assets/37-thumb-v2.webp 540w, assets/37-full-v2.webp 2100w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="2100" height="2100" alt="Круглый чёрный знак для стола проверки" loading="lazy" decoding="async">
+            </button>
+</div></details>
+<div class="layout-row layout-row--round-finale" style="--tracks:minmax(0,calc((100% - var(--gap) * 0 - var(--tile-gap) * 0.000000) * 1.00000000 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="22" aria-label="Открыть в лайтбоксе. Круглый знак о видеонаблюдении"
+            data-frame="3505:193214" data-title="Круглый знак о видеонаблюдении" data-context="Sandbox (какой-то эксплорейшн) → Информационные материалы" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=3505-193214"
+            data-full="signs/22.webp" data-thumb="signs/22-thumb.webp">
+            <img src="signs/22-thumb.webp" srcset="signs/22-thumb.webp 720w, signs/22.webp 2100w" sizes="(max-width: 700px) 100vw, 75vw" width="2100" height="2100" alt="Круглый знак о видеонаблюдении" loading="lazy" decoding="async">
+          </button>
+</div>
+</section>
+      <section class="case-chapter" data-lightbox-section="Реклама в пункте выдачи" aria-labelledby="chapter-5">
+        <header class="gallery-heading"><h2 id="chapter-5">Реклама в пункте выдачи</h2><p>Плакаты, наклейки и экраны знакомят посетителей с сервисами Wildberries, пока они ждут заказ.</p></header>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33333333 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33333333 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33333333 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" data-sign="80" aria-label="Открыть в лайтбоксе. Наклейка WB Ресейл"
+            data-frame="2673:143098" data-title="Наклейка WB Ресейл" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143098"
+            data-full="signs/80.webp" data-thumb="signs/80-thumb.webp" data-important="true">
+            <img src="signs/80-thumb.webp" srcset="signs/80-thumb.webp 511w, signs/80.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="Наклейка WB Ресейл" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="81" aria-label="Открыть в лайтбоксе. Наклейка WB Трэк"
+            data-frame="2673:143103" data-title="Наклейка WB Трэк" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143103"
+            data-full="signs/81.webp" data-thumb="signs/81-thumb.webp">
+            <img src="signs/81-thumb.webp" srcset="signs/81-thumb.webp 511w, signs/81.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="Наклейка WB Трэк" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="82" aria-label="Открыть в лайтбоксе. Наклейка «еаптека»"
+            data-frame="2673:143108" data-title="Наклейка «еаптека»" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143108"
+            data-full="signs/82.webp" data-thumb="signs/82-thumb.webp" data-important="true">
+            <img src="signs/82-thumb.webp" srcset="signs/82-thumb.webp 511w, signs/82.webp 1277w" sizes="(max-width: 700px) 100vw, 75vw" width="1277" height="1800" alt="Наклейка «еаптека»" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--mixed" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.293922) * 0.33338395 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.293922) * 0.33323211 + var(--tile-gap) * 0.293922)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.293922) * 0.33338395 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Выгодно просто так»"
+            data-frame="1658:4485" data-title="Плакат «Выгодно просто так»" data-context="Апдейт стены → wb Bank A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1658-4485"
+            data-full="assets/96-full.webp" data-thumb="assets/96-thumb.webp" data-important="true">
+            <img src="assets/96-thumb.webp" srcset="assets/96-thumb.webp 325w, assets/96-full.webp 883w" sizes="auto, (max-width: 699px) calc(31.967vw - 7.7px), (max-width: 1919px) 396px, 396px" width="883" height="1250" alt="Плакат «Выгодно просто так»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin layout-mosaic" aria-label="Открыть мозаику. Четыре варианта плакатов WB Travel" data-title="Четыре варианта плакатов WB Travel" data-full="assets/86-full.webp" data-thumb="assets/86-thumb.webp" data-mosaic="1" data-mosaic-ratio="0.706078" data-tiles="[{&quot;title&quot;: &quot;wb Travel A1 · 02&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19861&quot;, &quot;frame&quot;: &quot;1615:19861&quot;, &quot;context&quot;: &quot;Апдейт стены → wb Travel A1&quot;, &quot;src&quot;: &quot;assets/86-full.webp&quot;, &quot;alt&quot;: &quot;wb Travel A1 · 02&quot;}, {&quot;title&quot;: &quot;wb Travel A1 · 04&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6059&quot;, &quot;frame&quot;: &quot;1617:6059&quot;, &quot;context&quot;: &quot;Апдейт стены → wb Travel A1&quot;, &quot;src&quot;: &quot;assets/88-full.webp&quot;, &quot;alt&quot;: &quot;wb Travel A1 · 04&quot;}, {&quot;title&quot;: &quot;wb Travel A1 · 08&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6063&quot;, &quot;frame&quot;: &quot;1617:6063&quot;, &quot;context&quot;: &quot;Апдейт стены → wb Travel A1&quot;, &quot;src&quot;: &quot;assets/92-full.webp&quot;, &quot;alt&quot;: &quot;wb Travel A1 · 08&quot;}, {&quot;title&quot;: &quot;wb Travel A1 · 09&quot;, &quot;source&quot;: &quot;https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6064&quot;, &quot;frame&quot;: &quot;1617:6064&quot;, &quot;context&quot;: &quot;Апдейт стены → wb Travel A1&quot;, &quot;src&quot;: &quot;assets/93-full.webp&quot;, &quot;alt&quot;: &quot;wb Travel A1 · 09&quot;}]">
+<span class="pin-mosaic" style="--mosaic-cols:2;--tile-ratio:0.706078" aria-hidden="true"><span class="layout-tile"><img src="assets/86-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/88-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/92-thumb.webp" alt="" loading="lazy" decoding="async"></span><span class="layout-tile"><img src="assets/93-thumb.webp" alt="" loading="lazy" decoding="async"></span></span></button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Забронируй тур, пока ждёшь заказ»"
+            data-frame="1615:19844" data-title="Плакат «Забронируй тур, пока ждёшь заказ»" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19844"
+            data-full="assets/85-full.webp" data-thumb="assets/85-thumb.webp">
+            <img src="assets/85-thumb.webp" srcset="assets/85-thumb.webp 325w, assets/85-full.webp 883w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.562vw - 5.0px), 313px" width="883" height="1250" alt="Плакат «Забронируй тур, пока ждёшь заказ»" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--photo-pair" style="--tracks:minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24978396 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24978396 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.25026722 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.25016487 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат WB Travel с оранжевым платком"
+            data-frame="1340:1693" data-title="Плакат WB Travel с оранжевым платком" data-context="Апдейт стены → 03" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1340-1693"
+            data-full="assets/1-full.webp" data-thumb="assets/1-thumb.webp">
+            <img src="assets/1-thumb.webp" srcset="assets/1-thumb.webp 324w, assets/1-full.webp 882w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.719vw - 8.0px), 313px" width="882" height="1251" alt="Плакат WB Travel с оранжевым платком" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Отпуск начинается здесь» с чемоданом"
+            data-frame="1339:1520" data-title="Плакат «Отпуск начинается здесь» с чемоданом" data-context="Апдейт стены → 6" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1339-1520"
+            data-full="assets/6-full.webp" data-thumb="assets/6-thumb.webp">
+            <img src="assets/6-thumb.webp" srcset="assets/6-thumb.webp 324w, assets/6-full.webp 882w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.719vw - 8.0px), 313px" width="882" height="1251" alt="Плакат «Отпуск начинается здесь» с чемоданом" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат с плавательным кругом"
+            data-frame="1617:6065" data-title="Плакат с плавательным кругом" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6065"
+            data-full="assets/94-full.webp" data-thumb="assets/94-thumb.webp">
+            <img src="assets/94-thumb.webp" srcset="assets/94-thumb.webp 325w, assets/94-full.webp 883w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.562vw - 5.0px), 313px" width="883" height="1250" alt="Плакат с плавательным кругом" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="77" aria-label="Открыть в лайтбоксе. Постер «Купить отпуск стало просто»"
+              data-frame="2673:143083" data-title="Постер «Купить отпуск стало просто»" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143083"
+              data-full="signs/77.webp" data-thumb="signs/77-thumb.webp">
+              <img src="signs/77-thumb.webp" srcset="signs/77-thumb.webp 508w, signs/77.webp 1271w" sizes="(max-width: 700px) 100vw, 75vw" width="1271" height="1800" alt="Постер «Купить отпуск стало просто»" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--context" style="--tracks:minmax(0,calc((100% - var(--gap) * 0 - var(--tile-gap) * 0.000000) * 1.00000000 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Горизонтальный экран с Вишей"
+            data-frame="1615:19819" data-title="Горизонтальный экран с Вишей" data-context="Апдейт стены → Screen" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19819"
+            data-full="screens/1615-19819.webp" data-thumb="screens/1615-19819-thumb.webp" data-important="true">
+            <img src="screens/1615-19819-preview.webp" srcset="screens/1615-19819-thumb.webp 600w, screens/1615-19819-preview.webp 1440w, screens/1615-19819.webp 3872w" sizes="(max-width: 1920px) calc(100vw - 24px), 1896px" width="3872" height="2160" alt="Горизонтальный экран с Вишей" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--regular" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33354802 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33354802 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33290396 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран «Заказать»"
+              data-frame="1645:6038" data-title="Экран «Заказать»" data-context="Апдейт стены → wb A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1645-6038"
+              data-full="assets/99-full.webp" data-thumb="assets/99-thumb.webp" data-important="true">
+              <img src="assets/99-thumb.webp" srcset="assets/99-thumb.webp 325w, assets/99-full.webp 883w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(27.969vw - 11.0px), 526px" width="883" height="1250" alt="Экран «Заказать»" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран с цветочным паттерном"
+              data-frame="1645:6059" data-title="Экран с цветочным паттерном" data-context="Апдейт стены → wb A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1645-6059"
+              data-full="screens/1645-6059.webp" data-thumb="screens/1645-6059-thumb.webp" data-important="true">
+              <img src="screens/1645-6059-preview.webp" srcset="screens/1645-6059-thumb.webp 420w, screens/1645-6059-preview.webp 800w, screens/1645-6059.webp 2376w" sizes="(max-width: 1920px) calc((100vw - 40px) / 3), 627px" width="2376" height="3364" alt="Экран с цветочным паттерном" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат WB Travel с пляжным кадром"
+            data-frame="1339:1547" data-title="Плакат WB Travel с пляжным кадром" data-context="Апдейт стены → 6" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1339-1547"
+            data-full="assets/7-full.webp" data-thumb="assets/7-thumb.webp">
+            <img src="assets/7-thumb.webp" srcset="assets/7-thumb.webp 324w, assets/7-full.webp 882w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.719vw - 8.0px), 313px" width="882" height="1251" alt="Плакат WB Travel с пляжным кадром" loading="lazy" decoding="async">
+          </button>
+</div>
+<div class="layout-row layout-row--photo-pair" style="--tracks:minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33337878 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33337878 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 2 - var(--tile-gap) * 0.000000) * 0.33324244 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Банк про людей»"
+            data-frame="1617:5981" data-title="Плакат «Банк про людей»" data-context="Апдейт стены → wb Bank A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-5981"
+            data-full="assets/95-full.webp" data-thumb="assets/95-thumb.webp">
+            <img src="assets/95-thumb.webp" srcset="assets/95-thumb.webp 325w, assets/95-full.webp 883w" sizes="auto, (max-width: 699px) calc(31.967vw - 7.7px), (max-width: 1919px) 396px, 396px" width="883" height="1250" alt="Плакат «Банк про людей»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Кешбэк 5% на всё»"
+            data-frame="1658:4684" data-title="Плакат «Кешбэк 5% на всё»" data-context="Апдейт стены → wb Bank A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1658-4684"
+            data-full="assets/97-full.webp" data-thumb="assets/97-thumb.webp">
+            <img src="assets/97-thumb.webp" srcset="assets/97-thumb.webp 325w, assets/97-full.webp 883w" sizes="auto, (max-width: 699px) calc(31.967vw - 7.7px), (max-width: 1919px) 396px, 396px" width="883" height="1250" alt="Плакат «Кешбэк 5% на всё»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" data-sign="78" aria-label="Открыть в лайтбоксе. Постер WB Банка с картами"
+              data-frame="2673:143088" data-title="Постер WB Банка с картами" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143088"
+              data-full="signs/78.webp" data-thumb="signs/78-thumb.webp">
+              <img src="signs/78-thumb.webp" srcset="signs/78-thumb.webp 508w, signs/78.webp 1271w" sizes="(max-width: 700px) 100vw, 75vw" width="1271" height="1800" alt="Постер WB Банка с картами" loading="lazy" decoding="async">
+            </button>
+</div>
+<div class="layout-row layout-row--photo-pair" style="--tracks:minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.25018878 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24990999 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24995062 + var(--tile-gap) * 0.000000)) minmax(0,calc((100% - var(--gap) * 3 - var(--tile-gap) * 0.000000) * 0.24995062 + var(--tile-gap) * 0.000000))">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран «Обувь на любой вкус»"
+              data-frame="1615:19767" data-title="Экран «Обувь на любой вкус»" data-context="Апдейт стены → Screen" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19767"
+              data-full="assets/101-full.webp" data-thumb="assets/101-thumb.webp">
+              <img src="assets/101-thumb.webp" srcset="assets/101-thumb.webp 257w, assets/101-full.webp 698w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(22.031vw - 7.0px), 416px" width="698" height="1250" alt="Экран «Обувь на любой вкус»" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" data-sign="76" aria-label="Открыть в лайтбоксе. Экран «Платья по любому случаю»"
+              data-frame="2673:143078" data-title="Экран «Платья по любому случаю»" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143078"
+              data-full="signs/76.svg" data-thumb="signs/76.svg">
+              <img src="signs/76.svg" width="1004" height="1800" alt="Экран «Платья по любому случаю»" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран WB Travel с креслом"
+              data-frame="1615:19787" data-title="Экран WB Travel с креслом" data-context="Апдейт стены → Screen" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19787"
+              data-full="assets/103-full.webp" data-thumb="assets/103-thumb.webp">
+              <img src="assets/103-thumb.webp" srcset="assets/103-thumb.webp 257w, assets/103-full.webp 670w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="670" height="1201" alt="Экран WB Travel с креслом" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран WB Travel с чемоданом"
+              data-frame="1615:19803" data-title="Экран WB Travel с чемоданом" data-context="Апдейт стены → Screen" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19803"
+              data-full="assets/104-full.webp" data-thumb="assets/104-thumb.webp">
+              <img src="assets/104-thumb.webp" srcset="assets/104-thumb.webp 257w, assets/104-full.webp 670w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="670" height="1201" alt="Экран WB Travel с чемоданом" loading="lazy" decoding="async">
+            </button>
+</div>
+<details class="case-variants"><summary>WB Travel <span class="variant-count">· 6</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Плакат «Отдых по-твоему»"
+            data-frame="1617:6058" data-title="Плакат «Отдых по-твоему»" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6058"
+            data-full="assets/87-full.webp" data-thumb="assets/87-thumb.webp">
+            <img src="assets/87-thumb.webp" srcset="assets/87-thumb.webp 325w, assets/87-full.webp 883w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(16.562vw - 5.0px), 313px" width="883" height="1250" alt="Плакат «Отдых по-твоему»" loading="lazy" decoding="async">
+          </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Постер WB Travel с пляжными креслами"
+              data-frame="1340:1719" data-title="Постер WB Travel с пляжными креслами" data-context="Апдейт стены → 03" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1340-1719"
+              data-full="assets/2-full.webp" data-thumb="assets/2-thumb.webp">
+              <img src="assets/2-thumb.webp" srcset="assets/2-thumb.webp 324w, assets/2-full.webp 846w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(20.000vw - 8.0px), 376px" width="846" height="1201" alt="Постер WB Travel с пляжными креслами" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. wb Travel A1 · 05"
+              data-frame="1617:6060" data-title="wb Travel A1 · 05" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6060"
+              data-full="assets/89-full.webp" data-thumb="assets/89-thumb.webp">
+              <img src="assets/89-thumb.webp" srcset="assets/89-thumb.webp 325w, assets/89-full.webp 848w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(20.000vw - 8.0px), 376px" width="848" height="1201" alt="wb Travel A1 · 05" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. wb Travel A1 · 06"
+              data-frame="1617:6061" data-title="wb Travel A1 · 06" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6061"
+              data-full="assets/90-full.webp" data-thumb="assets/90-thumb.webp">
+              <img src="assets/90-thumb.webp" srcset="assets/90-thumb.webp 325w, assets/90-full.webp 848w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="848" height="1201" alt="wb Travel A1 · 06" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. wb Travel A1 · 07"
+              data-frame="1617:6062" data-title="wb Travel A1 · 07" data-context="Апдейт стены → wb Travel A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6062"
+              data-full="assets/91-full.webp" data-thumb="assets/91-thumb.webp">
+              <img src="assets/91-thumb.webp" srcset="assets/91-thumb.webp 325w, assets/91-full.webp 848w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) calc(25.000vw - 9.0px), 471px" width="848" height="1201" alt="wb Travel A1 · 07" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Отпуск начинается здесь"
+              data-frame="1339:1666" data-title="Отпуск начинается здесь" data-context="Апдейт стены → 26" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1339-1666"
+              data-full="assets/8-full.webp" data-thumb="assets/8-thumb.webp">
+              <img src="assets/8-thumb.webp" srcset="assets/8-thumb.webp 460w, assets/8-full.webp 1200w" sizes="auto, (max-width: 699px) calc(100.000vw - 24.0px), (max-width: 1919px) 720px, 720px" width="1200" height="600" alt="Отпуск начинается здесь" loading="lazy" decoding="async">
+            </button>
+</div></details>
+<details class="case-variants"><summary>WB Банк <span class="variant-count">· 3</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. 12% годовых каждый день"
+              data-frame="1337:31579" data-title="12% годовых каждый день" data-context="Апдейт стены → 1920x1080" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1337-31579"
+              data-full="assets/4-full.webp" data-thumb="assets/4-thumb.webp">
+              <img src="assets/4-thumb.webp" srcset="assets/4-thumb.webp 460w, assets/4-full.webp 1200w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="1200" height="675" alt="12% годовых каждый день" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Кешбэк 5% НА всЁ"
+              data-frame="1337:31560" data-title="Кешбэк 5% НА всЁ" data-context="Апдейт стены → 1440х720" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1337-31560"
+              data-full="assets/5-full.webp" data-thumb="assets/5-thumb.webp">
+              <img src="assets/5-thumb.webp" srcset="assets/5-thumb.webp 460w, assets/5-full.webp 1200w" sizes="auto, (max-width: 699px) calc(49.454vw - 11.9px), (max-width: 1919px) 428px, 428px" width="1200" height="600" alt="Кешбэк 5% НА всЁ" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран «Банк про людей»"
+              data-frame="1615:19779" data-title="Экран «Банк про людей»" data-context="Апдейт стены → Screen" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1615-19779"
+              data-full="assets/102-full.webp" data-thumb="assets/102-thumb.webp">
+              <img src="assets/102-thumb.webp" srcset="assets/102-thumb.webp 257w, assets/102-full.webp 670w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="670" height="1201" alt="Экран «Банк про людей»" loading="lazy" decoding="async">
+            </button>
+</div></details>
+<details class="case-variants"><summary>Другие плакаты и экраны <span class="variant-count">· 3</span></summary>
+<div class="variants-grid">
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Экран «Обувь на любой вкус»"
+              data-frame="2673:143073" data-title="Экран «Обувь на любой вкус»" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143073"
+              data-full="assets/75-full-v2.webp" data-thumb="assets/75-thumb-v2.webp">
+              <img src="assets/75-thumb-v2.webp" srcset="assets/75-thumb-v2.webp 303w, assets/75-full-v2.webp 1008w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1008" height="1795" alt="Экран «Обувь на любой вкус»" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Постер (А1) · Мы сходимся в одном"
+              data-frame="2673:143093" data-title="Постер (А1) · Мы сходимся в одном" data-context="Exploration → Рекламные носители" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=2673-143093"
+              data-full="assets/79-full-v2.webp" data-thumb="assets/79-thumb-v2.webp">
+              <img src="assets/79-thumb-v2.webp" srcset="assets/79-thumb-v2.webp 382w, assets/79-full-v2.webp 1256w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="1256" height="1777" alt="Постер (А1) · Мы сходимся в одном" loading="lazy" decoding="async">
+            </button>
+<button type="button" class="pin case-pin" aria-label="Открыть в лайтбоксе. Постер «Обувь на любой вкус»"
+              data-frame="1617:6071" data-title="Постер «Обувь на любой вкус»" data-context="Апдейт стены → wb A1" data-source="https://www.figma.com/design/VajysOHiIIsuBFCbPadkS4?node-id=1617-6071"
+              data-full="assets/98-full.webp" data-thumb="assets/98-thumb.webp">
+              <img src="assets/98-thumb.webp" srcset="assets/98-thumb.webp 325w, assets/98-full.webp 848w" sizes="auto, (max-width: 699px) calc(32.787vw - 7.9px), (max-width: 1919px) calc(33.438vw - 12.0px), 630px" width="848" height="1201" alt="Постер «Обувь на любой вкус»" loading="lazy" decoding="async">
+            </button>
+</div></details>
+</section>
+        </div>
+        <details class="selection case-audit">
+          <summary>Отбор по фреймам</summary>
+          <ol id="selection-list"></ol>
+        </details>
+      </article>
+      <section class="related" aria-labelledby="related-title">
+        <hr class="rule">
+        <h2 class="related__title" id="related-title">Другие проекты</h2>
+        <div class="related__grid case-related">
+          <a class="related__card" href="../project-facade/">
+            <img src="../img/projects/9ba469db78ba54a1dd14dd995007bc03887e8fd4.png" alt="" loading="lazy">
+            <p class="related__cta">1001 фасад</p>
+          </a>
+          <a class="related__card" href="../project-mascot/">
+            <img src="../project-facade/assets/mascot-768.webp" alt="" loading="lazy">
+            <p class="related__cta">Виша</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Галерея проекта «Брендирование интерьера»" hidden>
+    <div class="lb__underlay" id="lbUnderlay" aria-hidden="true"></div>
+    <div class="lb__backdrop" aria-hidden="true"></div>
+    <div class="lb__board">
+      <div class="lb__content">
+        <div class="lb__frame"><img class="lb__img" id="lbImg" alt="" /><div class="lb__mosaic" id="lbMosaic" hidden></div></div>
+        <div class="lb__meta">
+          <div class="lb__thumbs" id="lbThumbs" role="group" aria-label="Миниатюры галереи"></div>
+        </div>
+      </div>
+      <button type="button" class="lb__close" id="lbClose" aria-label="закрыть">
+        <img src="../portfolio-shared/icons/close.svg" width="22" height="22" alt="">
+      </button>
+      <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="назад">
+        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
+        <span class="lb__handoff" id="lbHandoffPrev" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffPrevTitle"></span></span>
+      </button>
+      <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="вперёд">
+        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
+        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
+        <span class="lb__handoff" id="lbHandoffNext" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffNextTitle"></span></span>
+      </button>
+    </div>
+  </div>
+</body>
 </html>
