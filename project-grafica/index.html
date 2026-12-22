@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="variants.css">
   <link rel="stylesheet" href="variant-b.css">
   <script defer src="variant-b.js"></script>
-  <link rel="stylesheet" href="../portfolio-shared/lightbox.css">
-  <script defer src="../portfolio-shared/lightbox.js"></script>
+  <link rel="stylesheet" href="../portfolio-shared/carousel.css?v=1">
+  <script defer src="../portfolio-shared/carousel.js?v=1"></script>
   <script defer src="variant-audit.js"></script>
 </head>
 <body class="grafica-layout review-layout">
@@ -575,7 +575,7 @@
     <div class="lb__backdrop" aria-hidden="true"></div>
     <div class="lb__board">
       <div class="lb__content">
-        <div class="lb__frame"><img class="lb__img" id="lbImg" alt="" /><div class="lb__mosaic" id="lbMosaic" hidden></div></div>
+        <div class="lb__carousel" id="lbCarousel" aria-label="Изображения галереи" tabindex="0"></div>
         <div class="lb__meta">
           <div class="lb__thumbs" id="lbThumbs" role="group" aria-label="Миниатюры галереи"></div>
         </div>
@@ -583,16 +583,7 @@
       <button type="button" class="lb__close" id="lbClose" aria-label="закрыть">
         <img src="../portfolio-shared/icons/close.svg" width="22" height="22" alt="">
       </button>
-      <button type="button" class="lb__nav lb__prev" id="lbPrev" aria-label="назад">
-        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
-        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
-        <span class="lb__handoff" id="lbHandoffPrev" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffPrevTitle"></span></span>
-      </button>
-      <button type="button" class="lb__nav lb__next" id="lbNext" aria-label="вперёд">
-        <span class="lb__disk" aria-hidden="true"><img src="../portfolio-shared/icons/chevron.svg" width="44" height="44" alt=""></span>
-        <img class="lb__chev" src="../portfolio-shared/icons/handoff-chevron.svg" width="44" height="44" alt="">
-        <span class="lb__handoff" id="lbHandoffNext" aria-hidden="true"><span class="lb__handoff-title" id="lbHandoffNextTitle"></span></span>
-      </button>
+
     </div>
   </div>
 </body>
