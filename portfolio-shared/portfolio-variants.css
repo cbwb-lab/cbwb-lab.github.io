@@ -1,0 +1,4 @@
+.portfolio-variants{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:48px 0 24px;padding:0 12px}
+.portfolio-variants a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 24px;border:1px solid #d5c6e4;border-radius:999px;color:#271d2a;text-decoration:none;font-size:15px;line-height:1.2}
+.portfolio-variants a[aria-current=page]{background:#271d2a;color:#fff;border-color:#271d2a}
+.portfolio-variants a:focus-visible{outline:2px solid #b87dff;outline-offset:3px}
